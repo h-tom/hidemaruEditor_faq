@@ -12,6 +12,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -41,10 +47,10 @@
 <hr />
 <section id="INDEX" class="level2">
 <h2>レンダリング枠</h2>
-<p>レンダリング枠は、秀丸マクロと相互のやりとりができるブラウザ枠みたいなものです。マクロ(renderpanecommand文/関数)からしか呼び出せません。ローカルのhtml及びlocalhost(自PC内のサーバー)に接続可能です。レンダリング枠と秀丸マクロ間でやりとりができるので html/css/JavaScript でマクロ用GUI も作れます。</p>
-<p>詳細は<a href="https://hide.maruo.co.jp/software/hidemarunew/v922_2.html" class="externallink" target="_blank" rel="noopener">秀丸エディタ Ver9.22の新機能 レンダリング枠</a>と<a href="https://help.maruo.co.jp/hidemac/html/010_Intro.html" class="externallink" target="_blank" rel="noopener">秀丸エディタ マクロ言語ヘルプ</a> - <a href="https://help.maruo.co.jp/hidemac/html/245_RenderingPane.html" class="externallink" target="_blank" rel="noopener">レンダリング枠</a>を参照してください。</p>
+<p>レンダリング枠は、秀丸マクロと相互のやりとりができるブラウザ枠みたいなものです。マクロ(renderpanecommand文/関数)からしか呼び出せません。ローカルのhtmlおよびlocalhost(自PC内のサーバー)に接続可能です。レンダリング枠と秀丸マクロ間でやりとりができるので html/css/JavaScript でマクロ用GUI も作れます。</p>
+<p>詳細は<a href="https://hide.maruo.co.jp/software/hidemarunew/v922_2.html" class="externallink" target="_blank" rel="noopener">秀丸エディタ Ver.9.22の新機能 レンダリング枠</a>と<a href="https://help.maruo.co.jp/hidemac/html/010_Intro.html" class="externallink" target="_blank" rel="noopener">秀丸エディタ マクロ言語ヘルプ</a> - <a href="https://help.maruo.co.jp/hidemac/html/245_RenderingPane.html" class="externallink" target="_blank" rel="noopener">レンダリング枠</a>を参照してください。</p>
 <ul>
-<li><p>レンダリング枠は、エディタ画面の上下左右に配置する事とエディタ画面上にオーバレイ表示できます。レンダリング枠は識別用の名前を付ける必要がありますが複数表示可能です。</p></li>
+<li><p>レンダリング枠は、エディタ画面の上下左右に配置したり、エディタ画面上にオーバレイ表示したりできます。レンダリング枠は識別用の名前を付ける必要がありますが複数表示可能です。</p></li>
 <li><p>レンダリング枠内のJavaScriptからは、「js{ }」内で使用できる秀丸エディタ独自のオブジェクトは使用できません。
 (秀丸マクロ実行外なので使用できない)</p></li>
 <li><p>秀丸エディタマクロ → レンダリング枠 方向のやり取りは 「ブックマークレット」のように JavaScript を使います。処理が複雑になる場合は、あらかじめ処理用の関数を作成しておき、それを呼び出す方がいいでしょう。</p>
@@ -91,7 +97,7 @@ endmacro;</code></pre></li>
 </ul>
 <section id="renderpanecommand文関数" class="level4">
 <h4>renderpanecommand文/関数</h4>
-<p>JavaScriptでjson形式やオブジェクトを使って指定する場合は、renderpanecommand文/関数 だけでほぼ全て操作が可能です。</p>
+<p>JavaScriptでjson形式やオブジェクトを使って指定する場合は、renderpanecommand文/関数 だけでほぼすべて操作が可能です。</p>
 <p>秀丸マクロから操作する場合は、renderpanecommand と setrenderpanetarget文を併用した方がマクロを書きやすい場合もあります。</p>
 <p>秀丸マクロからjson文字列と変数を組み合わせる場合は文字列変数の合成する方法もありますが、
 strreplace関数、sprintf関数を使う方法もあります。</p>

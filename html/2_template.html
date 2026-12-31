@@ -12,6 +12,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -59,7 +65,7 @@
         color: #aaaaaa;
       }
     pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
+    div.sourceCode, :not(pre) > code.sourceCode
       {   }
     @media screen {
     pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
@@ -240,7 +246,7 @@ ${数字,デフォルトの内容}</code></pre>
 <section id="explanation-2-4" class="level5">
 <h5>マクロファイル(.mac)の場合</h5>
 <p>指定されたマクロを実行します。テンプレートの候補/単語補完に表示されるのは「ファイル名」から拡張子をなくしたものになります。</p>
-<p>「テンプレート」との違いは、ある程度の動的な処理も可能になる事です。マクロで取得できる情報を元に、直接文字列を挿入したり、テンプレートファイルを生成して呼び出すことも可能です。
+<p>「テンプレート」との違いは、ある程度の動的な処理も可能になることです。マクロで取得できる情報を元に、直接文字列を挿入したり、テンプレートファイルを生成して呼び出すことも可能です。
 (テンプレートを直接呼び出し可能なのは Ver.9.15以降)</p>
 <p>テンプレートとしてマクロが実行されているかどうかは、event キーワードで判断できます。「テンプレート」から呼び出された場合、event キーワード の値が「9」になります。</p>
 </section>

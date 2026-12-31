@@ -12,6 +12,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -52,7 +58,7 @@
 <section id="ABOUT" class="level3">
 <h3>はじめに</h3>
 <p>マクロ実行中に別のマクロを呼び出す方法として execmacro文 があります。</p>
-<p>処理を分けるという意味ではサブルーチンと似ていますが、呼び出し元とファイルが別になっている事と変数のスコープが異なります。</p>
+<p>処理を分けるという意味ではサブルーチンと似ていますが、呼び出し元とファイルが別になっていることと変数のスコープが異なります。</p>
 <ul>
 <li><p>サブルーチンは呼び出し元と同じマクロ内に存在するため、呼び出し元マクロのグローバル変数にアクセスできます。</p></li>
 <li><p>execmacro 文 で呼び出した場合は呼び出し元のグローバル変数にはアクセスできず、別の変数として扱われます(文字変数に限定されるが、代替え手段あり)。</p>
@@ -67,7 +73,7 @@ message $a;
 endmacro;</code></pre></li>
 </ul>
 <p>サブルーチンのほうが便利そうですが、修正があった場合は同じ処理をしている箇所を探し出し修正しないといけません。
-execmacro 文を使って呼び出している場合は、ひとつのファイルを修正するだけで済みます。</p>
+execmacro 文を使って呼び出している場合は、1つのファイルを修正するだけで済みます。</p>
 <p>また、Ver.8以降だとサブルーチンと同様に引数も指定(文字列限定)できます。</p>
 <p>注意事項もあるので、ヘルプの<a href="https://help.maruo.co.jp/hidemac/html/110_MacroStatement_execmacro.html" class="externallink" target="_blank" rel="noopener">execmacro文</a>を一読しましょう。</p>
 </section>
@@ -99,7 +105,7 @@ if(!existfile($macrofile)){
 }
 execmacro $macrofile;</code></pre></li>
 </ul></li>
-<li><p>引数を指定する場合は、マクロファイル名の後に引数を指定します。最大で31個まで指定出来ます。</p>
+<li><p>引数を指定する場合は、マクロファイル名の後に引数を指定します。最大で31個まで指定できます。</p>
 <pre class="macro"><code>execmacro &quot;check1.mac&quot;, &quot;arg1&quot;, &quot;arg2&quot;, &quot;arg3&quot;, … &quot;arg31&quot;;</code></pre>
 <p>配列を引数に指定できます。配列名と配列サイズを指定します。</p>
 <pre class="macro"><code>$array[0] = &quot;arg1&quot;;
@@ -241,7 +247,7 @@ while(#max &gt; #n){
 }
 //アウトプット枠へ出力
 //「test_arg4.mac」で「debuginfo 2;」を実行していないが、debuginfoの出力モードはexecmacro文の実行でも伝搬される。
-//その為、「test_arg3.mac」で実行しているので問題ない。
+//そのため、「test_arg3.mac」で実行しているので問題ない。
 debuginfo $debug;
 
 endmacro;</code></pre></li>
@@ -267,7 +273,7 @@ endmacro;</code></pre></li>
 </section>
 <section id="RETURN" class="level3">
 <h3>戻り値を戻す/受け取る</h3>
-<p>execmacro 文で実行したマクロから戻り値を設定出来ます。</p>
+<p>execmacro 文で実行したマクロから戻り値を設定できます。</p>
 <p><strong>文字列のみ</strong>で、数値は指定できません。</p>
 <ul>
 <li><p>戻り値を設定するには、endmacro 文に引数を指定します。</p>
@@ -277,7 +283,7 @@ endmacro currentmacrobasename + &quot;を実行しました。&quot;;</code></pr
 <pre class="macro"><code>execmacro &quot;test_return.mac&quot;;
 message &quot;戻り値:&quot; + getresultex(-1);</code></pre></li>
 </ul>
-<p>戻り値を設定出来るのは1つだけです。</p>
+<p>戻り値を設定できるのは1つだけです。</p>
 </section>
 <section id="STATIC" class="level3">
 <h3>変数の共有</h3>

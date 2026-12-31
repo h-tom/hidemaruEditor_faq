@@ -12,6 +12,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -58,7 +64,7 @@
 </ul>
 <p>エディタ画面上で、CSV(カンマ区切りテキスト) TSV(タブ区切りテキスト)を表計算ソフトの様に<span class="attention_red">表示するモード</span>です。</p>
 <p>秀丸エディタ Ver.8.89 より <strong>「セル内での改行」</strong> にも対応しています。詳細は「<a href="#SUPPLEMENTATION">補足</a>」の「<a href="#SUPPLEMENTATION-5">セル内での改行</a>」を参照。</p>
-<p>TSV/CSVモードの場合、動作が変わったり使えない機能があります。詳細は秀丸エディタのヘルプー<a href="https://help.maruo.co.jp/hidemaru/html/080_Config_FormTab_TsvCsv.html" class="externallink" target="_blank" rel="noopener">「TSVモード/CSVモード」</a>を参照してください。</p>
+<p>TSV/CSVモードの場合、動作が変わったり使えない機能があります。詳細は秀丸エディタのヘルプ-<a href="https://help.maruo.co.jp/hidemaru/html/080_Config_FormTab_TsvCsv.html" class="externallink" target="_blank" rel="noopener">「TSVモード/CSVモード」</a>を参照してください。</p>
 <section id="EXPLANATION" class="level3">
 <h3>[解説]</h3>
 <p>普通の設定でCSVファイルを開いた状態です。</p>
@@ -80,7 +86,7 @@ TSVモードかCSVモードを選んでください。</p>
 </ul>
 <p>一時的に表示を変更したい場合にはメニューから変更する方がお手軽です。</p>
 <hr />
-<p>CSV/TSVモード特有の動作として、ルーラ部のカラムをクリックする事で列全体を選択できます。そのままドラッグして、列を移動させることも可能です。</p>
+<p>CSV/TSVモード特有の動作として、ルーラ部のカラムをクリックすることで列全体を選択できます。そのままドラッグして、列を移動させることも可能です。</p>
 <p><img src="./2_csv_tsv_11.png" width="560" height="260" alt="列の選択" /><br />
 </p>
 <p>また、ルーラ部のカラムを右クリックすることでその列をキーにしたソートが可能です。</p>
@@ -100,7 +106,7 @@ TSV/CSVモードのカラム表示方法を設定できます。「<span class="
 <p>詳細は<a href="https://help.maruo.co.jp/hidemaru/html/070_Env_User_Cursor2.html" class="externallink" target="_blank" rel="noopener">ヘルプ：ルーラの詳細</a>を参照してください。</p>
 <p><img src="./2_csv_tsv_06.png" width="460" height="390" alt="ルーラの詳細" /><br />
 </p>
-<p>「目盛り」は、半角1文字ずつの目盛りを表示します、</p>
+<p>「目盛り」は半角1文字ずつの目盛りを表示します。</p>
 <p>ABCの設定</p>
 <p><img src="./2_csv_tsv_07.png" width="550" height="136" alt="ルーラの詳細(A,B)" /><br />
 </p>
@@ -113,7 +119,7 @@ TSV/CSVモードのカラム表示方法を設定できます。「<span class="
 <p>012の設定</p>
 <p><img src="./2_csv_tsv_26.png" width="430" height="132" alt="ルーラの詳細(0,1)" /><br />
 </p></li>
-<li><p>「<span class="filetype">ファイルタイプ別の設定</span>」の「デザイン」で、「ガイドライン(縦)」と「ガイドライン(横)」を表示すると、Excelのセルっぽく表示することが出来ます。</p>
+<li><p>「<span class="filetype">ファイルタイプ別の設定</span>」の「デザイン」で、「ガイドライン(縦)」と「ガイドライン(横)」を表示すると、Excelのセルっぽく表示することができます。</p>
 <p><img src="./2_csv_tsv_10.png" width="480" height="219" alt="ガイドラインの表示" /><br />
 </p></li>
 </ul>
@@ -128,12 +134,12 @@ TSV/CSVモードのカラム表示方法を設定できます。「<span class="
 </p>
 <ul>
 <li><p>単純に「最高気温」で検索した場合は、「最高気温」と「最高気温時」にマッチしてしまいます。</p></li>
-<li><p>項目(セル)内の内容ということで、正規表現を使用し「^最高気温$」で検索しても、マッチしません。</p>
-<p>これは、実際には</p>
+<li><p>項目(セル)内の内容ということで、正規表現を使用し「^最高気温$」で検索してもマッチしません。</p>
+<p>実際には</p>
 <div class="macro">
 <pre><code>日,最高気温,最高気温起時,最低気温,最低気温起時,平均気温,日照積算量</code></pre>
 </div>
-<p>という内容を検索しているため、<code>^</code>と<code>$</code>は、行頭と行末になるためマッチしません。
+<p>という内容を検索していて、<code>^</code>と<code>$</code>は行頭と行末を表すのでマッチしません。
 (項目内の先頭、末尾にはならない)</p></li>
 </ul>
 <p>項目(セル)内のみマッチさせるには、正規表現の、前方一致(戻り読み)と後方一致(先読み)を使います。</p>
@@ -173,7 +179,7 @@ TSV/CSVモードのカラム表示方法を設定できます。「<span class="
 <p><img src="./2_find_101.png" width="433" height="244" alt="検索ダイアログ" />
 <img src="./2_csv_tsv_12.png" width="433" height="244" alt="検索ダイアログ-追加の条件" style="position: absolute; left: 0px; top: 0px;"/></p>
 </div></li>
-<li><p>これで検索すれば、指定した列(カラーマーカーを付けた列)のみを、検索の対象に出来ます。</p></li>
+<li><p>これで検索すれば、指定した列(カラーマーカーを付けた列)のみを、検索の対象にできます。</p></li>
 </ol>
 </section>
 <section id="複数選択を使う方法ver.8.94以降が対象" class="level4">
@@ -188,7 +194,7 @@ TSV/CSVモードのカラム表示方法を設定できます。「<span class="
 <p><img src="./2_find_101.png" width="433" height="244" alt="検索ダイアログ" />
 <img src="./2_find_105.png" width="433" height="244" alt="検索ダイアログ-選択した範囲" style="position: absolute; left: 0px; top: 0px;"/></p>
 </div></li>
-<li><p>これで検索すれば、指定した列(範囲選択した列)のみを、検索の対象に出来ます。</p></li>
+<li><p>これで検索すれば、指定した列(範囲選択した列)のみを、検索の対象にできます。</p></li>
 </ol>
 </section>
 <section id="SUPPLEMENTATION-3" class="level4">

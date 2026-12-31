@@ -12,6 +12,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -42,7 +48,7 @@
 <section id="INTRODUCTION" class="level2">
 <h2>プログラム実行を利用したテキストの加工</h2>
 <p>秀丸エディタでは「プログラム実行」を使うことにより、標準入力・標準出力を利用するプログラムを利用してテキストを加工できます。</p>
-<p>昔は linux のような便利なコマンドが少なくて活用しづらい機能でしたが、現在は Windows でも便利なコマンドが増えたり、PowerShell が導入されたことで色々な編集に活用できます。</p>
+<p>昔は linux のような便利なコマンドが少なくて活用しづらい機能でしたが、現在は Windows でも便利なコマンドが増えたり、PowerShell が導入されたことでいろいろな編集に活用できます。</p>
 <p>メニューの「その他→プログラム実行」から使用できます。</p>
 <div class="title-li">
 <ul>
@@ -52,7 +58,7 @@
 </div>
 <section id="PROGRAM" class="level3">
 <h3>【１】プログラム実行の方法</h3>
-<p>「プログラム実行」で標準入出力を使うを使う方法は、２通りあります。</p>
+<p>「プログラム実行」で標準入出力を使う方法は、２通りあります。</p>
 <p>「<a href="./2_program.html">第II部〜知っていると便利な秀丸の機能　プログラム実行</a>」にある、以下の項目を参照してください。</p>
 <div class="title-li">
 <ul>
@@ -142,7 +148,7 @@ PowerShell Ver.6 以降を使う場合は、 "PowerShell" を "pwsh" に読み�
 <p>起動オプション "/b" は「ファイル名のみ出力」です。
 "/on" を追加するとファイル名でソートされ出力されます。</p>
 </dd>
-<dt><strong>powershell -c "<span class="math inline">$input | Sort-Object {$</span>_.Length}" &lt;con &gt;con</strong></dt>
+<dt><strong>powershell -c "$input | Sort-Object {$_.Length}" &lt;con &gt;con</strong></dt>
 <dd>
 <p>選択範囲を行の長さでソートする。</p>
 <p><code>$input</code> は powershellの自動変数で、渡されたすべての入力を列挙する列挙子が格納されます。

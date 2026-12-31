@@ -12,6 +12,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -51,14 +57,14 @@
 <li>秀丸エディタウィンドウを切り替える → タブを切り替える</li>
 </ul>
 <p>「開く」「閉じる」「切り替える」に関しては、秀丸エディタウィンドウ操作と同じコマンドを使います。</p>
-<p>基本操作は秀丸エディタウィンドウと同じですが、タブ/タブグループに関するキーワード コマンド が追加されています。タブの操作に関しては、追加されたコマンドを使用する事になります。</p>
+<p>基本操作は秀丸エディタウィンドウと同じですが、タブ/タブグループに関するキーワード コマンド が追加されています。タブの操作に関しては、追加されたコマンドを使用することになります。</p>
 <p>タブ関連マクロ命令の使い方に関しては、マクロヘルプ-
 <a href="https://help.maruo.co.jp/hidemac/html/170_TabManagement.html" class="externallink" target="_blank" rel="noopener">秀丸エディタ管理(タブ編)</a>
 に例があるので参考にしてください。</p>
 <dl>
 <dt><strong>注意</strong></dt>
 <dd>
-<p>タブに関する各種コマンドを使う場合は、必ず「タブモード」になっている事を確認してから使用する事。ウィンドウモードで、タブ関連のコマンドを使用しても期待する動作にならない場合があります。</p>
+<p>タブに関する各種コマンドを使う場合は、必ず「タブモード」になっていることを確認してから使用すること。ウィンドウモードで、タブ関連のコマンドを使用しても期待する動作にならない場合があります。</p>
 </dd>
 </dl>
 <div class="title-li">
@@ -132,7 +138,7 @@ if(tabmode == 0){
 }
 //タブグループの数
 #max = tabgrouptotal;
-//タブグループが１つなら終了
+//タブグループが1つなら終了
 if(#max == 1)endmacro;
 
 //tabgrouporderは、自分は0なので、1からチェック開始する。
@@ -177,7 +183,7 @@ if(tabmode == 0){
 }
 //タブグループの数
 #max = tabgrouptotal;
-//タブグループが１つなら終了
+//タブグループが1つなら終了
 if(#max == 1)endmacro;
 
 //tabgrouporderは、自分は0なので、後からチェック開始する。
@@ -202,7 +208,7 @@ while(#prev &gt; 0){
 }
 endmacro;</code></pre>
 <ul>
-<li>「次のタブグループ」とほぼ同じですが、タブグループのチェック方法が異なります。自分は「0」なので、最後(tabgrouptotal - 1)からチェックしていく事になります。</li>
+<li>「次のタブグループ」とほぼ同じですが、タブグループのチェック方法が異なります。自分は「0」なので、最後(tabgrouptotal - 1)からチェックしていくことになります。</li>
 </ul>
 </section>
 </section>
@@ -225,7 +231,7 @@ endmacro;</code></pre>
 #handle = gettabhandle(1, tabgrouporder, taborder);
 //同じタブグループの右隣のタブのハンドル
 #next = gettabhandle(1, tabgrouporder, taborder + 1);</code></pre></li>
-<li><p>タブグループの任意のタブ位置に移動するには、<code>settaborder</code>文を使います。自分自身を移動するのではなく、他のファイルを移動する場合は、<code>gettabhandle</code> でウィンドウハンドルを取得する事。</p>
+<li><p>タブグループの任意のタブ位置に移動するには、<code>settaborder</code>文を使います。自分自身を移動するのではなく、他のファイルを移動する場合は、<code>gettabhandle</code> でウィンドウハンドルを取得すること。</p>
 <pre class="macro"><code>//同じタブグループの右隣のタブを先頭に移動
 #next = gettabhandle(1, tabgrouporder, taborder + 1);
 settaborder #next, 0;</code></pre></li>

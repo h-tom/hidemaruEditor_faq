@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -53,7 +59,7 @@
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
 <p>エンコードの自動認識を有効している場合には、エンコードを誤判定する場合もあります。
-(全てのエンコードを間違いなく判定するのは無理です)</p>
+(すべてのエンコードを間違いなく判定するのは無理です)</p>
 </dd>
 </dl>
 </div>

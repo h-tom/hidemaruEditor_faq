@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -52,11 +58,11 @@
 <dl>
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
-<p>「その他」→「<span class="env">動作環境</span>」→「環境」→「パス」の「マクロファイル用のフォルダ」で指定します。タイプミスをすることもあるので、<span class="btn-push">「参照...」</span>ボタンを押して、指定すると良いでしょう。</p>
+<p>「その他」→「<span class="env">動作環境</span>」→「環境」→「パス」の「マクロファイル用のフォルダ」で指定します。タイプミスをすることもあるので、<span class="btn-push">「参照...」</span>ボタンを押して、指定するとよいでしょう。</p>
 <dl>
 <dt><span class="mark_dt3">[解説]</span></dt>
 <dd>
-<p>手入力する場合は、ドライブ名を含むフルパスで指定して下さい。但し、最後に「\」をつけてはいけません。</p>
+<p>手入力する場合は、ドライブ名を含むフルパスで指定してください。但し、最後に「\」をつけてはいけません。</p>
 <p>詳細は「<a href="./3_macro.html">第III部〜秀丸マクロのいろはにほへと　マクロを実行してみよう</a>」にある「<a href="./3_macro.html#PRE">【１】導入前の準備</a>」を参照してください。</p>
 </dd>
 </dl>

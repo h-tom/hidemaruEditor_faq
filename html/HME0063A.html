@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -52,13 +58,13 @@
 <dl>
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
-<p>「検索→置換」で、以下の内容(文字列の入力は「」に囲まれた部分)を入力して、置換して下さい。</p>
+<p>「検索→置換」で、以下の内容(文字列の入力は「」に囲まれた部分)を入力して、置換してください。</p>
 <ul>
 <li>検索文字列： 「^[ 　\t]+」</li>
 <li>置換文字列： 「」(何も記入しない)</li>
 <li>「正規表現」のチェックボックスにチェックをする</li>
 </ul>
-<p>※ 検索文字列の"["と"]"で囲まれた部分の空白には、半角空白と全角空白が一つづつ入っています。</p>
+<p>※ 検索文字列の"["と"]"で囲まれた部分の空白には、半角空白と全角空白が1つずつ入っています。</p>
 </dd>
 </dl>
 </div>

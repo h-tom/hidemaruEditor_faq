@@ -12,6 +12,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -41,13 +47,14 @@
 <hr />
 <section id="browser" class="level2">
 <h2>ブラウザ枠</h2>
-<p>ブラウザ枠は秀丸エディタの１つの枠（ペイン）の中に、Webブラウザとほぼ同等のコンテンツを表示する機能です。
+<p>ブラウザ枠は秀丸エディタの1つの枠（ペイン）の中に、Webブラウザとほぼ同等のコンテンツを表示する機能です。
 Chromium版 Microsoft Edge を使える環境が必要です。</p>
-<p>詳細は<a href="https://hide.maruo.co.jp/software/hidemarunew/v922_1.html" class="externallink" target="_blank" rel="noopener">秀丸エディタ Ver9.22の新機能 ブラウザ枠</a>を参照してください。</p>
+<p>詳細は<a href="https://hide.maruo.co.jp/software/hidemarunew/v922_1.html" class="externallink" target="_blank" rel="noopener">秀丸エディタ Ver.9.22の新機能 ブラウザ枠</a>を参照してください。</p>
 <ul>
-<li><p>ブラウザ枠はタブグループ毎に共通の「ブラウザ枠」とタブに連動して表示される「個別ブラウザ枠」があり、ひとつの秀丸エディタに最大2個のブラウザ枠が表示できます。
+<li><p>ブラウザ枠はタブグループ毎に共通の「ブラウザ枠」とタブに連動して表示される「個別ブラウザ枠」があり、
+1つの秀丸エディタに最大2個のブラウザ枠が表示できます。
 (非タブモードの場合も、「共通のブラウザ枠」と「個別ブラウザ枠」2個を表示できます)</p></li>
-<li><p>秀丸エディタ上でURLリンクとして認識している箇所をクリックした場合、「ブラウザ枠」や「個別ブラウザ枠」で表示できます。</p></li>
+<li><p>秀丸エディタ上でURLリンクとして認識している箇所をクリックした場合、「ブラウザ枠」や「個別ブラウザ枠」に表示できます。</p></li>
 <li><p>ローカルファイルを表示している場合、「ウォッチ」を有効にすると表示しているファイルを監視し更新されればブラウザ枠も更新します。「個別ブラウザ枠」の場合、編集しているファイルを上書き保存した場合にも「個別ブラウザ枠」を更新できます。</p></li>
 <li><p>ブラウザ枠に表示できるのは htmlファイルだけではありません。画像ファイルやpdfファイル等、Edge で表示できるものは表示できます。</p></li>
 </ul>

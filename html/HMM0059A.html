@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -68,7 +74,7 @@ setactivehidemaru #hwnd; //元ウィンドウへ移動
 closehidemaruforced #hwnd_stealth; //ステルスウィンドウを閉じる
 endmacro;
 // ---------------------------- //</code></pre>
-<p>※ステルスモードで開いたウィンドウは「必ず」マクロの中で終了させて下さい！！</p>
+<p>※ステルスモードで開いたウィンドウは「必ず」マクロの中で終了させてください！！</p>
 なお、ステルスウィンドウに対する findwindow() 関数は失敗する場合が多いので、なるべく開いた「直後」に hidemaruhandle( 0 ) でウィンドウハンドルを取得しておきましょう。
 </dd>
 </dl>

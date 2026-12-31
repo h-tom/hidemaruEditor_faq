@@ -12,6 +12,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -57,31 +63,31 @@
 <section id="EXPLANATION" class="level3">
 <h3>[解説]</h3>
 <p>基本的には「<a href="./2_outline.html">アウトライン解析の枠</a>」の設定が必要ですが、「<a href="#EXPLANATION-3-2">折りたたみ</a>」と「<a href="#EXPLANATION-3-3">部分編集</a>」は、範囲選択から実行できます。</p>
-<p>各機能を使うには「見出しバー」や「折りたたみの空白」を表示させます。標準では非表示になっていて、表示するには以下の "&gt;&gt;" を押す事で表示可能です。</p>
+<p>各機能を使うには「見出しバー」や「折りたたみの空白」を表示させます。標準では非表示になっていて、表示するには以下の "&gt;&gt;" を押すことで表示可能です。</p>
 <p><img src="./2_outline_functions_001.png" width="450" height="248" alt="各種表示切替1" /><br />
 </p>
-<p>もう一度 "&gt;&gt;" を押す事で非表示になります。</p>
+<p>もう一度 "&gt;&gt;" を押すことで非表示になります。</p>
 <p><img src="./2_outline_functions_002.png" width="524" height="223" alt="各種表示切替2" /><br />
 </p>
 <section id="EXPLANATION-1" class="level4">
 <h4>見出しバー</h4>
-<p>カーソルが今どこにあるかを表示します。設定により表示しない事も可能です。
+<p>カーソルが今どこにあるかを表示します。設定により表示しないことも可能です。
 (<a href="./2_outline.html#option-9">「アウトライン解析の枠 - 見出しバーに表示する対象」</a>)</p>
 <p><img src="./2_outline_functions_003.png" width="591" height="262" alt="見出しの表示" /><br />
 </p>
-<p>見出しバーの矢印を押す事で、見出しの移動が可能です。</p>
+<p>見出しバーの矢印を押すことで、見出しの移動が可能です。</p>
 <p><img src="./2_outline_functions_004.png" width="420" height="115" alt="見出しの移動" /><br />
 </p>
 </section>
 <section id="EXPLANATION-2" class="level4">
 <h4>折りたたみ</h4>
-<p>エディタ上の本文を、見出し単位で折りたたむ事が出来ます。折りたたみ可能な箇所は、<img src="./2_outline_functions_005.png" width="12" height="12" alt="折りたたみのマーク1" /> で示されます。</p>
+<p>エディタ上の本文を、見出し単位で折りたたむことができます。折りたたみ可能な箇所は、<img src="./2_outline_functions_005.png" width="12" height="12" alt="折りたたみのマーク1" /> で示されます。</p>
 <p><img src="./2_outline_functions_006.png" width="418" height="454" alt="折りたたみ前" /><br />
 </p>
 <p>「レベル3-3」で折りたたむと、それ以下のレベルまで折りたたまれます。<img src="./2_outline_functions_007.png" width="12" height="12" alt="折りたたみのマーク1" /> をクリックすると展開されます。</p>
 <p><img src="./2_outline_functions_008.png" width="414" height="332" alt="折りたたみ後" /><br />
 </p>
-<p>アウトラインの見出しだけではなく、<span class="attention_red">選択範囲を折りたたむ</span>事も可能です。「見出し」ではないので、マーカーが異なります。</p>
+<p>アウトラインの見出しだけではなく、<span class="attention_red">選択範囲を折りたたむ</span>ことも可能です。「見出し」ではないので、マーカーが異なります。</p>
 <p><img src="./2_outline_functions_009.png" width="417" height="338" alt="範囲選択の折りたたみ前" /><br />
 </p>
 <p>範囲選択すると範囲を示すマーカーが出るので、クリックすると折りたたまれます。</p>
@@ -99,7 +105,7 @@
 </section>
 <section id="EXPLANATION-3" class="level4">
 <h4>部分編集</h4>
-<p>エディタ上の本文を、見出し単位で部分編集状態にする事が出来ます。部分編集になると、グレーアウトされた箇所は編集できません。<strong>検索や置換も、部分編集内に限定</strong>されます。</p>
+<p>エディタ上の本文を、見出し単位で部分編集状態にすることができます。部分編集になると、グレーアウトされた箇所は編集できません。<strong>検索や置換も、部分編集内に限定</strong>されます。</p>
 <p>部分編集可能な箇所は、<img src="./2_outline_functions_005.png" width="12" height="12" alt="折りたたみのマーク1" /> で示され、範囲は点線で示されます。</p>
 <p><img src="./2_outline_functions_011.png" width="417" height="331" alt="部分編集前" /><br />
 </p>
@@ -138,7 +144,7 @@
 <section id="SUPPLEMENTATION-1" class="level4">
 <h4>マクロ実行時の注意</h4>
 <p>「<a href="#EXPLANATION-2">折りたたみ</a>」や「<a href="#EXPLANATION-3">部分編集</a>」中にマクロを実行する場合は注意が必要です。</p>
-<p>エディタ画面上で、「折りたたみ」や「部分編集」部分をカーソル移動させても解除される事はありません。しかし、マクロを使いカーソル移動させた場合、「折りたたみ」や「部分編集」が解除されてしまいます。これは、マクロの互換性を維持するための動作になります。</p>
+<p>エディタ画面上で、「折りたたみ」や「部分編集」部分をカーソル移動させても解除されることはありません。しかし、マクロを使いカーソル移動させた場合、「折りたたみ」や「部分編集」が解除されてしまいます。これは、マクロの互換性を維持するための動作になります。</p>
 <p>エディタ画面上の操作と同じようにマクロを動作させたい場合は「<a href="https://help.maruo.co.jp/hidemac/html/150_ConfigStatement_setcompatiblemode.html" class="externallink" target="_blank" rel="noopener">setcompatiblemode文</a>」を使います。</p>
 <p>setcompatiblemode文の詳細は、マクロヘルプを参照してください。</p>
 <ul>

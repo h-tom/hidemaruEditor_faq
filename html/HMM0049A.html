@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -53,7 +59,7 @@
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
 <p>検索系コマンド使うことによって、検索バッファやオプションの内容が書き換えられてしまうために起こる現象です。</p>
-<p>「setcompatiblemode文」を使えばマクロ内で検索系コマンドを実行しても、マクロ終了後に検索条件をマクロ実行前と同じに戻すことが出来ます。</p>
+<p>「setcompatiblemode文」を使えばマクロ内で検索系コマンドを実行しても、マクロ終了後に検索条件をマクロ実行前と同じに戻すことができます。</p>
 <p>マクロの先頭で、以下の一文を実行しておけば、検索条件が保存されマクロ終了時に復元されます。</p>
 <pre class="macro"><code>setcompatiblemode 0x00020000;</code></pre>
 </dd>

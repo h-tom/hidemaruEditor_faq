@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -55,7 +61,7 @@
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
 <p>「その他」→「<span class="filetype">ファイルタイプ別の設定</span>」→「デザイン」→「場所の一覧」にある「EOF（ファイルの末尾）」で設定できます。<br />
-ただし、改行文字の設定と共通化されているので、改行文字の色も一緒に変更する事になります。</p>
+ただし、改行文字の設定と共通化されているので、改行文字の色も一緒に変更することになります。</p>
 </dd>
 </dl>
 </div>

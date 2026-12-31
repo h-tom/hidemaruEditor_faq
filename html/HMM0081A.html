@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -61,9 +67,9 @@
 <ul>
 <li><p>dllfunc等の関数呼び出しは、loaddll文/loaddll関数 を実行した秀丸エディタのみ可能。
 dllをロードした秀丸エディタ以外では、dllfunc等の関数呼び出しは失敗する。</p>
-<p>マクロヘルプの<a href="https://help.maruo.co.jp/hidemac/html/200_Dll.html" class="externallink" target="_blank" rel="noopener">DLL呼び出し機能</a>を参照の事。</p></li>
+<p>マクロヘルプの<a href="https://help.maruo.co.jp/hidemac/html/200_Dll.html" class="externallink" target="_blank" rel="noopener">DLL呼び出し機能</a>を参照のこと。</p></li>
 </ul>
-<p>その為、ウィンドウの切り替えに失敗していたり意図しないウィンドウの切り替えが発生してしまい、
+<p>そのため、ウィンドウの切り替えに失敗していたり意図しないウィンドウの切り替えが発生してしまい、
 DLLをロードしたウィンドウ以外でdllfunc等を呼び出すと、<strong>「DLLがロードされてないのにdllfunc関数が使われました」</strong>と表示されてしまいます。</p>
 <p>動作確認用マクロ(意図的にウィンドウを切り替えて、エラーを発生させている)</p>
 <pre class="macro"><code>//新しいファイルを2個開く

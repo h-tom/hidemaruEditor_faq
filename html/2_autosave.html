@@ -12,6 +12,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -63,7 +69,7 @@
 <dt>テンポラリファイルに自動保存する</dt>
 <dd>
 <p>環境変数TMPで示されるフォルダに同じファイル名で保存します。<br />
-<span class="btn-push">「エクスプローラ」</span>ボタンで、テンポラリフォルダを開く事が出来ます。</p>
+<span class="btn-push">「エクスプローラ」</span>ボタンで、テンポラリフォルダを開くことができます。</p>
 </dd>
 <dt>ファイルを更新する</dt>
 <dd>
@@ -74,10 +80,8 @@
 <p>指定されたフォルダへ同じファイル名で保存します。<br />
 書き込み可能なフォルダを指定してください。<span class="btn-push">「...」</span>ボタンで、ダイアログから選択可能です。</p>
 <p>Ver.8.88からフォルダの指定に環境変数が使えます(バッチファイルで指定する場合と同じで、%で囲む必要あり)。ただし、先頭部分のみ。パスの途中に環境変数は使えません。</p>
-<div class="macro">
-<pre><code>OK:  %USERPROFILE%\Documents\Hidemaru\AutoSave
+<pre class="macro"><code>OK:  %USERPROFILE%\Documents\Hidemaru\AutoSave
 NG:  C:\TEMP\%USERNAME%\Hidemaru\AutoSave</code></pre>
-</div>
 <p><br />
 </p>
 </dd>
@@ -114,8 +118,8 @@ NG:  C:\TEMP\%USERNAME%\Hidemaru\AutoSave</code></pre>
 <dt>更新された回数</dt>
 <dd>
 <p>設定できるのは1以上です。0(ゼロ)も入力できますが、最小値は 1 なので 1 に設定されます。</p>
-<p>「更新された回数」というのは、内容が変更された回数という認識で良いでしょう。</p>
-<p>例えば単純に10文字入力すると10回更新した事になりますが、コピー 貼り付け やり直し IMEが有効で日本語入力した場合など、自分が更新したと思われる回数と一致しない場合がありますが、あまり気にしない事です。目安程度に考えましょう。</p>
+<p>「更新された回数」というのは、内容が変更された回数という認識でよいでしょう。</p>
+<p>例えば、単純に10文字入力すると10回更新したことになります。ただし、コピー＆ペースト、やり直し、IMEを使った日本語入力などの場合は、自分が更新したと思う回数と一致しないことがあります。あまり気にせず、目安程度に考えましょう。</p>
 </dd>
 <dt>遅延時間</dt>
 <dd>

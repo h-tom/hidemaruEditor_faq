@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -52,7 +58,7 @@
 <dl>
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
-<p>たとえば、</p>
+<p>例えば、</p>
 <pre class="macro"><code>秀丸エディタ</code></pre>
 <p>という内容で、"秀丸"を検索し削除する為に、</p>
 <pre class="macro"><code>gofiletop;
@@ -65,8 +71,8 @@ endmacro;</code></pre>
 <p>というマクロを作った場合、削除されるのが"秀丸"ではなく、
 "秀"という一文字しか削除できないという状況の対処方法です。</p>
 <p>「その他」→「<span class="env">動作環境</span>」→「検索」→「検索の動作-検索での表示」が［<strong>点滅</strong>］になっていると、検索にマッチした箇所を削除できません。［<strong>範囲選択</strong>］にする必要があります。</p>
-<p>「検索での表示」が［点滅］になっている場合、選択されているように見えるますが、実際は選択されていません。その為、「delete;」等の命令を実行しても、カーソル位置にある文字を消すだけの動作になります。
-(範囲選択していれば、選択範囲が削除されますが、範囲選択されていないので、対象がカーソル位置のみになっている)</p>
+<p>「検索での表示」が［点滅］になっている場合、選択されているように見えるますが、実際は選択されていません。そのため、「delete;」等の命令を実行しても、カーソル位置にある文字を消すだけの動作になります。
+(範囲選択していれば選択範囲が削除されますが、範囲選択されていないので対象がカーソル位置のみになっている)</p>
 <p>「setcompatiblemode文」を使えば、マクロ実行時に「検索での表示」の設定を、一時的に変更できます。</p>
 <pre class="macro"><code>setcompatiblemode 0x00000200；</code></pre>
 <p>setcompatiblemode文の設定抜粋</p>

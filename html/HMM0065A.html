@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -65,7 +71,7 @@ endmacro;
 <dl>
 <dt><span class="mark_dt3">[参考]</span></dt>
 <dd>
-<p>あまり使う事はないでしょうが(^^;、２次元配列を使えば以下の様な事もできます。</p>
+<p>あまり使うことはないでしょうが(^^;、２次元配列を使えば以下の様なこともできます。</p>
 <pre class="macro"><code>//------- サンプルマクロ -------//
 $a[0][0] = &quot;メニュー１の項目１&quot;;
 $a[0][1] = &quot;メニュー１の項目２&quot;;

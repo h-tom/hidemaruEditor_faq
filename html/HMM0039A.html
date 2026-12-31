@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -53,8 +59,8 @@
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
 <p>検索ダイアログボックスを「単語の検索」だけがオンになっている状態で出したいわけですね。「単語の検索」のダイアログボックスを出すためのマクロ文<code>findword</code>があります。引数はありません。</p>
-<p>秀丸エディタ Ver4.10から、マクロに"searchdialog文"が追加されました。
-searchdown/searchup文と同じ引数を指定し、検索ダイアログを開く事が出来ます。</p>
+<p>秀丸エディタ Ver.4.10から、マクロに"searchdialog文"が追加されました。
+searchdown/searchup文と同じ引数を指定し、検索ダイアログを開くことができます。</p>
 </dd>
 </dl>
 </div>

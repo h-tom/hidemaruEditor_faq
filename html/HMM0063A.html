@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -52,7 +58,7 @@
 <dl>
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
-<p>ワープロソフトでやるような自由な「タブ指定」はできませんが、以下の様なやり方で何とか(^^;揃える事はできます。</p>
+<p>ワープロソフトでやるような自由な「タブ指定」はできませんが、以下の様なやり方で何とか(^^;揃えることはできます。</p>
 <pre class="macro"><code>//------- サンプルマクロ -------//
 
 menu &quot;1.   Test 1&quot;,
@@ -60,11 +66,11 @@ menu &quot;1.   Test 1&quot;,
      &quot;100. Test 3&quot;;
 menu &quot;1.\tTest 1&quot;,
      &quot;10.\tTest 2&quot;,
-     &quot;100.\tTest 3&quot;; //タブ(\t)は一つだけ使用可
+     &quot;100.\tTest 3&quot;; //タブ(\t)は1つだけ使用可
 endmacro;
 
 // ---------------------------- //</code></pre>
-<p>※ 上記の２つの表示の違いを比べてみて下さい。</p>
+<p>※ 上記の２つの表示の違いを比べてみてください。</p>
 </dd>
 </dl>
 </div>

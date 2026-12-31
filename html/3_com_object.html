@@ -12,6 +12,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -53,10 +59,10 @@
 <h3>【０】COMオブジェクトとは</h3>
 <p>COMとは Component Object Model の略です。
 Windowsでソフトウェアの機能を部品化して、外部から呼び出して利用する仕組みを定めた技術仕様になります。</p>
-<p>ただし、現状(2026/09/16現在)では古い技術になっています。とはいえ、使えなくなったという事ではありません。
+<p>ただし、現状(2026/12/30現在)では古い技術になっています。とはいえ、使えなくなったということではありません。
 Word Excel などの Office製品等、対応しているアプリケーションもまだあります。
 OS に標準添付されている「Windows Script Host」や OS自体の機能にも残っています。</p>
-<p>秀丸マクロで出来ないことでもCOMオブジェクトを使えば可能になることもあるので、使い方を覚えておくのも良いでしょう。(いつまで使えるかはわかりませんが)</p>
+<p>秀丸マクロでできないことでもCOMオブジェクトを使えば可能になることもあるので、使い方を覚えておくのもよいでしょう。(いつまで使えるかはわかりませんが)</p>
 <p>ここでは、OSに標準搭載されている「Windows Script Host」等を使って説明します。</p>
 </section>
 <section id="SETTING" class="level3">
@@ -65,11 +71,11 @@ OS に標準添付されている「Windows Script Host」や OS自体の機能�
 <p>今回は以下のCOMオブジェクトを使用します。</p>
 <ol type="1">
 <li><p>「Windows Script Host」の各種オブジェクト</p>
-<p>以前はchm形式の日本語ヘルプがダウンロードできましたが、現時点(2026/09/16)ではダウンロード出来なくなっています。</p>
-<p>その為、Microsoftのwebサイトを参照します。</p>
+<p>以前はchm形式の日本語ヘルプがダウンロードできましたが、現時点(2026/12/30)ではダウンロードできなくなっています。</p>
+<p>そのため、Microsoftのwebサイトを参照します。</p>
 <p>トップページは<a href="https://learn.microsoft.com/ja-jp/previous-versions/windows/scripting/cc392483(v=msdn.10)" class="externallink" target="_blank" rel="noopener">Microsoft Windows スクリプト テクノロジ</a>になります。今回使用する<a href="https://learn.microsoft.com/ja-jp/previous-versions/windows/scripting/cc364455(v=msdn.10)" class="externallink" target="_blank" rel="noopener">Windows Script Host</a>を選び、<a href="https://learn.microsoft.com/ja-jp/previous-versions/windows/scripting/cc364460(v=msdn.10)" class="externallink" target="_blank" rel="noopener">リファレンス</a>から<a href="https://learn.microsoft.com/ja-jp/previous-versions/windows/scripting/cc364453(v=msdn.10)" class="externallink" target="_blank" rel="noopener">オブジェクト</a>を選びます。</p>
 <p>このページにある各種オブジェクトを使用します。</p>
-<p>このページに記載されている全てのオブジェクトが使える訳ではないので、注意してください。</p>
+<p>このページに記載されているすべてのオブジェクトが使える訳ではないので、注意してください。</p>
 <ul>
 <li>WScript オブジェクト は、ホストプログラム(cscript.exe、wscript.exe)のルートオブジェクトで外部からは使用できません。</li>
 <li>WshArgumentsオブジェクト WshNamedオブジェクト WshUnnamedオブジェクト は、ホストプログラム(cscript.exe、wscript.exe)から実行した時に引数を取得するためのオブジェクトなので、秀丸マクロからでは使い道がありません。</li>
@@ -81,7 +87,7 @@ Script ランタイム−<a href="https://learn.microsoft.com/ja-jp/previous-ver
 <p><a href="https://learn.microsoft.com/ja-jp/windows/win32/shell/shell" class="externallink" target="_blank" rel="noopener">Shell object (Windows)</a></p></li>
 </ol>
 <p>各オブジェクトのリンク先には、使用できる プロパティ メソッド の説明があります。この情報を元に、秀丸マクロを作成していくことになります。
-(逆に言うと、このような情報がない場合にはマクロの作成は出来ません)</p>
+(逆に言うと、このような情報がない場合にはマクロの作成はできません)</p>
 <p>Office製品を対象とする場合には、各製品の「VBA リファレンス」が参考になります。ただし、秀丸マクロは基本的には文字と整数しか扱えないので、そのままでは使えない場合もあります。</p>
 <p>秀丸マクロ側は<a href="https://help.maruo.co.jp/hidemac/html/230_Com.html" class="externallink" target="_blank" rel="noopener">「COMの呼び出し」</a>にある、関数/文 を使うことになります。</p>
 <p>プロパティの呼び出し/設定や、メソッドで戻り値が、数値/文字/オブジェクトの場合で命令が異なるので少し複雑です。また戻り値によって命令が異なるので、使用するCOMオブジェクトの情報がないと何を使っていいのか判断に困まります。</p>
@@ -102,8 +108,8 @@ Script ランタイム−<a href="https://learn.microsoft.com/ja-jp/previous-ver
 <section id="MACRO-1" class="level4">
 <h4>【２．１】「Windows Script Host」の "WshShell" オブジェクトを使ってみる</h4>
 <p>WshShell オブジェクト にある、"Popup"メソッドを使ってみます。</p>
-<p>秀丸マクロの message文 と同じメッセージを表示する命令ですが、タイムアウト時間を設定でき自動で閉じることが出来ます。<br />
-(秀丸エディタ Ver.8.75から message文が拡張され、タイムアウトする事も可能)</p>
+<p>秀丸マクロの message文 と同じメッセージを表示する命令ですが、タイムアウト時間を設定でき自動で閉じることができます。<br />
+(秀丸エディタ Ver.8.75から message文が拡張され、タイムアウトすることも可能)</p>
 <p>Popupメソッドの引数、戻り値は以下になります。</p>
 <pre class="macro"><code>intButton = object.Popup(strText,[nSecondsToWait],[strTitle],[nType])</code></pre>
 <ul>
@@ -201,16 +207,16 @@ message str(#BtnCode);
 //オブジェクトの解放
 releaseobject #WshShell;
 endmacro;</code></pre>
-<p>エラー検出処理が入っているのでWSH(VBScript)と比較するとマクロが冗長になっています。エラー検出をしないと正常動作しない場合、どこでエラーになっているのか追いかけるのが大変です。面倒ですがある程度動作確認が出来るまでは、各メソッドの呼び出しやプロパティアクセス毎にチェックする事をお勧めします。</p>
-<p>また、WSH(VBScript JScript)をつかって、事前に秀丸マクロで実行したい処理を実行してみるのも良いです。そもそも処理方法自体が間違っているのか、秀丸マクロに変換する時点で間違っているのか判断の材料になります。</p>
+<p>エラー検出処理が入っているのでWSH(VBScript)と比較するとマクロが冗長になっています。エラー検出をしないと正常動作しない場合、どこでエラーになっているのか追いかけるのが大変です。面倒ですがある程度動作確認ができるまでは、各メソッドの呼び出しやプロパティアクセス毎にチェックすることをお勧めします。</p>
+<p>また、WSH(VBScript JScript)をつかって、事前に秀丸マクロで実行したい処理を実行してみるのもよいです。そもそも処理方法自体が間違っているのか、秀丸マクロに変換する時点で間違っているのか判断の材料になります。</p>
 </section>
 <section id="MACRO-2" class="level4">
 <h4>【２．２】"Shell"オブジェクトと、"FileSystemObject"オブジェクトを使ってみる</h4>
 <p>次に、"Shell"オブジェクトと"FileSystemObject"オブジェクトを使ってファイルの一覧を新規秀丸エディタに出力します。
 "Shell"オブジェクトでフォルダを選択し、"FileSystemObject"オブジェクトでファイル一覧を取得します。ファイル一覧(コレクション)にアクセスするため、"getcollection"を使っています。</p>
-<p>このマクロでは、色々なオブジェクトのプロパティ・メソッドを使っているので戻り値の型に従い getpropobj / getpropstr / callmethod_returnobj / callmethod_returnstr を使い分けています。</p>
+<p>このマクロでは、いろいろなオブジェクトのプロパティ・メソッドを使っているので戻り値の型に従い getpropobj / getpropstr / callmethod_returnobj / callmethod_returnstr を使い分けています。</p>
 <p>各メソッド・プロパティの説明に従い適切な命令を使う必要がありますが、どうしてもわからない場合は、
-<strong>"member文", "member関数"</strong>を使う方法もあります。(プロパティは取得する場合のみで、セットすることは出来ない)</p>
+<strong>"member文", "member関数"</strong>を使う方法もあります。(プロパティは取得する場合のみで、セットすることはできない)</p>
 <pre class="macro"><code>// ファイル一覧の取得
 newfile;
 
@@ -243,7 +249,7 @@ insert &quot;getfolder オブジェクト取得\n&quot;;
 
 //wshだと以下の一文でpathプロパティを取得できるが、
 //  Searchfolder = getfolder.Items.Item.path
-//秀丸マクロだと1個づつ順番に取得していく
+//秀丸マクロだと1個ずつ順番に取得していく
 //Folder オブジェクトから FolderItems オブジェクトを取得
 //FolderItems オブジェクトから FolderItem オブジェクトを取得
 //FolderItem オブジェクトの pathプロパティを参照する
@@ -285,7 +291,7 @@ if(strlen($chk_ext) &gt; 0){
     insert &quot;表示するファイルの種類:&quot; + $chk_ext + &quot;\n&quot;;
     $chk_ext = &quot;;&quot; + $chk_ext;
 }else{
-    insert &quot;表示するファイルの種類:全て\n&quot;;
+    insert &quot;表示するファイルの種類:すべて\n&quot;;
 }
 
 //ファイル一覧の取得
@@ -360,11 +366,11 @@ endmacro;</code></pre>
 <p>秀丸エディタマクロで使用できるのは 数値・文字列 だけですがメソッド・プロパティの戻り値がバイナリデータの場合や、引数にオブジェクト・バイナリデータを指定する場合もあります。</p>
 <p>そのような場合に、allowobjparam 文を使用します。</p>
 <ul>
-<li>引数に「1」を指定すると、数値をオブジェクトとして解釈する事を許可します。</li>
-<li>引数に「2」を指定すると、文字列をバイト配列(バイナリデータ)として解釈する事を許可します。</li>
+<li>引数に「1」を指定すると、数値をオブジェクトとして解釈することを許可します。</li>
+<li>引数に「2」を指定すると、文字列をバイト配列(バイナリデータ)として解釈することを許可します。</li>
 <li>引数に「0」を指定すると、「1」 「2」の許可を無効化します。</li>
 </ul>
-<p>第二引数以降を指定すると、呼び出すメソッド等のパラメータに対し対象を個別に指定することが出来ます。</p>
+<p>第二引数以降を指定すると、呼び出すメソッド等のパラメータに対し対象を個別に指定することができます。</p>
 <div class="mark_dt">
 <dl>
 <dt>オブジェクトを引数に渡す場合</dt>
@@ -390,7 +396,7 @@ $ret = callmethod_returnstr(#lib, &quot;GetArrayListDataType&quot;, #array, #n);
 $ret = callmethod_returnstr(#lib, &quot;GetArrayListDataType&quot;, #array, #n);
 allowobjparam 0;</code></pre>
 <p>この場合、callmethod_returnstr 文が<span class="attention_red">失敗した場合</span>、パラメータの数値部分を「オブジェクト」として<span class="attention_red">再度実行</span>します。</p>
-<p>気をつけないといけないのは、<strong>callmethod_returnstr 文の呼び出しが失敗しない場合、再実行されない</strong>事です。</p></li>
+<p>気をつけないといけないのは、<strong>callmethod_returnstr 文の呼び出しが失敗しない場合、再実行されない</strong>ことです。</p></li>
 <li><p>使い方その2</p>
 <p>対象となるパラメータを指定します。</p>
 <p>allowobjparam 文で、<strong>第二引数以降を指定すると、対象になるパラメータの扱いを指定できます。</strong>呼び出すメソッドの引数の数に応じて、解釈する方法を順に指定します。引数の意味を変換しない場合は、「0」を指定します。</p>
@@ -401,7 +407,7 @@ allowobjparam 0;</code></pre>
 $ret = callmethod_returnstr(#lib, &quot;GetArrayListDataType&quot;, #array, #n);
 allowobjparam 0;</code></pre></li>
 </ul>
-<p>allowobjparamで変換を有効にした場合は、<span class="attention_red">解除する</span>のを忘れないようにしましょう。解除しない場合は、他のメソッドやプロパティにも影響してしまします。</p>
+<p>allowobjparamで変換を有効にした場合は、<span class="attention_red">解除する</span>のを忘れないようにしましょう。解除しない場合は、他のメソッドやプロパティにも影響してしまいます。</p>
 </dd>
 <dt>バイト配列を引数に渡したし、戻り値で受け取る場合</dt>
 <dd>
@@ -489,7 +495,7 @@ if(getresultex(10)!=false){
 </ul>
 <p>詳細は、以下のページから各クラスのページを参照してください。<br />
 <a href="https://learn.microsoft.com/ja-jp/dotnet/api/system.collections?view=netframework-4.8" class="externallink" target="_blank" rel="noopener">System.Collections 名前空間</a>
-"ArrayList"は、動的配列なので配列サイズは気にしなくても良いし、ソート/逆順ソートも可能になってます。</p>
+"ArrayList"は、動的配列なので配列サイズは気にしなくてもよいし、ソート/逆順ソートも可能になってます。</p>
 <p>連想配列は、WSHでも可能で、<a href="https://learn.microsoft.com/ja-jp/previous-versions/windows/scripting/cc428065(v=msdn.10)" class="externallink" target="_blank" rel="noopener">Dictionary オブジェクト</a>を使います。</p>
 </section>
 <section id="SCOPE" class="level4">
@@ -527,7 +533,7 @@ if(getresultex(10) == false){
 releaseobject #WshShell;
 endmacro;</code></pre>
 <p>DLLの場合と違い、呼び出しに失敗してもマクロの実行は止まらない為、異常には気がつきにくいです。
-(メソッドの呼び出し、プロパティアクセス後は、エラーチェックをした方が良いです)</p>
+(メソッドの呼び出し、プロパティアクセス後は、エラーチェックをした方がよいです)</p>
 </section>
 <section id="TYPE" class="level4">
 <h4>COMコンポーネントのメソッドの戻り値や、プロパティの型がわからない場合の確認方法</h4>

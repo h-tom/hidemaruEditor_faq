@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -47,7 +53,7 @@
 <li><a href="./2_find.html">検索</a></li>
 <li><a href="./2_replace.html">置換</a></li>
 <li><a href="./2_grep.html">grep/タグジャンプ</a></li>
-<li><a href="./2_mark.html">編集位置のマーク及び検索</a></li>
+<li><a href="./2_mark.html">編集位置のマークおよび検索</a></li>
 <li><a href="./2_custom.html">秀丸のカスタマイズ</a></li>
 <li><a href="./2_fuzzy.html">あいまい検索</a></li>
 <li><a href="./2_convert.html">変換モジュール</a></li>

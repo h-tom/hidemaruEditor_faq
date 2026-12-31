@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -57,7 +63,7 @@
 具体的には、このような特殊文字は半角の「\」とその後ろに特定の文字を組み合わせることによって書き表す、という「きまり」になっています。</p>
 <p>逆にいうと、「\」の文字を書きたいときに単に「\」と書くとよろしくないということになります。</p>
 <p>以下では、これらの特殊文字や「\」自体を表記したい時の書き方を簡単にまとめてあります。</p>
-<p>秀丸エディタ Ver.8.66から、C++11のRaw文字列リテラルやC#の逐語的リテラル文字列 記法が使用出来るようになりました。この記法を使用すれば、「\」によるエスケープなしで、記述した文字列をそのまま、変数に入力できます。<br />
+<p>秀丸エディタ Ver.8.66から、C++11のRaw文字列リテラルやC#の逐語的リテラル文字列 記法が使用できるようになりました。この記法を使用すれば、「\」によるエスケープなしで、記述した文字列をそのまま、変数に入力できます。<br />
 (記法によっては制限があります。「<a href="#STRINGLITERAL">Ver.8.66以降の場合</a>」を参照)</p>
 <p>秀丸エディタ Ver.9.19から、C# 11 Raw string のような記法も使えます。(「<a href="#CS11STYLE">Ver.9.19以降の場合</a>」を参照)</p>
 </section>
@@ -179,7 +185,7 @@ HMJRE.DLLは渡された文字列を「解析」してその中に「\nという
 <code>"\\\\n"</code>という書き方になるのです。</p>
 <p>上記のマクロを見て「あれっ、改行って確か「\n」だから、「<code>searchdown "\\n",regular;</code>」じゃないの。試しに動かしたら、ちゃんと検索したぞー」とおっしゃる方もおられると思います。<br />
 これは、HMJRE.DLLが一応「改行文字そのもの」を送られてきた場合にも対応しているから動作しています。が、これは一般的な表記ではないので、複雑な文字列になると検索できない場合があります。というわけで、<code>"\\\\n"</code>と書くようにしましょう。</p>
-<p>この表記法は改行だけに限らず、\を使う表記すべてに当てはまります。ということで、たとえばタブ文字を検索したい場合は</p>
+<p>この表記法は改行だけに限らず、\を使う表記すべてに当てはまります。ということで、例えばタブ文字を検索したい場合は</p>
 <pre class="macro"><code>searchdown &quot;\\t&quot;, regular;</code></pre>
 <p>となりますし、\ という１文字を（正規表現中で）検索したいときには</p>
 <pre class="macro"><code>searchdown &quot;\\\\&quot;, regular;</code></pre>
@@ -192,7 +198,7 @@ HMJRE.DLLは渡された文字列を「解析」してその中に「\nという
 <p>が正解です。ダブルクォーテーションマークは制御文字でなく普通の文字なので、\"
 でダブルクォーテーションマーク１文字をHMJRE.DLLに渡せるからです。あるいは、以下のようにして「\"という２文字の文字列」をHMJRE.DLLに渡しても動作します。</p>
 <pre class="macro"><code>searchdown &quot;\\\&quot;&quot;, regular;</code></pre>
-<p>もし、マクロ内で正規表現がうまく動かない場合は、使用する正規表現を message文で表示してみてください。表示される内容がHMJRE.DLLに渡される文字列となるので、実際にどのような文字列が渡されているのか確認出来ます。</p>
+<p>もし、マクロ内で正規表現がうまく動かない場合は、使用する正規表現を message文で表示してみてください。表示される内容がHMJRE.DLLに渡される文字列となるので、実際にどのような文字列が渡されているのか確認できます。</p>
 </section>
 <section id="SUPPLEMENT" class="level3">
 <h3>【４】補足</h3>
@@ -219,7 +225,7 @@ HMJRE.DLLは渡された文字列を「解析」してその中に「\nという
 </section>
 <section id="STRINGLITERAL" class="level4">
 <h4>Ver.8.66以降の場合</h4>
-<p>秀丸エディタ Ver.8.66から、C++11のRaw文字列リテラルや、C#の逐語的リテラル文字列 の記法が使用出来るようになりました。この記法を使えば、文字列を見やすく記述可能になります。</p>
+<p>秀丸エディタ Ver.8.66から、C++11のRaw文字列リテラルや、C#の逐語的リテラル文字列 の記法が使用できるようになりました。この記法を使えば、文字列を見やすく記述可能になります。</p>
 <div class="mark_dt">
 <dl>
 <dt>Raw文字列リテラル</dt>
@@ -315,8 +321,8 @@ message @&quot;&quot;&quot;Raw文字列
 </dl>
 </div>
 <hr />
-<p>例として「message文」を使いましたが、文字列を指定する箇所なら何処でもこの記法が使えます。正規表現パターンを指定する場合にも使用できるので、見やすくなります。</p>
-<p>また、ファイルパスを記述する際に、エクスプローラ等からコピーした文字列をそのまま使う事もできます。</p>
+<p>例として「message文」を使いましたが、文字列を指定する箇所ならどこでもこの記法が使えます。正規表現パターンを指定する場合にも使用できるので、見やすくなります。</p>
+<p>また、ファイルパスを記述する際に、エクスプローラ等からコピーした文字列をそのまま使うこともできます。</p>
 <pre class="macro"><code>openfile @&quot;C:\Program Files\Hidemaru\HIDEMARU.TXT&quot;;</code></pre>
 </section>
 <section id="ver.9.19以降の場合" class="level4">
@@ -326,7 +332,7 @@ message @&quot;&quot;&quot;Raw文字列
 <li><a href="https://help.maruo.co.jp/hidemac/html/010_Intro.html" class="externallink" target="_blank" rel="noopener">秀丸マクロヘルプ</a> - <a href="https://help.maruo.co.jp/hidemac/html/040_Statement.html" class="externallink" target="_blank" rel="noopener">式について</a> - <a href="https://help.maruo.co.jp/hidemac/html/040_Statement_String.html#cs11" class="externallink" target="_blank" rel="noopener">文字列の「"""」から始まる文字列</a>を参照</li>
 <li><a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/raw-string" class="externallink" target="_blank" rel="noopener">Raw string literals - """ - C#</a></li>
 </ul>
-<p>「"""」から始め、「"""」で末尾と判断します。「"(ダブルクォート)」の連続数は3個以上あればよく、先頭と末尾の個数は同じにする事。</p>
+<p>「"""」から始め、「"""」で末尾と判断します。「"(ダブルクォート)」の連続数は3個以上あればよく、先頭と末尾の個数は同じにすること。</p>
 <ul>
 <li><p>一行で書く場合は、単純にで囲むだけです。</p>
 <pre class="macro"><code>message &quot;&quot;&quot;先頭と末尾は3個なので、&quot;&quot;(2個) まではそのまま記述可能&quot;&quot;&quot;;</code></pre></li>

@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -54,7 +60,7 @@
 <dd>
 <p>表示されている文字列を正確に指定する必要があります。
 (英語の大文字小文字は無視してくれますが、基本的には完全一致だと思ってください)</p>
-<p>その為、ウィンドウキャプションを調べるツール等で、事前に正確な文字列を調査する必要があります。</p>
+<p>そのため、ウィンドウキャプションを調べるツール等で、事前に正確な文字列を調査する必要があります。</p>
 </dd>
 </dl>
 </div>

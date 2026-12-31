@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -114,8 +120,8 @@
 </table>
 </div>
 </div>
-<p>結果的に、スクロールさせるとカーソルが移動する事になります。</p>
-<p>その為、範囲選択中にマウスでスクロールさせると、カーソル移動にともない選択範囲が変化してしまいます。</p>
+<p>結果的に、スクロールさせるとカーソルが移動することになります。</p>
+<p>そのため、範囲選択中にマウスでスクロールさせると、カーソル移動にともない選択範囲が変化してしまいます。</p>
 <p>この動作は、「その他」-<span class="env">「動作環境」</span>-「表示/操作」-「カーソル移動」にある、「スクロールしてもカーソル位置は固定」で変更できます。</p>
 <p><img src="./HME0100A_01.png" width="423" height="147" alt="スクロールしてもカーソル位置は固定" /><br />
 </p>

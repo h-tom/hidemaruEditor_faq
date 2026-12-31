@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -40,7 +46,7 @@
 <hr />
 <section id="grep" class="level2">
 <h2>grep/タグジャンプ</h2>
-<p>現在編集しているファイルの内容や、あるフォルダに置かれている複数のファイルから、特定の文字列を含んだ行を全て調べる事ができます(<strong>grep("ぐれっぷ"と読む(^^;)機能</strong>)。<br />
+<p>現在編集しているファイルの内容や、あるフォルダに置かれている複数のファイルから、特定の文字列を含んだ行をすべて調べることができます(<strong>grep("ぐれっぷ"と読む(^^;)機能</strong>)。<br />
 また、調べた結果の出力ファイルを使って文字列の見つかった行(ファイル)へ直接移動ができます(<strong>タグジャンプ機能</strong>)。</p>
 <ul>
 <li><a href="#process">[手順]</a></li>
@@ -56,27 +62,27 @@
 </ul>
 <section id="process" class="level3">
 <h3>[手順]</h3>
-<p>例えば、<strong>c:\diary</strong> フォルダにある <strong>txt</strong> という拡張子を持つファイルから、「<strong>Love</strong>」という文字列を含む全ての行を調べたいとします。</p>
+<p>例えば、<strong>c:\diary</strong> フォルダにある <strong>txt</strong> という拡張子を持つファイルから、「<strong>Love</strong>」という文字列を含むすべての行を調べたいとします。</p>
 <ol type="1">
-<li><p>メニューバーから「<strong>検索→grepの実行</strong>」を選択して下さい。</p>
+<li><p>メニューバーから「<strong>検索→grepの実行</strong>」を選択してください。</p>
 <p><img src="./2_grep_01.png" width="464" height="338" alt="grepダイアログ" /><br />
 </p></li>
-<li><p>一番上にある「<strong><span class="font_blue">検索する文字列</span></strong>」の部分に探したい文字列(今の例だと「<strong>Love</strong>」)を記入して下さい。</p>
+<li><p>一番上にある「<strong><span class="font_blue">検索する文字列</span></strong>」の部分に探したい文字列(今の例だと「<strong>Love</strong>」)を記入してください。</p>
 <p>通常は1行のみですが、複数行入力もできます。「<strong><span class="font_blue">検索する文字列</span></strong>」入力欄横にある<strong>&#9205;</strong>マークを押すと表示されるメニューから、「<strong>複数行</strong>」を選択します。</p>
 <p><img src="./2_grep_08.png" width="496" height="135" alt="複数行入力" /><br />
 </p></li>
 <li><p>その下にある「<strong><span class="font_blue">検索するファイル</span></strong>」の部分に、検索対象となるファイル名を記入します(今の例だと「<strong>*.txt</strong>」)。<br />
-※現在編集中の内容に対して実行したい時は、入力ボックスの右端にある矢印 <strong>∨</strong> をクリックして"<strong>(現在の内容)</strong>"を選択して下さい。<br />
+※現在編集中の内容に対して実行したい時は、入力ボックスの右端にある矢印 <strong>∨</strong> をクリックして"<strong>(現在の内容)</strong>"を選択してください。<br />
 　<img src="./2_grep_06.png" width="356" height="54" alt="現在の内容" /><br />
 </p>
 <p>※ファイル名には<strong>MS-DOS</strong>のコマンドライン入力でお馴染み(?)の「<strong>ワイルドカード</strong>」が使用できます。<br />
-　ワイルドカードとは、<code>"*"</code>(アスタリクス) と <code>"?"</code> (クエスチョンマーク) の事で、</p>
+　ワイルドカードとは、<code>"*"</code>(アスタリスク) と <code>"?"</code> (クエスチョンマーク) のことで、</p>
 <ul>
 <li><code>"*"</code>は、0文字以上の文字列</li>
 <li><code>"?"</code>は、0文字、または1文字</li>
 </ul>
 <p>　を表します。</p>
-<p>複数のファイル名を入力したい時は、ファイル名を<span class="monospace">";"</span>(半角のセミコロン)で区切って下さい。</p>
+<p>複数のファイル名を入力したい時は、ファイル名を<span class="monospace">";"</span>(半角のセミコロン)で区切ってください。</p>
 <pre class="macro"><code>例) *.txt;file\_?.man;a.doc</code></pre>
 <p>上記の例では、</p>
 <dl>
@@ -94,27 +100,27 @@
 </dd>
 </dl>
 <p>の3つから検索することになります。</p>
-<p><span class="attention_red">「検索するファイル」</span>に関しては、<a href="#SUPPLEMENTATION">[補足]</a>−<a href="#SUPPLEMENTATION-4">検索するファイル</a> も参照。除外したいファイルの設定が出来ます。</p>
-<p>Ver.8.73から、「<strong><span class="font_blue">検索するファイル</span></strong>」の部分に、直接「<span class="attention_red">除外したい拡張子</span>」を指定する事が出来ます。「<span class="attention_red">除外したい拡張子</span>」を指定すると、「動作環境」で除外設定した拡張子と直接指定した拡張子が、除外対象になります。
+<p><span class="attention_red">「検索するファイル」</span>に関しては、<a href="#SUPPLEMENTATION">[補足]</a>−<a href="#SUPPLEMENTATION-4">検索するファイル</a> も参照。除外したいファイルの設定ができます。</p>
+<p>Ver.8.73から、「<strong><span class="font_blue">検索するファイル</span></strong>」の部分に、直接「<span class="attention_red">除外したい拡張子</span>」を指定することができます。「<span class="attention_red">除外したい拡張子</span>」を指定すると、「動作環境」で除外設定した拡張子と直接指定した拡張子が、除外対象になります。
 (「動作環境」の設定を上書きするわけではない)</p>
 <pre class="macro"><code>&lt;!*.xxx&gt;</code></pre>
 <p>「<code>&lt;!</code>」に続き、除外したい内容を記述し、「<code>&gt;</code>」で閉じます。複数指定する場合は「<code>;</code>」で区切って入力します。</p>
 <pre class="macro"><code>例1)*.*&lt;!*.txt&gt;
 例2)*.*&lt;!*.txt;*.html&gt;</code></pre>
-<p>例1)は、<code>"*.*"</code>(全てのファイル)を対処とするが、<code>"*.txt"</code> は除外。<br />
-例2)は、<code>"*.*"</code>(全てのファイル)を対処とするが、<code>"*.txt"</code> と <code>"*.html"</code> は除外。</p>
+<p>例1)は、<code>"*.*"</code>(すべてのファイル)を対処とするが、<code>"*.txt"</code> は除外。<br />
+例2)は、<code>"*.*"</code>(すべてのファイル)を対処とするが、<code>"*.txt"</code> と <code>"*.html"</code> は除外。</p>
 <p>となります。</p>
 <p>除外するファイルの入力をアシストする機能もあります。<a href="#SUPPLEMENTATION-6">補助メニュー</a>を参照してください。</p></li>
 <li><p>その下にある「<strong>検索するフォルダ</strong>」で、検索対象のファイルのあるフォルダを選択します(今の例だと「<strong>c:\diary</strong>」)。「...」ボタンを押すと、フォルダ参照ダイアログが開きフォルダを選択可能です。</p>
-<p>Ver.8.85から、「<strong><span class="font_blue">検索するファイル</span></strong>」の部分に、「<span class="attention_red">除外したいフォルダ</span>」を指定する事が出来ます。</p>
+<p>Ver.8.85から、「<strong><span class="font_blue">検索するファイル</span></strong>」の部分に、「<span class="attention_red">除外したいフォルダ</span>」を指定することができます。</p>
 <pre class="macro"><code>&lt;!フォルダ名\&gt;</code></pre>
 <p>「<code>&lt;!</code>」に続き除外したいフォルダ名記述し「<code>&gt;</code>」で閉じます。<span class="attention_red">フォルダ名の最後には必ず 「<code>\</code>」 を付けること。</span>複数指定する場合は「<code>;</code>」で区切って入力します。</p>
 <pre class="macro"><code>例1)*.*&lt;!folder1\&gt;
 例2)*.*&lt;!folder1\;folder2\&gt;
 例3)*.*&lt;!folder*\&gt;</code></pre>
-<p>例1)は、<code>"*.*"</code>(全てのファイル)を対処とするが、<code>"folder1"</code> は除外。<br />
-例2)は、<code>"*.*"</code>(全てのファイル)を対処とするが、<code>"folder1"</code> と <code>"folder2"</code> は除外。<br />
-例3)は、<code>"*.*"</code>(全てのファイル)を対処とするが、<code>"folder*"</code> にマッチするフォルダは除外。</p>
+<p>例1)は、<code>"*.*"</code>(すべてのファイル)を対処とするが、<code>"folder1"</code> は除外。<br />
+例2)は、<code>"*.*"</code>(すべてのファイル)を対処とするが、<code>"folder1"</code> と <code>"folder2"</code> は除外。<br />
+例3)は、<code>"*.*"</code>(すべてのファイル)を対処とするが、<code>"folder*"</code> にマッチするフォルダは除外。</p>
 <p>となります。</p>
 <p>除外するフォルダの入力をアシストする機能もあります。<a href="#SUPPLEMENTATION-6">補助メニュー</a>を参照してください。</p></li>
 <li><p>チェックボックスの内、該当する物にチェックをします。</p>
@@ -125,10 +131,10 @@
 この項目がONになっていると、「<strong>Lover</strong>」や「<strong>ILoveNY</strong>」等のある単語の一部になっている場合は検索されません。ここで言う「<strong>単語</strong>」とは<strong>半角英字とアンダースコア("_")のみで構成された文字(列)</strong>を指します。</p></li>
 <li><p><strong>「<span class="font_blue">正規表現</span>」チェックボックス：</strong><br />
 検索文字列に「<strong>正規表現</strong>」が使える様になります。<br />
-「<strong>正規表現</strong>」は「<a href="./4_regular.html">正規表現について</a>」を参照して下さい。</p></li>
+「<strong>正規表現</strong>」は「<a href="./4_regular.html">正規表現について</a>」を参照してください。</p></li>
 <li><p><strong>「<span class="font_blue">あいまい検索</span>」チェックボックス：</strong><br />
 「正規表現」をさらに便利にした「<strong>あいまい</strong>」な検索が可能になります(全半角同一視等…説明もあいまい(^^;)。<br />
-「<strong>あいまい検索</strong>」は「<a href="./2_fuzzy.html">あいまい検索について</a>」を参照して下さい。</p></li>
+「<strong>あいまい検索</strong>」は「<a href="./2_fuzzy.html">あいまい検索について</a>」を参照してください。</p></li>
 <li><p><strong>「<span class="font_blue">追加の条件</span>」チェックボックス：</strong><br />
 追加の条件に従って検索する範囲を制限できます。<br />
 <a href="./2_find.html">検索</a>の<a href="./2_find.html#SUPPLEMENTATION-1">「追加の条件」について</a>を参照してください。</p></li>
@@ -231,7 +237,7 @@ file1.txt(20): ファイル1の２０行目
 <li><p>見つかったファイルに移動する(タグジャンプ機能)</p>
 <p>結果ウィンドウのファイル名の部分にカーソルがある状態で「<strong>その他→タグジャンプ</strong>」(デフォルトでは<span class="btn-push">F10</span>キー)を選択すると、
 (開かれていない時は開いてから)<strong>そのファイルの該当する行へ移動</strong>できます。</p>
-<p>また、「<strong>バックタグジャンプ</strong>」で元の結果ウィンドウに戻る事もできます。</p>
+<p>また、「<strong>バックタグジャンプ</strong>」で元の結果ウィンドウに戻ることもできます。</p>
 <p>さらに、この結果ウィンドウをファイルとして保存もできて、上記の「<strong>タグジャンプ</strong>」も後から使用できます。
 (ファイル名がフルパスでない場合は、ファイルを開いた箇所からの相対パスになるので、「<strong>検索するフォルダ</strong>」に結果を保存する必要があります)</p></li>
 </ol>
@@ -245,7 +251,7 @@ file1.txt(20): ファイル1の２０行目
 </p>
 <section id="SUPPLEMENTATION-1" class="level4">
 <h4>タグジャンプ</h4>
-<p>設定により、結果ウィンドウのファイル名の部分をダブルクリックする事でタグジャンプさせる事も可能です。「<span class="env">動作環境</span>−検索−grepの動作」にある、「grep結果」の「<strong>grep結果上ではダブルクリック=タグジャンプとする</strong>」にチェックを入れてください。</p>
+<p>設定により、結果ウィンドウのファイル名の部分をダブルクリックすることでタグジャンプさせることも可能です。「<span class="env">動作環境</span>−検索−grepの動作」にある、「grep結果」の「<strong>grep結果上ではダブルクリック=タグジャンプとする</strong>」にチェックを入れてください。</p>
 <p>「タグジャンプ」は秀丸エディタが出力した形式のみ有効ですが、ファイル名と行番号の判定方法をカスタマイズできます。<br />
 「<span class="env">動作環境</span>−その他のコマンド−タグジャンプ」にある、「タグジャンプ」の「<strong>タグジャンプ対象を正規表現で指定</strong>」をONにし、「ファイル名部分」と「行番号部分」を正規表現で指定できます。</p>
 <p><img src="./2_grep_11.png" width="578" height="194" alt="動作環境−タグジャンプ対象を正規表現で指定" /><br />
@@ -257,7 +263,7 @@ file1.txt(20): ファイル1の２０行目
 <p><strong>新タイプ</strong>は<a href="#process">[手順]</a>にあるダイアログで、<strong>普通タイプ</strong>はフォルダ選択画面と一体になっています。</p>
 <p><img src="./2_grep_04.png" width="503" height="388" alt="動作環境−grepダイアログ普通タイプ" /><br />
 </p>
-<p><strong>新タイプ</strong>はフォルダ選択ダイアログが別になっている事もあり、種類も変更可能です。好みに応じて設定を変更してください。</p>
+<p><strong>新タイプ</strong>はフォルダ選択ダイアログが別になっていることもあり、種類も変更可能です。好みに応じて設定を変更してください。</p>
 </section>
 <section id="SUPPLEMENTATION-3" class="level4">
 <h4>検索するフォルダ</h4>
@@ -267,7 +273,7 @@ file1.txt(20): ファイル1の２０行目
 <p><img src="./2_grep_07.png" width="382" height="34" alt="前回のフォルダを使うのピン" /><br />
 </p>
 <p>「<span class="attention_red">ピン留めアイコン</span>」自体を表示するかしないかも、「<span class="env">動作環境</span> − 検索 − grepダイアログ − grepのダイアログボックス」にある「ピン止めボタン表示」のチェックボックスで設定可能です。</p>
-<p>「検索するフォルダ」は、「検索するファイル」と違い、複数箇所の指定は出来ません。</p>
+<p>「検索するフォルダ」は、「検索するファイル」と違い、複数箇所の指定はできません。</p>
 </section>
 <section id="SUPPLEMENTATION-4" class="level4">
 <h4>検索するファイル</h4>
@@ -287,12 +293,12 @@ exeファイルなどテキストではないファイルを、除外します�
 <li><p>拡張子を指定する記述方法<br />
 <span class="monospace">"."</span>(ドット)を含まない拡張子を指定します。実行ファイルの場合、<span class="monospace">".exe"</span> ではなく <span class="monospace">"exe"</span> と指定する。</p>
 <p>複数の拡張子を指定する場合は " "(スペース)で区切る。<br />
-実行ファイル(*.exe)とDLL(*.dll)を除外する場合：<span class="monospace">exe dll</span></p></li>
+実行ファイル(*.exe)とDLL(*.dll)を除外する場合：<span class="monospace"> exe dll</span></p></li>
 <li><p>ワイルドカードを含む文字列を指定する記述方法<br />
-"*"(アスタリクス)、"?"(クエスチョンマーク)を含む場合です。単独の場合はそのまま記述してください。"*.exe"等。</p>
+"*"(アスタリスク)、"?"(クエスチョンマーク)を含む場合です。単独の場合はそのまま記述してください。"*.exe"等。</p>
 <p>複数指定する場合は ";"(セミコロン)で区切る。<br />
-実行ファイル(*.exe)とDLL(*.dll)を除外する場合：<span class="monospace">*.exe;*.dll</span></p>
-<p>ワイルドカードにマッチするかどうかの判定方法は、「拡張子を厳密にチェックする」をONにした時と同じロジックになるとの事。</p></li>
+実行ファイル(*.exe)とDLL(*.dll)を除外する場合：<span class="monospace"> *.exe;*.dll</span></p>
+<p>ワイルドカードにマッチするかどうかの判定方法は、「拡張子を厳密にチェックする」をONにした時と同じロジックになるとのこと。</p></li>
 </ul>
 <p>Ver.8.85から「ワイルドカードを含む文字列を指定する記述方法」の場合、「除外するフォルダ」も指定可能です。フォルダ名の最後には必ず 「<code>\</code>」 を付けること。</p>
 <p>以下の例は、拡張子が dll exe doc のファイルと「temp」というフォルダを除外します。</p>
@@ -301,7 +307,7 @@ exeファイルなどテキストではないファイルを、除外します�
 <li><p>「検索するファイル」でワイルドカード使用した場合の確認方法</p>
 <ul>
 <li><p><span class="font_blue">拡張子と短縮ファイル名を厳密にチェックする。</span><br />
-ワイルドカード使用時のファイル名チェックについての設定です。チェックを入れておく事をお勧めします。</p>
+ワイルドカード使用時のファイル名チェックについての設定です。チェックを入れておくことをお勧めします。</p>
 <ul>
 <li><p>説明</p>
 <p>OSの歴史的な経緯が絡んでいます。<br />
@@ -331,7 +337,7 @@ file3_longname.txt(1): 短縮名ファイルのテスト：file3_longname.txt</c
 file2.htm(1): 短縮名ファイルのテスト：file2.htm</code></pre>
 <p>という結果になり、本来対象にならないはずの「file1.html」が対象になっています。これは、OSが自動的に作成したMS-DOS規格のファイル名「FILE1~1.HTM」が "*.htm" にマッチするからです。</p>
 <p>この動作はOSの仕様で、ワイルドカードを使用したファイル検索すると元の名前だけでなく8.3形式の名前に対してもチェックを行い、どちらかにマッチした場合はマッチしたと判定するためです。</p>
-<p>"<span class="font_blue">拡張子と短縮ファイル名を厳密にチェックする。</span>"にチェックを入れておくと、上記のような事は起こらなくなります。</p></li>
+<p>"<span class="font_blue">拡張子と短縮ファイル名を厳密にチェックする。</span>"にチェックを入れておくと、上記のようなことは起こらなくなります。</p></li>
 </ul></li>
 </ul></li>
 </ul>

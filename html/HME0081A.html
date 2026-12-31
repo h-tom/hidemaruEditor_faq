@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -80,7 +86,7 @@
 <p>「メールアドレス」「ホームページURL」「ファイル名と思わしき場所」認識する文字列は、正規表現によるカスタマイズが可能です。各設定を選択すると「カスタマイズ」ボタンがあり、そのボタンを押すとカスタマイズ用のダイアログが表示されます。「自動判断」ではなく、「正規表現で指定」を選択し、マッチさせる正規表現を指定します。</p>
 <p><img src="./HME0081A_02.png" width="424" height="444" alt="メールアドレス等のカスタマイズ" /><br />
 </p>
-<p>ちなみに、正規表現で「自動判断」と同じ判定を行う事は出来ないとの事。</p>
+<p>ちなみに、正規表現で「自動判断」と同じ判定はできないとのこと。</p>
 </dd>
 </dl>
 </dd>

@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -54,7 +60,7 @@
 </div>
 <section id="ABOUT" class="level3">
 <h3>【０】ここに書いてあること</h3>
-<p>秀丸エディタのマクロの中でも、応用的な機能の中には、2進数の概念やビット演算を使用する事があります。</p>
+<p>秀丸エディタのマクロの中でも、応用的な機能の中には、2進数の概念やビット演算を使用することがあります。</p>
 <p>例えば、以下の物があります。</p>
 <ul>
 <li>検索方法を設定するsetsearch文</li>
@@ -224,7 +230,7 @@
 <dl>
 <dt>[補足]</dt>
 <dd>
-<p>一般には、最上位ビットをマイナス符号と考えて、値の表す範囲を変える符号付き表記も有ります。秀丸マクロの場合、数値と数値変数の表記は 4バイト（32ビット）の符号付き整数になります。1バイトや2バイト分の表記だと、符号無しと同様になります。</p>
+<p>一般には、最上位ビットをマイナス符号と考えて、値の表す範囲を変える符号付き表記も有ります。秀丸マクロの場合、数値と数値変数の表記は 4バイト(32bit)の符号付き整数になります。1バイトや2バイト分の表記だと、符号無しと同様になります。</p>
 </dd>
 </dl>
 </section>

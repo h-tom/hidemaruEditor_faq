@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -56,7 +62,7 @@
 <li><p>execmacroでメモリリークのバグ修正</p></li>
 <li><p>currentmacrobasenameが小文字にならないときがある</p></li>
 <li><p>disabledrawしてるときwindowwidthがおかしくなる</p></li>
-<li><p>getcofigとconfig "x.."で指定できるものにCurLineColorとCurLineColorExを追加</p></li>
+<li><p>getconfigとconfig "x.."で指定できるものにCurLineColorとCurLineColorExを追加</p></li>
 <li><p>findwindow失敗の対策</p></li>
 <li><p>run文で文字列が長すぎると落ちる</p></li>
 <li><p>movetilinenoでエラーメッセージが出ることがある場合の対処</p></li>
@@ -73,7 +79,7 @@
 <li><p>searchdialog, replacedialog,追加</p></li>
 <li><p>find2追加</p></li>
 <li><p>searchoptionのビット11</p></li>
-<li><p>マクロgetcofigとconfig "x"で指定できるものに以下のものを追加</p>
+<li><p>マクロgetconfigとconfig "x"で指定できるものに以下のものを追加</p>
 <ul>
 <li>AutoAdjustOrikaeshi</li>
 <li>BquoteItemized</li>

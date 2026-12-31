@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -117,14 +123,14 @@ Hidemaru.exe を右ドラッグ（Hidemaru.exe の上でマウスの右ボタン
 <h3>【３】注意点など</h3>
 <section id="info-1" class="level4">
 <h4>ファイル名に空白を含む場合</h4>
-<p>コマンドラインは、他のアプリケーションを起動したり他のアプリケーションから起動されたり等、色々使われているので簡単に注意点を示します。</p>
-<p>コマンドラインで、各パラメータ(/b 等)の区切りには、半角スペースが使用されます。また、Windowsではファイルやフォルダの名前に半角スペースが使用可能です。その為、半角スペースを含む名前を指定する場合には、注意が必要です。</p>
+<p>コマンドラインは、他のアプリケーションを起動したり他のアプリケーションから起動されたり等、いろいろ使われているので簡単に注意点を示します。</p>
+<p>コマンドラインで、各パラメータ(/b 等)の区切りには、半角スペースが使用されます。また、Windowsではファイルやフォルダの名前に半角スペースが使用可能です。そのため、半角スペースを含む名前を指定する場合には、注意が必要です。</p>
 <pre class="box_line2"><code>例)秀丸エディタの標準的なインストール先
 　 C:\Program Files\Hidemaru\Hidemaru.exe</code></pre>
 <p>この <code>C:\Program Files\Hidemaru\Hidemaru.exe</code> を単純に半角スペースで分割すると、</p>
 <pre class="box_line2"><code>「C:\Program」と「Files\Hidemaru\Hidemaru.exe」</code></pre>
-<p>になり、<code>hidemaru.exe</code> を起動する事が出来ません。(<code>C:\Program</code> が見つかりませんと言われる)</p>
-<p>その為、半角スペースを含む場合には、全体を「"」(ダブルクオート)で囲みます。</p>
+<p>になり、<code>hidemaru.exe</code> を起動することができません。(<code>C:\Program</code> が見つかりませんと言われる)</p>
+<p>そのため、半角スペースを含む場合には、全体を「"」(ダブルクオート)で囲みます。</p>
 <pre class="box_line2"><code>&quot;C:\Program Files\Hidemaru\Hidemaru.exe&quot;</code></pre>
 <p>秀丸エディタのショートカットで、リンク先のパスが「"」(ダブルクオート)で囲まれているのは、このためです。</p>
 <p>秀丸エディタでファイルを指定して開く場合も同じで、対象のファイルパスに半角スペースを含む場合は、全体を「"」(ダブルクオート)で囲みます。</p>
@@ -167,7 +173,7 @@ file1.txt を開き test.mac を実行するが、file2.txt は開かない。</
 <section id="CMD" class="level3">
 <h3>【４】コマンドプロンプトでの応用</h3>
 <p>コマンドプロンプトを使うと、複数のファイルにマクロを実行できます。
-(実行するマクロはチョットした注意点があります)</p>
+(実行するマクロはちょっとした注意点があります)</p>
 <p>詳細は、[HMM0084A]<a href="./HMM0084A.html">●フォルダにある複数のファイルにマクロを実行したい</a>を参照してください。</p>
 </section>
 <section id="SUPPLEMENT" class="level3">

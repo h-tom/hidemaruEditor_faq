@@ -12,6 +12,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -107,7 +113,7 @@ Ver.8以降は「名前をつけてデスクトップを保存」も可能にな
 </dd>
 <dt>新規に秀丸エディタを起動するとき自動でデスクトップ復元する</dt>
 <dd>
-<p>ほかの秀丸エディタがいない状態で新規に秀丸エディタを起動した場合、デスクトップ復元を自動的に行います。常駐秀丸から起動する場合や、既に他の秀丸エディタが起動していた場合は無効です。</p>
+<p>ほかの秀丸エディタがいない状態で新規に秀丸エディタを起動した場合、デスクトップ復元を自動的に行います。常駐秀丸から起動する場合や、すでに他の秀丸エディタが起動していた場合は無効です。</p>
 </dd>
 <dt>全ての仮想デスクトップを保存/復元する</dt>
 <dd>
@@ -115,7 +121,7 @@ Ver.8以降は「名前をつけてデスクトップを保存」も可能にな
 <p>復元時に保存時と同じ数の「仮想デスクトップ」が事前に必要。</p>
 <ul>
 <li>秀丸エディタはOS側の「仮想デスクトップ」は操作しない。</li>
-<li>「仮想デスクトップ」は Windows側の設定により再起動しても維持されます。(再起動すると維持されない事もある)</li>
+<li>「仮想デスクトップ」は Windows側の設定により再起動しても維持されます。(再起動すると維持されないこともある)</li>
 </ul>
 </dd>
 <dt>カーソル行の位置を保存/復元する</dt>

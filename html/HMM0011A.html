@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -52,7 +58,7 @@
 <dl>
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
-<p>「マクロ実行」でマクロを実行した場合は、「マクロ登録」をおこなって再度、マクロを実行してみて下さい。</p>
+<p>「マクロ実行」でマクロを実行した場合は、「マクロ登録」をおこなって再度、マクロを実行してみてください。</p>
 <p>それでも改善されない場合は、マクロ自身が大きすぎる、マクロが扱っているデータが大きすぎるなどの原因が考えられます。これはケースバイケースですので、特定の解決方法はありません。一度に処理するデータの量を減らす、マクロ内の余分なコードを削る、などで対処することになります。</p>
 </dd>
 </dl>

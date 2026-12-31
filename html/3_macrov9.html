@@ -12,6 +12,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -77,10 +83,12 @@
 <li><a href="#V953">秀丸エディタVer.9.53 マクロ関連の変更履歴</a></li>
 <li><a href="#V955">秀丸エディタVer.9.55 マクロ関連の変更履歴</a></li>
 <li><a href="#V957">秀丸エディタVer.9.57 マクロ関連の変更履歴</a></li>
+<li><a href="#V959">秀丸エディタVer.9.59 マクロ関連の変更履歴</a></li>
+<li><a href="#V960">秀丸エディタVer.9.60 マクロ関連の変更履歴</a></li>
 </ul>
 <section id="V900" class="level2">
 <h2>秀丸エディタVer.9.00 マクロ関連の変更履歴</h2>
-<p>秀丸エディタ本体の更新内容に関しては、<a href="https://hide.maruo.co.jp/software/hidemarunew/v900_1.html" class="externallink" target="_blank" rel="noopener">秀丸エディタ Ver9.00の変更点</a>を参照してください。</p>
+<p>秀丸エディタ本体の更新内容に関しては、<a href="https://hide.maruo.co.jp/software/hidemarunew/v900_1.html" class="externallink" target="_blank" rel="noopener">秀丸エディタ Ver.9.00の変更点</a>を参照してください。</p>
 <p>【１】<a href="#LIST_V900">マクロ関連の変更履歴 - 「秀丸エディタ」Ver.9.00</a></p>
 <p>【２】<a href="#SPEC_V900">仕様変更 - 「秀丸エディタ」Ver.9.00</a></p>
 <section id="LIST_V900" class="level3">
@@ -166,7 +174,7 @@
 </section>
 <section id="V912" class="level2">
 <h2>秀丸エディタVer.9.12 マクロ関連の変更履歴</h2>
-<p>秀丸エディタ本体の更新内容に関しては、<a href="https://hide.maruo.co.jp/software/hidemarunew/v912_1.html" class="externallink" target="_blank" rel="noopener">秀丸エディタ Ver9.12の変更点</a>を参照してください。</p>
+<p>秀丸エディタ本体の更新内容に関しては、<a href="https://hide.maruo.co.jp/software/hidemarunew/v912_1.html" class="externallink" target="_blank" rel="noopener">秀丸エディタ Ver.9.12の変更点</a>を参照してください。</p>
 <p>【１】<a href="#LIST_V912">マクロ関連の変更履歴 - 「秀丸エディタ」Ver.9.12</a></p>
 <p>【２】<a href="#SPEC_V912">仕様変更 - 「秀丸エディタ」Ver.9.12</a></p>
 <section id="LIST_V912" class="level3">
@@ -306,7 +314,7 @@
 </section>
 <section id="V919" class="level2">
 <h2>秀丸エディタVer.9.19 マクロ関連の変更履歴</h2>
-<p>秀丸エディタ本体の更新内容に関しては、<a href="https://hide.maruo.co.jp/software/hidemarunew/v919_1.html" class="externallink" target="_blank" rel="noopener">秀丸エディタ Ver9.19の変更点</a>を参照してください。</p>
+<p>秀丸エディタ本体の更新内容に関しては、<a href="https://hide.maruo.co.jp/software/hidemarunew/v919_1.html" class="externallink" target="_blank" rel="noopener">秀丸エディタ Ver.9.19の変更点</a>を参照してください。</p>
 <p>【１】<a href="#LIST_V919">マクロ関連の変更履歴 - 「秀丸エディタ」Ver.9.19</a></p>
 <p>【２】<a href="#SPEC_V919">仕様変更 - 「秀丸エディタ」Ver.9.19</a></p>
 <p>参考</p>
@@ -428,7 +436,7 @@ escapeselect、 find1、replace1、del 等</li>
 </section>
 <section id="V922" class="level2">
 <h2>秀丸エディタVer.9.22 マクロ関連の変更履歴</h2>
-<p>秀丸エディタ本体の更新内容に関しては、<a href="https://hide.maruo.co.jp/software/hidemarunew/v922_1.html" class="externallink" target="_blank" rel="noopener">秀丸エディタ Ver9.22の変更点</a>を参照してください。</p>
+<p>秀丸エディタ本体の更新内容に関しては、<a href="https://hide.maruo.co.jp/software/hidemarunew/v922_1.html" class="externallink" target="_blank" rel="noopener">秀丸エディタ Ver.9.22の変更点</a>を参照してください。</p>
 <p>【１】<a href="#LIST_V922">マクロ関連の変更履歴 - 「秀丸エディタ」Ver.9.22</a></p>
 <p>【２】<a href="#SPEC_V922">仕様変更 - 「秀丸エディタ」Ver.9.22</a></p>
 <section id="LIST_V922" class="level3">
@@ -852,7 +860,7 @@ browserpaneurlキーワード、setbrowserpanesize文、browserpanesizeキーワ
 <li>変更
 <ul>
 <li>browserpanecommandのfocusinputfieldをJSON/オブジェクトの表現で要素を明示的に指定できるようにした。</li>
-<li>getresultex(28)で、強調表示の１つが長すぎた場合を検出できるように修正。</li>
+<li>getresultex(28)で、強調表示の1つが長すぎた場合を検出できるように修正。</li>
 <li>setcompatiblemode 0x02000000; のとき、down; 等でスクロールが発生するときでもカーソル行下線が見えるように修正。</li>
 <li>configのJSON対応の一部追加。</li>
 </ul></li>
@@ -958,6 +966,46 @@ browserpaneurlキーワード、setbrowserpanesize文、browserpanesizeキーワ
 <li>「その他」→「動作環境」→「編集」→「選択なしでのコピーは行コピーにする」がONのときは、「行をコピー」 「行を切り抜き」コマンドにも適用するように修正。</li>
 </ul>
 </section>
+</section>
+<section id="V959" class="level2">
+<h2>秀丸エディタVer.9.59 マクロ関連の変更履歴</h2>
+<p>【１】<a href="#LIST_V959">マクロ関連の変更履歴 - 「秀丸エディタ」Ver.9.59</a></p>
+<p>【２】<a href="#SPEC_V959">仕様変更 - 「秀丸エディタ」Ver.9.59</a></p>
+<section id="LIST_V959" class="level3">
+<h3>【１】マクロ関連の変更履歴 - 「秀丸エディタ」Ver.9.59</h3>
+<ul>
+<li>変更
+<ul>
+<li>strrstr は開始位置 0 でも結果 -1 にせず検索するように変更。strstr の開始位置 -1 は指定なしと同じとなるように変更。</li>
+<li>code 関数をヘルプに記載し、unicode 関数もパラメータなしの関数としても使えるように、JavaScript の非同期対応の修正。</li>
+<li>HmOutputPane.dll の Output 関数や、debuginfo(2) で console.log を出すときなどのアウトプット枠への出力は、単独 \n を \r\n に自動変換して改行とみなすように変更。</li>
+</ul></li>
+<li>その他
+<ul>
+<li>自動実行マクロで固まる可能性がある処理の改善。</li>
+<li>マクロ実行中のIMEの位置更新などの処理改善。</li>
+<li>disabledraw中の処理改善。</li>
+<li>マクロのgotoやcallのラベルの処理改善。</li>
+<li>cmustrstr と gcustrstr が ucs4strstr 相当になっていた問題修正。</li>
+<li>マクロ実行中に新しい MS-IME で固まる問題がある可能性の回避。</li>
+<li>disabledraw 中は IME の位置更新をしないように修正。</li>
+</ul></li>
+</ul>
+</section>
+<section id="SPEC_V959" class="level3">
+<h3>【２】仕様変更 - 「秀丸エディタ」Ver.9.59</h3>
+<ul>
+<li>Windows XP/Vistaは非対応化。</li>
+</ul>
+</section>
+</section>
+<section id="V960" class="level2">
+<h2>秀丸エディタVer.9.60 マクロ関連の変更履歴</h2>
+<p>Ver.9.60は、マクロ関連の変更はありません。</p>
+<ul>
+<li>デジタル署名不足をすべて署名するようにした。（バージョンなどを除く動作はVer.9.59と同じ）</li>
+<li>ヘルプの誤字修正など。</li>
+</ul>
 </section>
 </section>
 <hr />

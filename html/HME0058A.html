@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -52,7 +58,7 @@
 <dl>
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
-<p>自動で行う事は出来ませんが、Ver.8以降では「編集」メニューに「整形」が追加されました。これを使えば指定した桁で改行を入れる事が可能です。</p>
+<p>自動で行うことはできませんが、Ver.8以降では「編集」メニューに「整形」が追加されました。これを使えば指定した桁で改行を入れることが可能です。</p>
 <p><img src="./HME0058A_01.png" width="543" height="375" alt="整形メニュー表示" /><br />
 </p>
 <p>「整形」は整形ラインの位置を基準として、改行の挿入や削除が行えます。また、「<span class="filetype">ファイルタイプ別設定</span>」の「デザイン」に「整形ライン」が追加されています。</p>
@@ -64,7 +70,7 @@
 <p>範囲選択していればその範囲を、範囲選択していない場合にはカーソルのある行を対象に動作します。<br />
 <img src="./HME0058A_03.png" width="646" height="168" alt="整形実行範囲の選択" /><br />
 </p>
-<p>実行結果です。行番号が増えているので、改行が追加されている事がわかります。<br />
+<p>実行結果です。行番号が増えているので、改行が追加されていることがわかります。<br />
 <img src="./HME0058A_04.png" width="646" height="207" alt="整形実行結果" /><br />
 </p></li>
 <li><p>連結</p>
@@ -72,7 +78,7 @@
 </p>
 <p><img src="./HME0058A_05.png" width="646" height="205" alt="連結実行範囲の選択" /><br />
 </p>
-<p>実行結果です。行番号が減っているので、行が連結されている事がわかります。<br />
+<p>実行結果です。行番号が減っているので、行が連結されていることがわかります。<br />
 <img src="./HME0058A_02.png" width="646" height="174" alt="連結実行結果" /><br />
 </p></li>
 <li><p>折り返しに改行を入れてコピー</p>
@@ -80,7 +86,7 @@
 <p>ウィンドウサイズで折り返しされているファイルで実行してみます。「コピー」なので、範囲選択を行います。</p>
 <p><img src="./HME0058A_06.png" width="362" height="253" alt="折り返しに改行を入れてコピー　コピー元" /><br />
 </p>
-<p>コピー先はウィンドウサイズを広げておき、そこに貼り付けます。折り返し部分に改行が入っているので、行が増えている事がわかります。</p>
+<p>コピー先はウィンドウサイズを広げておき、そこに貼り付けます。折り返し部分に改行が入っているので、行が増えていることがわかります。</p>
 <p><img src="./HME0058A_07.png" width="435" height="233" alt="折り返しに改行を入れてコピー　コピー先" /><br />
 </p></li>
 </ul>

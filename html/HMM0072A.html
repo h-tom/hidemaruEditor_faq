@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -82,7 +88,7 @@ else
 endmacro;
 // サンプルマクロ（ここまで）</code></pre>
 <p>文字列変数の中の文字列をバイト単位ではなく文字単位で扱いたい場合は、
-<a href="./HMM0073A.html">[HMM0073A]●文字列をバイト単位ではなく文字単位で扱う</a>を参照して下さい。</p>
+<a href="./HMM0073A.html">[HMM0073A]●文字列をバイト単位ではなく文字単位で扱う</a>を参照してください。</p>
 <dl>
 <dt><span class="mark_dt3">[補足]</span></dt>
 <dd>

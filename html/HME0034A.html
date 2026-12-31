@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -52,7 +58,7 @@
 <dl>
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
-<p>印刷するときのフォントを等幅フォント（MSゴシックなど）に指定して下さい。</p>
+<p>印刷するときのフォントを等幅フォント（MSゴシックなど）に指定してください。</p>
 <dl>
 <dt><span class="mark_dt3">[解説]</span></dt>
 <dd>

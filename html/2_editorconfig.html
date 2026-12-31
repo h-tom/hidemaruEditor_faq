@@ -12,6 +12,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -80,7 +86,7 @@
 <li><strong>insert_final_newline</strong>(最後の行が改行で終わっていない場合、保存時に改行を追加するか)</li>
 </ul>
 <p>インデントの種類が変更になっても、既存の内容を変更することはありません。<br />
-例えば、タブでインデントしてあったファイルを開いてもスペースに置換するようなことしません。ファイル編集時の設定が変わるだけです。</p></li>
+例えば、タブでインデントしてあったファイルを開いてもスペースに置換するようなことはしません。ファイル編集時の設定が変わるだけです。</p></li>
 <li><p>「エンコードの種類」は以下の設定が対象です。</p>
 <ul>
 <li><strong>charset</strong>(ファイルのエンコード)</li>
@@ -92,12 +98,12 @@
 <li><p>「適用しない」<br />
 .editorconfigの内容を無視します。</p></li>
 <li><p>「適用せず、注目バーを自動表示」<br />
-注目バーをクリックすると、適応させる項目が表示されます。<br />
+注目バーをクリックすると、適用する項目が表示されます。<br />
 <img src="./2_editorconfig_02.png" width="656" height="137" alt="注目バーを自動表示" /><br />
 <br />
-適応すると、ファイルは「更新」状態になります。</p></li>
+適用すると、ファイルは「更新」状態になります。</p></li>
 <li><p>「適用して、注目バーを常に表示」<br />
-注目バーを表示し、適応内容を表示します。<br />
+注目バーを表示し、適用内容を表示します。<br />
 <img src="./2_editorconfig_03.png" width="530" height="97" alt="注目バーに表示" /><br />
 </p></li>
 <li><p>「適用する」<br />
@@ -174,12 +180,12 @@ charset = utf-8</code></pre>
 <pre class="macro"><code>[Document/README.TXT]
 charset = utf-8</code></pre>
 <div class="mark_dt">
-<p>ファイル名には、コマンドプロンプトのワイルドカードに似ている記号を使うことが出来ます。</p>
+<p>ファイル名には、コマンドプロンプトのワイルドカードに似ている記号を使うことができます。</p>
 <dl>
 <dt><strong>*</strong></dt>
 <dd>
 <p>"/"を含まない任意の文字列</p>
-<p>以下のように、"*"を指定した場合は全てのファイルという意味になる</p>
+<p>以下のように、"*"を指定した場合はすべてのファイルという意味になる</p>
 <pre class="macro"><code>[*]
 charset = utf-8</code></pre>
 </dd>
@@ -199,7 +205,7 @@ charset = utf-8</code></pre>
 #以下の書き方でもOK
 #[readme.{md, txt}]
 charset = utf-8</code></pre>
-<p>他の記号と組み合わせる事も可能</p>
+<p>他の記号と組み合わせることも可能</p>
 <pre class="macro"><code>#拡張子が md または txt に対応させる場合
 [*.{md, txt}]
 charset = utf-8</code></pre>

@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -54,7 +60,7 @@
 <dd>
 <ul>
 <li><p>Shift_JISの場合</p>
-<p>正規表現で「[亜-&#40657;]」を検索して下さい。この指定で、「亜」から「&#40657;」の間の文字コードをもつ文字が検索できます。つまり、すべての漢字が検索できるわけです。</p>
+<p>正規表現で「[亜-&#40657;]」を検索してください。この指定で、「亜」から「&#40657;」の間の文字コードをもつ文字が検索できます。つまり、すべての漢字が検索できるわけです。</p>
 <dl>
 <dt><span class="mark_dt3">[解説]</span></dt>
 <dd>
@@ -81,7 +87,7 @@
 </dd>
 </dl></li>
 <li><p>unicodeの場合</p>
-<p>Unicodeを使用している場合は、「[亜-&#40657;]」では、全ての漢字を検索することはできません。
+<p>Unicodeを使用している場合は、「[亜-&#40657;]」では、すべての漢字を検索することはできません。
 Unicodeで漢字のみを示す正規表現は、かなり長くなります。</p>
 <div class="macro">
 <pre><code>[\u2E80-\u2E99\u2E9B-\u2EF3\u2F00-\u2FD5\u3005\u3007\u3021-\u3029\u3038-\u303B\u3400-\u4DB5\u4E00-\u9FC3\uF900-\uFA2D\uFA30-\uFA6A\uFA70-\uFAD9]</code></pre>

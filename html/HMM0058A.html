@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -83,15 +89,15 @@ endmacro;
 <p>findhidemaru() 関数の引数にアクティブウィンドウ(ウィンドウ番号0)のファイル名を指定した場合も
 (ウィンドウが存在しない時と同様に) -1を返すため、上記のサンプルマクロを c:\hidemaru\install.txt上で実行すると「c:\hidemaru\install.txt のウィンドウ番号は -1
 (ウィンドウハンドルは 0)です。」と嘘(^^;を言われてしまいます。
-(findhidemaru() 関数は自分自身を見つける事はできない)</p>
+(findhidemaru() 関数は自分自身を見つけることはできない)</p>
 <p>例えばアクティブウィンドウのウィンドウハンドルを取得したい場合は、</p>
 <pre class="macro"><code>#hwnd_act = hidemaruhandle(findhidemaru(filename));</code></pre>
-<div class="line-block">※ filename には現在のウィンドウのファイル名が入る(「<a href="./HMM0060A.html">●「キーワード」とは？</a>」を参照して下さい)。</div>
+<div class="line-block">※ filename には現在のウィンドウのファイル名が入る(「<a href="./HMM0060A.html">●「キーワード」とは？</a>」を参照してください)。</div>
 <p>ではなく</p>
 <pre class="macro"><code>#hwnd_act = hidemaruhandle( 0 );</code></pre>
 <p>と指定しなければ正しく動作しません。</p></li>
 <li><p>setactivehidemaru文の第2引数の使い方</p>
-<p>２番目のパラメータを指定すると、自分自身のウィンドウの重なり位置を調節できます。ウィンドウ番号かハンドルをを指定すると、指定したウィンドウの下に移動します。</p>
+<p>２番目のパラメータを指定すると、自分自身のウィンドウの重なり位置を調節できます。ウィンドウ番号かハンドルを指定すると、指定したウィンドウの下に移動します。</p>
 <ul>
 <li>-1を指定すると、一番下に移動します。</li>
 </ul>

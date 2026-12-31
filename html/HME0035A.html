@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -45,17 +51,17 @@
 <dl>
 <dt><img src="./q.png" width="32" height="29" alt="Q." /></dt>
 <dd>
-<p><strong>縦書きや段組みなど細かな設定をした印刷は出来ませんか？</strong></p>
+<p><strong>縦書きや段組みなど細かな設定をした印刷はできませんか？</strong></p>
 </dd>
 </dl>
 <hr />
 <dl>
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
-<p>秀丸エディタでワープロのように凝った印刷は出来ませんが、「<strong>秀丸パブリッシャー</strong>」を導入すると、ある程度可能になります。具体的には、以下が可能になります。</p>
+<p>秀丸エディタでワープロのように凝った印刷はできませんが、「<strong>秀丸パブリッシャー</strong>」を導入すると、ある程度可能になります。具体的には、以下が可能になります。</p>
 <ol type="1">
 <li>画面表示に併せたカラー、書体指定</li>
-<li>プレヴュー</li>
+<li>プレビュー</li>
 <li>偶奇ページで左右のマージンを逆転</li>
 <li>印刷/更新日時の印刷</li>
 <li>ページ番号やファイル名等を「ボックス」という独自の概念で体裁・位置を細かく指定</li>
