@@ -11,10 +11,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -25,7 +34,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -39,7 +47,7 @@
 <hr />
 <section id="editorconfig" class="level2">
 <h2>EditorConfig</h2>
-<p>秀丸エディタ Ver.9.00以降では「EditorConfig」に対応しています。</p>
+<p>秀丸エディタ Ver.9.00から「EditorConfig」に対応しています。</p>
 <ul>
 <li><a href="#EXPLANATION">解説</a>
 <ul>
@@ -53,7 +61,7 @@
 </ul>
 <section id="EXPLANATION" class="level3">
 <h3>[解説]</h3>
-<p>「EditorConfig」とは、さまざまなエディター や IDE で、コーディングスタイルを統一するための仕組みです。「.editorconfig」という設定ファイルを参照し、各プロジェクト毎やファイル毎にコーディングスタイルを設定できます。</p>
+<p>「EditorConfig」はさまざまなテキストエディター や IDE でコーディングスタイルを統一するための仕組みです。「.editorconfig」という設定ファイルを参照し、各プロジェクト毎やファイル毎にコーディングスタイルを設定できます。</p>
 <p>詳細は「<a href="https://editorconfig.org/" class="externallink" target="_blank" rel="noopener">EditorConfigのwebサイト</a>」を参照してください。</p>
 <p>秀丸エディタで対応しているのは、以下になります。</p>
 <ul>
@@ -66,7 +74,7 @@
 </ul>
 <section id="EXPLANATION-1" class="level4">
 <h4>EditorConfigを有効にする</h4>
-<p>「EditorConfig」を有効にするには「<span class="env">動作環境</span> - 環境 - editorconfig」を開き、「editorconfigの検出」にチェックを入れます。</p>
+<p>「EditorConfig」を有効にするには「<span class="env">動作環境</span> - 環境 - editorconfig」を開き、「editorconfigの検出」にチェックを入れます。(表示されない場合は「上級者向け設定」をONにしてください。)</p>
 <p><img src="./2_editorconfig_01.png" width="550" height="318" alt="editorconfigの設定" /><br />
 </p>
 <ul>
@@ -78,7 +86,7 @@
 <li><strong>insert_final_newline</strong>(最後の行が改行で終わっていない場合、保存時に改行を追加するか)</li>
 </ul>
 <p>インデントの種類が変更になっても、既存の内容を変更することはありません。<br />
-例えば、タブでインデントしてあったファイルを開いても、スペースに置換するようなことしません。ファイル編集時の設定が変わるだけです。</p></li>
+例えば、タブでインデントしてあったファイルを開いてもスペースに置換するようなことはしません。ファイル編集時の設定が変わるだけです。</p></li>
 <li><p>「エンコードの種類」は以下の設定が対象です。</p>
 <ul>
 <li><strong>charset</strong>(ファイルのエンコード)</li>
@@ -90,12 +98,12 @@
 <li><p>「適用しない」<br />
 .editorconfigの内容を無視します。</p></li>
 <li><p>「適用せず、注目バーを自動表示」<br />
-注目バーをクリックすると、適応させる項目が表示されます。<br />
+注目バーをクリックすると、適用する項目が表示されます。<br />
 <img src="./2_editorconfig_02.png" width="656" height="137" alt="注目バーを自動表示" /><br />
 <br />
-適応すると、ファイルは「更新」状態になります。</p></li>
+適用すると、ファイルは「更新」状態になります。</p></li>
 <li><p>「適用して、注目バーを常に表示」<br />
-注目バーを表示し、適応内容を表示します。<br />
+注目バーを表示し、適用内容を表示します。<br />
 <img src="./2_editorconfig_03.png" width="530" height="97" alt="注目バーに表示" /><br />
 </p></li>
 <li><p>「適用する」<br />
@@ -103,7 +111,7 @@
 </ol>
 <p>(3)と(4)の場合は、変更があってもファイルは「更新」状態になりません。</p></li>
 </ul>
-<p>適用したインデントの設定が、元の「<span class="filetype">ファイルタイプ別の設定</span>」と異なっても、「一時的な設定」にはなりません。</p>
+<p>適用したインデントの設定が元の「<span class="filetype">ファイルタイプ別の設定</span>」と異なっても、「一時的な設定」にはなりません。</p>
 <hr />
 <ul>
 <li><p>ファイル構成の例。</p>
@@ -128,20 +136,21 @@
     ┃ end_of_line = lf
     ┃
     ┗file2-1.txt</code></pre>
-<p>「editorconfigの検出」が有効な場合、開いたファイルのあるフォルダを起点として、上方向に「.editorconfig」を検索します。ドライブのルートフォルダにたどり着くか、「root = true」の記述がある「.editorconfig」が見つかるまで検索します。</p>
+<p>「editorconfigの検出」が有効な場合、開いたファイルのあるフォルダを起点として上方向に「.editorconfig」を検索します。ドライブのルートにたどり着くか、「root = true」の記述がある「.editorconfig」が見つかるまで検索します。</p>
 <ul>
-<li>「file1-1.txt」を開いた場合、上方向へ検索を開始するので、「base」にある「.editorconfig」が有効です。</li>
-<li>「file2-1.txt」を開いた場合、同じフォルダにある「.editorconfig」と、「base」にある「.editorconfig」の両方が有効です。</li>
+<li>「file1-1.txt」を開いた場合、上方向へ検索を開始するので「base」にある「.editorconfig」が有効です。</li>
+<li>「file2-1.txt」を開いた場合、同じフォルダにある「.editorconfig」と「base」にある「.editorconfig」の両方が有効です。</li>
 </ul>
 <hr />
 <p>複数の「.editorconfig」が見つかり、設定が重複している場合は対象のファイルに近い「.editorconfig」の内容が優先されます。</p>
 <ul>
-<li>「file2-1.txt」を開いた場合、同じフォルダに「.editorconfig」があるので、「end_of_line = lf」が適用される。</li>
+<li>「file2-1.txt」を開くと、同じフォルダに「.editorconfig」があるので「end_of_line = lf」が適用される。</li>
 </ul>
 <hr />
-<p>「.editorconfig」内に複数のマッチする条件があり、設定が重複している場合は、最後にマッチした内容が有効です。</p>
+<p>「.editorconfig」内に複数のマッチする条件がある場合は、最後にマッチした内容が有効です。</p>
 <ul>
-<li>「file2-1.txt」を開いた場合、"[*]" により全部のファイルにマッチするので「end_of_line = crlf」が適用されるが、後にある"[*.txt]" で「end_of_line = lf」が最終的に有効になる。</li>
+<li>「file2-1.txt」を開いた場合、"[*]" により全部のファイルにマッチするので「end_of_line = crlf」が適用されるが、後にある"[*.txt]" がマッチするので「end_of_line = lf」が最終的に適用されます。
+(ファイルの後ろにあるマッチする条件で上書きされる)</li>
 </ul></li>
 </ul>
 </section>
@@ -151,7 +160,7 @@
 <section id="SUPPLEMENTATION-1" class="level4">
 <h4>設定ファイルの記述方法</h4>
 <p>「.editorconfig」の記述方法です。エンコードは「UTF-8」にしてください。
-(「BOM」は基本的には不要。秀丸エディタは「BOM」があっても大丈夫ですが、他の環境で問題となる場合あり。)</p>
+(「BOM」は基本的には不要。秀丸エディタは「BOM」があっても大丈夫ですが、他の環境で問題となる場合あり)</p>
 <p>形式的には、iniファイルに似ていて、以下の形式になります。</p>
 <pre class="macro"><code>#コメント
 ;コメント
@@ -164,19 +173,19 @@ root = true
 設定名 = 設定値</code></pre>
 <ul>
 <li><p>「適用するファイル」の記述方法です。</p>
-<p>ファイル名を直接指定。フォルダ名がない場合は、ファイル名のみにマッチします。</p>
+<p>ファイル名を直接指定。フォルダ名がない場合はファイル名のみにマッチします。</p>
 <pre class="macro"><code>[README.TXT]
 charset = utf-8</code></pre>
 <p>フォルダを指定する場合は区切り文字として "/" を使うこと。</p>
 <pre class="macro"><code>[Document/README.TXT]
 charset = utf-8</code></pre>
 <div class="mark_dt">
-<p>ファイル名には、コマンドプロンプトのワイルドカードに似ている記号を使うことが出来ます。</p>
+<p>ファイル名には、コマンドプロンプトのワイルドカードに似ている記号を使うことができます。</p>
 <dl>
 <dt><strong>*</strong></dt>
 <dd>
 <p>"/"を含まない任意の文字列</p>
-<p>以下のように、"*"を指定した場合は全てのファイルという意味になる</p>
+<p>以下のように、"*"を指定した場合はすべてのファイルという意味になる</p>
 <pre class="macro"><code>[*]
 charset = utf-8</code></pre>
 </dd>
@@ -196,7 +205,7 @@ charset = utf-8</code></pre>
 #以下の書き方でもOK
 #[readme.{md, txt}]
 charset = utf-8</code></pre>
-<p>他の記号と組み合わせる事も可能</p>
+<p>他の記号と組み合わせることも可能</p>
 <pre class="macro"><code>#拡張子が md または txt に対応させる場合
 [*.{md, txt}]
 charset = utf-8</code></pre>

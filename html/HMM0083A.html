@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -27,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -66,7 +71,7 @@
 <li>マクロフォルダ</li>
 <li>秀丸エディタ本体と同じ場所</li>
 </ul>
-<p>など、何処に配置するかは、マクロの説明書等に記載されているはずなので、確認してください。</p></li>
+<p>など、どこに配置するかは、マクロの説明書等に記載されているはずなので、確認してください。</p></li>
 <li><p>マクロが期待している位置に DLL がある場合、マクロの DLL ロード部分を確認・見直してみてください。単純にファイル名が間違っている場合もあります。(マクロフィル内にある、loaddll 文 または loaddll 関数を検索してみましょう)</p></li>
 <li><p>64bit版秀丸エディタを使用しているのに、32bitの DLL をロードしようとしている。<br />
 基本的に使用できるのは<span class="attention_red">秀丸エディタ本体と同じ bit の DLL</span>だけです。</p>
@@ -74,10 +79,10 @@
 <li>32bit版秀丸エディタの場合は、32bitの DLL</li>
 <li>64bit版秀丸エディタの場合は、64bitの DLL</li>
 </ul>
-<p>64bit版秀丸エディタの場合は「その他」−「<span class="env">動作環境</span>」−「64bit版」にある、「32bit版との互換性」の設定で 32bit DLLを使用する事も出来ますが、<span class="attention_red">正常に動作する保証はありません。</span></p>
+<p>64bit版秀丸エディタの場合は「その他」−「<span class="env">動作環境</span>」−「64bit版」にある、「32bit版との互換性」の設定で 32bit DLLを使用することもできますが、<span class="attention_red">正常に動作する保証はありません。</span></p>
 <p><img src="./2_convert_06.png" width="619" height="439" alt="32bit版の互換性" /><br />
 </p>
-<p><a href="#HMM0083A_02">[補足］</a>も参照の事。</p></li>
+<p><a href="#HMM0083A_02">[補足］</a>も参照のこと。</p></li>
 <li><p>DLL を実行するためのファイルが足りない。
 VC のランタイムライブラリ等、DLL の実行に必要なファイルがない場合も DLL のロードに失敗します。
 DLL 本体の他に、必要なファイルがあるかどうか確認してください。</p></li>
@@ -85,10 +90,10 @@ DLL 本体の他に、必要なファイルがあるかどうか確認してく�
 <li><p>ストアアプリ版の場合</p>
 <p>基本的にはデスクトップ版と同じですが、以下の制限があります。</p>
 <ul>
-<li><p>デスクトップ版と違い、<span class="attention_red">外部 DLL を秀丸エディタ本体と同じ場所に配置することは出来ません。</span>その為、マクロフォルダ等「秀丸エディタ本体」とは別の場所にDLLを配置する必要があります。</p></li>
-<li><p>ストアアプリ版は、2026/06/23現在、32bit版しかないので、DLL は<strong>32bit</strong>を使用する必要があります。</p></li>
+<li><p>デスクトップ版と違い、<span class="attention_red">外部 DLL を秀丸エディタ本体と同じ場所に配置することはできません。</span>そのため、マクロフォルダ等「秀丸エディタ本体」とは別の場所にDLLを配置する必要があります。</p></li>
+<li><p>ストアアプリ版は、2026/12/31現在、32bit版しかないので、DLL は<strong>32bit</strong>を使用する必要があります。</p></li>
 </ul>
-<p>使用するマクロがストアアプリ版で使用する事を考慮していない場合は、マクロを修正する必要があります。</p>
+<p>使用するマクロがストアアプリ版で使用することを考慮していない場合は、マクロを修正する必要があります。</p>
 <p>例えば、田楽DLLを使用するマクロが、</p>
 <pre class="macro"><code>loaddll hidemarudir + &quot;\\DengakuDLL.dll&quot;;</code></pre>
 <p>となっていた場合、ストアアプリ版では秀丸エディタ本体と同じ場所にDLLを配置できないので、

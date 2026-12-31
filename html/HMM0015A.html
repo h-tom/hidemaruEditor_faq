@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -65,8 +73,8 @@
 </dd>
 </dl></li>
 <li><p><strong>文字列から拡張子を取得したい場合</strong></p>
-<p>編集中のファイルでなく、DLL や DDE サーバなどの外部ソフトウェアやgettext等を利用して、既に取得済みの文字列から拡張子を取得したい場合は、
-<a href="./HMM0074A.html">[HMM0074A]●文字列の後方から文字列を検索</a> を参照して下さい。
+<p>編集中のファイルでなく、DLL や DDE サーバなどの外部ソフトウェアやgettext等を利用して、すでに取得済みの文字列から拡張子を取得したい場合は、
+<a href="./HMM0074A.html">[HMM0074A]●文字列の後方から文字列を検索</a> を参照してください。
 (後方から"."を検索し、そこから拡張子を切り出す)</p>
 <p>その他には以下の方法もあります。</p>
 <ul>

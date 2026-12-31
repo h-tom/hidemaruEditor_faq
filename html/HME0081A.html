@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -78,7 +86,7 @@
 <p>「メールアドレス」「ホームページURL」「ファイル名と思わしき場所」認識する文字列は、正規表現によるカスタマイズが可能です。各設定を選択すると「カスタマイズ」ボタンがあり、そのボタンを押すとカスタマイズ用のダイアログが表示されます。「自動判断」ではなく、「正規表現で指定」を選択し、マッチさせる正規表現を指定します。</p>
 <p><img src="./HME0081A_02.png" width="424" height="444" alt="メールアドレス等のカスタマイズ" /><br />
 </p>
-<p>ちなみに、正規表現で「自動判断」と同じ判定を行う事は出来ないとの事。</p>
+<p>ちなみに、正規表現で「自動判断」と同じ判定はできないとのこと。</p>
 </dd>
 </dl>
 </dd>

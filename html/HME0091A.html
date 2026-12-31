@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -54,7 +62,7 @@
 <ol type="1">
 <li><p>まず、対象の拡張子を持つファイルを秀丸エディタで開いて、そのウィンドウから「その他」-「<span class="filetype">ファイルタイプ別の設定</span>」を実行して設定ダイアログを表示させる必要があります。</p></li>
 <li><p>次に、ダイアログ最上部のドロップダウンリストで、設定のリストを表示し、使用したい設定を選択します。</p>
-<p>デフォルトで「共通」「テキストファイル」「Ｃ言語ソースファイル」など数種類登録されており、その中から選択するか、または、更に別の設定リストを作成したい場合は、「設定のリスト...」ボタンを押して、新しく作成することができます。<br />
+<p>デフォルトで「共通」「テキストファイル」「Ｃ言語ソースファイル」など数種類登録されており、その中から選択するか、または、さらに別の設定リストを作成したい場合は、「設定のリスト...」ボタンを押して、新しく作成することができます。<br />
 （ちなみに「共通」は、他の設定リストを使うと設定していない拡張子を開いたときに使われる設定です。）</p></li>
 <li><p>その後、ダイアログ下部の各項目で、修正したいものがあれば修正します。</p></li>
 <li><p>設定の選択と修正が完了したら、「OK」ボタンを押します。これで、その拡張子のファイルは、以後その設定で表示されるようになります。</p></li>

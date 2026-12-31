@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -51,7 +59,7 @@
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
 <p>秀丸エディタからの単語登録呼び出し機能「かな漢への単語登録」を使用して、単語登録ができます。メニューでは、「その他→コマンド一覧→その他→かな漢への単語登録」にあります。メニューがやや深いところにあるので、操作頻度が高い場合には、キー割り当てをした方がいいでしょう。キー割り当てをすれば、登録単語の範囲選択、割り当てたキーの押下で単語登録が可能になります。<br />
-「かな漢への単語登録」はキー割り当てのコマンド分類の「その他」のところにあります。「キー割り当て」の方法は、「<a href="./HME0054A.html">●他のエディタと同じキー操作を再現したい</a>」を参照して下さい。</p>
+「かな漢への単語登録」はキー割り当てのコマンド分類の「その他」のところにあります。「キー割り当て」の方法は、「<a href="./HME0054A.html">●他のエディタと同じキー操作を再現したい</a>」を参照してください。</p>
 <dl>
 <dt><span class="mark_dt3">[補足]</span></dt>
 <dd>

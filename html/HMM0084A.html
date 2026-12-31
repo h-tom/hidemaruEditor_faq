@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -27,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -89,7 +94,7 @@ set MACRO=_test.mac</code></pre>
 for文にある <code>dir</code> の <code>/A</code> オプション部分を変更するとリストアップするファイルを変更できます。詳細は コマンドプロンプトで <code>dir /?</code> を実行して表示される内容を確認してください。</p>
 <pre class="macro"><code>dir /b /A-D-R-H</code></pre>
 <p>編集した内容を、「macro_files.cmd」という名前で保存します。</p>
-<p>バッチファイルを実行する時は、引数を指定します。指定しない場合は、"*.txt" を指定した事になります。指定したマクロを「C:\temp」にある拡張子が「txt」のファイル全てに実行したい場合は、コマンドプロンプトへ以下のように入力します。</p>
+<p>バッチファイルを実行する時は、引数を指定します。指定しない場合は、"*.txt" を指定したことになります。指定したマクロを「C:\temp」にある拡張子が「txt」のファイルすべてに実行したい場合は、コマンドプロンプトへ以下のように入力します。</p>
 <pre class="cmdprompt"><code>&gt;macro_files.cmd C:\temp\*.txt</code></pre>
 <p>リストアップされるファイルを確認するには、バッチファイルを一部変更して実行します。</p>
 <p>変更前</p>
@@ -127,7 +132,7 @@ $macro    = &quot;_test.mac&quot;</code></pre>
 <pre class="macro"><code>$list = Get-ChildItem -File -Path $FilePath -Filter $FileFilter -Attributes !D+!H+!R+!S</code></pre>
 <p>編集した内容を、「macro_files.ps1」という名前で保存します。</p>
 <p>スクリプトを実行する時は、引数を指定する必要があります。</p>
-<p>「_test.mac」を「C:\temp」にある拡張子が「txt」のファイル全てに実行したい場合は、コマンドプロンプトへ以下のように入力します。(引数は2つです。)</p>
+<p>「_test.mac」を「C:\temp」にある拡張子が「txt」のファイルすべてに実行したい場合は、コマンドプロンプトへ以下のように入力します。(引数は2つです。)</p>
 <pre class="cmdprompt"><code>ps &gt; .\macro_files.cps1 &quot;C:\temp&quot; &quot;*.txt&quot;</code></pre>
 <p>ファイルの指定を省略すると、"*.txt"と同じになります。</p>
 <pre class="cmdprompt"><code>ps &gt; .\macro_files.ps1 &quot;C:\temp&quot;</code></pre>
@@ -170,7 +175,7 @@ $MESSAGETITLE = &quot;マクロ:&quot; + currentmacrobasename;
 $Searchfolder = @&quot;C:\TEMP&quot;;
 //取得したいファイルの拡張子。
 //複数ある場合は&quot;;&quot;で区切って指定する。
-//全てのファイルを対象にする場合は&quot;&quot;にする。
+//すべてのファイルを対象にする場合は&quot;&quot;にする。
 $Searchfile = &quot;txt&quot;;
 
 call GetFileList $Searchfolder, $Searchfile;
@@ -201,7 +206,7 @@ while(#max &gt; #cnt){
     //ファイルを切り替え
     setactivehidemaru #main;
 
-    //開いたファイルを閉じない場合は以下をコメントにする事
+    //開いたファイルを閉じない場合は以下をコメントにすること
     closehidemaruforced #open;
     #cnt = #cnt + 1;
 }
@@ -292,7 +297,7 @@ return ##cnt;</code></pre>
 $Searchfolder = @&quot;C:\TEMP&quot;;
 //取得したいファイルの拡張子。
 //複数ある場合は&quot;;&quot;で区切って指定する。
-//全てのファイルを対象にする場合は&quot;&quot;にする。
+//すべてのファイルを対象にする場合は&quot;&quot;にする。
 $Searchfile = &quot;txt&quot;;</code></pre>
 <p>実行したいマクロは以下の「//ここから」「//ここまで」の間に記述するか、
 <code>execmacro</code> で呼び出すか、<code>call</code> でサブルーチンとして呼び出してください。</p>

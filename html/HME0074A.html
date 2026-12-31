@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -53,7 +61,7 @@
 <p>「その他」-「<span class="env">動作環境</span>」の「ファイル」 - 「エンコード１」 - 「自動判定で開くとき」に<span class="marker1">「ファイルの内容を解析してエンコードの種類を自動認識する」</span>というオプションがあります。<br />
 (「<strong>エンコード1</strong>」が表示されていない場合は、「動作環境」画面左下にある「<span class="attention_red">上級者向け設定</span>」をONにしてください)</p>
 <p>これをONにすると、ファイルの内容を調べエンコードを自動認識しますが完全ではありません。
-(全てのエンコードを間違いなく判定するのは無理です)</p>
+(すべてのエンコードを間違いなく判定するのは無理です)</p>
 <p><img src="./HME0051A_01.png" width="619" height="439" alt="エンコード1" /><br />
 </p>
 <p>複数のエンコードに適合する場合の動作としては、以下になります。</p>
@@ -62,8 +70,8 @@
 <li>優先順位に従う</li>
 <li>候補の一覧を表示</li>
 </ul>
-<p>「候補の一覧を表示」以外は設定に従いエンコードを決めてしまうので、エンコードが一致しないと文字化けする場合があります。「候補の一覧を表示」を選択して自分で判断するか、エンコードの優先順位を変更する事で回避できるかもしれません。</p>
-<p>XML/HTML等で、ファイル内のエンコード指定と実際のエンコードが一致していない場合も、文字化けする事もあります。エンコードの指定を修正するか、ファイル自体のエンコードを修正してください。</p>
+<p>「候補の一覧を表示」以外は設定に従いエンコードを決めてしまうので、エンコードが一致しないと文字化けする場合があります。「候補の一覧を表示」を選択して自分で判断するか、エンコードの優先順位を変更することで回避できるかもしれません。</p>
+<p>XML/HTML等で、ファイル内のエンコード指定と実際のエンコードが一致していない場合も、文字化けすることもあります。エンコードの指定を修正するか、ファイル自体のエンコードを修正してください。</p>
 <p>自動認識できなかった場合は、「標準のエンコードの種類」で設定された内容が選択されます。</p>
 </dd>
 </dl>

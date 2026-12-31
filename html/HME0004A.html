@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -52,7 +60,7 @@
 <dd>
 <ul>
 <li><p>デスクトップ版の場合。</p>
-<p>秀丸エディタの開発元であるサイトー企画のwebサイトでパスワードの再発行が出来ます。具体的には、<br />
+<p>秀丸エディタの開発元であるサイトー企画のwebサイトでパスワードの再発行ができます。具体的には、<br />
 <a href="https://hide.maruo.co.jp/index.html" class="externallink" target="_blank" rel="noopener">秀まるおのホームページ(サイトー企画)</a>−<a href="https://hide.maruo.co.jp/support/index.html" class="externallink" target="_blank" rel="noopener">サポート</a>−<a href="https://hide.maruo.co.jp/support/swquery.html" class="externallink" target="_blank" rel="noopener">暗証再発行サービス</a><br />
 にアクセスして、<br />
 <a href="https://hide.maruo.co.jp/support/hidemaru.html" class="externallink" target="_blank" rel="noopener">秀丸エディタの暗証再発行</a><br />

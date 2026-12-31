@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -53,10 +61,10 @@
 <p>「キーワード」の使い方は普通の変数
 ("$"または"$$"から始まる文字列変数。"#"または"##"から始まる整数型変数)
 の使い方と同じです。</p>
-<p>つまり、文字列操作関数の引数に使用したり、算術式の中に入れたり、別の変数への代入等ができます。但し「キーワードへの代入」はできません(以下の例を参照して下さい)。</p>
+<p>つまり、文字列操作関数の引数に使用したり、算術式の中に入れたり、別の変数への代入等ができます。但し「キーワードへの代入」はできません(以下の例を参照してください)。</p>
 <p>(NGの例)ファイル名を変えるのに filename というキーワードの値を変えようとした。</p>
 <pre class="macro"><code>filename = &quot;c:\\temp\\test.txt&quot;; //(エラー！！)</code></pre>
-<p>※ この場合は changename 文を使用して下さい。</p>
+<p>※ この場合は changename 文を使用してください。</p>
 </dd>
 </dl>
 </div>

@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -43,17 +51,17 @@
 <dl>
 <dt><img src="./q.png" width="32" height="29" alt="Q." /></dt>
 <dd>
-<p><strong>縦書きや段組みなど細かな設定をした印刷は出来ませんか？</strong></p>
+<p><strong>縦書きや段組みなど細かな設定をした印刷はできませんか？</strong></p>
 </dd>
 </dl>
 <hr />
 <dl>
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
-<p>秀丸エディタでワープロのように凝った印刷は出来ませんが、「<strong>秀丸パブリッシャー</strong>」を導入すると、ある程度可能になります。具体的には、以下が可能になります。</p>
+<p>秀丸エディタでワープロのように凝った印刷はできませんが、「<strong>秀丸パブリッシャー</strong>」を導入すると、ある程度可能になります。具体的には、以下が可能になります。</p>
 <ol type="1">
 <li>画面表示に併せたカラー、書体指定</li>
-<li>プレヴュー</li>
+<li>プレビュー</li>
 <li>偶奇ページで左右のマージンを逆転</li>
 <li>印刷/更新日時の印刷</li>
 <li>ページ番号やファイル名等を「ボックス」という独自の概念で体裁・位置を細かく指定</li>

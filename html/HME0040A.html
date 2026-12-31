@@ -11,8 +11,18 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -23,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -42,7 +51,7 @@
 <dl>
 <dt><img src="./q.png" width="32" height="29" alt="Q." /></dt>
 <dd>
-<p><strong>バックアップファイル「*.BAK」が勝手に出来てしまって迷惑しています。どうしたらいいでしょうか？</strong></p>
+<p><strong>バックアップファイル「*.BAK」が勝手にできてしまって迷惑しています。どうしたらいいでしょうか？</strong></p>
 </dd>
 </dl>
 <hr />
@@ -54,8 +63,8 @@
 <p><span class="attention_red">ファイルタイプ毎に設定できます。</span><span class="ul_red_bold">（設定する必要があります）</span></p>
 <p><img src="./HME0040A_01.png" width="632" height="451" alt="保存・読み込み" /><br />
 </p>
-<p>バックアップの詳細は、「<strong>共通設定</strong>」の「<span class="env">動作環境</span>」に従うか、ファイルタイプ毎の「<strong>個別設定</strong>」を使うか選択できます。<span class="btn-push">「動作環境/詳細」</span>ボタンで「バックアアップ」の設定を変更できます。(設定出来る内容は同じ)<br />
-「バックアアップ」の設定は 秀丸エディタヘルプ 動作環境−ファイル−<a href="https://help.maruo.co.jp/hidemaru/html/070_Env_File_Save.html" class="externallink" target="_blank" rel="noopener">保存</a> を参照。</p>
+<p>バックアップの詳細は、「<strong>共通設定</strong>」の「<span class="env">動作環境</span>」に従うか、ファイルタイプ毎の「<strong>個別設定</strong>」を使うか選択できます。<span class="btn-push">「動作環境/詳細」</span>ボタンで「バックアップ」の設定を変更できます。(設定できる内容は同じ)<br />
+「バックアップ」の設定は 秀丸エディタヘルプ 動作環境−ファイル−<a href="https://help.maruo.co.jp/hidemaru/html/070_Env_File_Save.html" class="externallink" target="_blank" rel="noopener">保存</a> を参照。</p>
 <p>「<span class="env">動作環境</span>」<br />
 <img src="./HME0040A_02.png" width="613" height="248" alt="動作環境-ファイル-保存" /><br />
 </p>

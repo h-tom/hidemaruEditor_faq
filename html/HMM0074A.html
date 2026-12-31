@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -51,7 +59,7 @@
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
 <p>秀丸エディタ Ver.8から、後方から文字列を検索する、<code>strrstr</code>、<code>wcsstrrstr</code>が追加されています。</p>
-秀丸エディタ Ver.9以降は、「UCS-4単位」「秀丸単位(カーソル移動)」「書記素クラスター単位」で文字列操作する関数も追加されています。詳細はマクロヘルプの<a href="https://help.maruo.co.jp/hidemac/html/052_Unit.html" class="externallink" target="_blank" rel="noopener">文字の単位</a>を参照してください。「書記素クラスター単位」は「Windows 10 Version 1903 以降」のみ動作するとの事。
+秀丸エディタ Ver.9以降は、「UCS-4単位」「秀丸単位(カーソル移動)」「書記素クラスター単位」で文字列操作する関数も追加されています。詳細はマクロヘルプの<a href="https://help.maruo.co.jp/hidemac/html/052_Unit.html" class="externallink" target="_blank" rel="noopener">文字の単位</a>を参照してください。「書記素クラスター単位」は「Windows 10 Version 1903 以降」のみ動作するとのこと。
 </dd>
 </dl>
 </div>

@@ -11,10 +11,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -25,7 +34,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -44,9 +52,9 @@
 </section>
 <section id="ATOGAKI-2" class="level2">
 <h2>[第２版あとがきより]</h2>
-<p>色々(^^;紆余曲折を経ましたが、とうとう第２版ができました。初版完成直後からさらに大勢の方のご協力を頂いて、量・質共により充実した内容になったと思います。</p>
-<p>ただ、まだまだこのQ&amp;A集は発展途上段階です…というより、ソフト・ハードウェアが飛躍的に進歩する今の時代において、使える・役に立つ物であり続けるためには、常に「走り続け」なければ…ね(^^;。というわけで、Q&amp;A集は今後もどんどん充実していく事でしょう。</p>
-<p>最後に、このQ&amp;A集が皆さんのお役に立てる事を祈りつつ…。</p>
+<p>いろいろ(^^;紆余曲折を経ましたが、とうとう第２版ができました。初版完成直後からさらに大勢の方のご協力を頂いて、量・質共により充実した内容になったと思います。</p>
+<p>ただ、まだまだこのQ&amp;A集は発展途上段階です…というより、ソフト・ハードウェアが飛躍的に進歩する今の時代において、使える・役に立つ物であり続けるためには、常に「走り続け」なければ…ね(^^;。というわけで、Q&amp;A集は今後もどんどん充実していくことでしょう。</p>
+<p>最後に、このQ&amp;A集が皆さんのお役に立てることを祈りつつ…。</p>
 <p>(第２版取りまとめ役　杉浦　まさきさんより)</p>
 </section>
 <section id="ATOGAKI-3" class="level2">
@@ -69,9 +77,9 @@
 <dt>2016/12/23</dt>
 <dd>
 第８版のリリースです。<br />
-自分のwebサイト上で、秀丸エディタ本体のバージョンアップに伴う変更分をまとめてきましたが、一念発起して、Q&amp;A集自体を更新する事にしました。
-現状では、第７版の内容をVer.8系に対応させ、ちょっと内容追加した程度でまだまだ秀丸エディタ本体に追いついていませんけどね。目標としては、Q&amp;A集を年二回(半年間隔)更新するペースでチョットづつ秀丸エディタ本体に追いつければいければいいかなと思ってます。
-あと、各種意見(批判/批評含む) 原稿等があれば、直接メールなりフォーラムに投稿してください。
+自分のwebサイト上で、秀丸エディタ本体のバージョンアップに伴う変更分をまとめてきましたが、一念発起して、Q&amp;A集自体を更新することにしました。
+現状では、第７版の内容をVer.8系に対応させ、ちょっと内容追加した程度でまだまだ秀丸エディタ本体に追いついていませんけどね。目標としては、Q&amp;A集を年2回(半年間隔)更新するペースで少しずつ秀丸エディタ本体に追いつければいいかなと思ってます。
+あと、各種意見(批判/批評含む) 原稿等があれば、直接メール<del>なりフォーラムに投稿</del>してください。
 (GitHub経由でもいいです)
 </dd>
 </dl>
@@ -84,7 +92,7 @@
 <dd>
 第９版のリリースです。<br />
 タイミングがよかったので、秀丸エディタ本体のバージョンとQ&amp;A集の版数を合わせました。
-あと、各種意見(批判/批評含む) 原稿等があれば、直接メールなりフォーラムに投稿してください。
+あと、各種意見(批判/批評含む) 原稿等があれば、直接メール<del>なりフォーラムに投稿</del>してください。
 (GitHub経由でもいいです)
 </dd>
 </dl>

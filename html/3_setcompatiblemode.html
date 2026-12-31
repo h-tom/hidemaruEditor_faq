@@ -11,10 +11,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -25,7 +34,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -77,14 +85,14 @@
 <li><a href="https://help.maruo.co.jp/hidemac/html/150_ConfigStatement_setcompatiblemode.html" class="externallink" target="_blank" rel="noopener">setcompatiblemode 文</a></li>
 <li><a href="https://help.maruo.co.jp/hidemac/html/070_Function_setcompatiblemode.html" class="externallink" target="_blank" rel="noopener">setcompatiblemode( n1 ) 関数</a></li>
 <li>現状の設定状況は <a href="https://help.maruo.co.jp/hidemac/html/060_Keyword_State.html" class="externallink" target="_blank" rel="noopener">各種状態関連キーワード</a>にある
-<a href="https://help.maruo.co.jp/hidemac/html/060_Keyword_State.html#compatiblemode" class="externallink" target="_blank" rel="noopener">compatiblemodeキーワード</a>で取得出来ます。</li>
+<a href="https://help.maruo.co.jp/hidemac/html/060_Keyword_State.html#compatiblemode" class="externallink" target="_blank" rel="noopener">compatiblemodeキーワード</a>で取得できます。</li>
 </ul>
 <p>(1)〜(5) は「動作設定」のため、設定が複数あります。</p>
 <p>(6)〜(15) は有効/無効を示すフラグになります。例えば「複数選択」を扱うマクロを作る場合は、(8)を有効にする必要があります。</p>
 </section>
 <section id="SETTING" class="level3">
 <h3>設定について</h3>
-<p>各種設定はわかりにくい事がありますが、実際に動作させて確認してみましょう。</p>
+<p>各種設定はわかりにくいことがありますが、実際に動作させて確認してみましょう。</p>
 <ul>
 <li><p>動作確認用マクロ1(折りたたみ/部分編集)</p>
 <p>マクロを実行するとメニューが表示されるので、設定値による違いを確認してみましょう。</p>
@@ -139,7 +147,7 @@ if(5 &gt; #n &amp;&amp; #n &gt; 0){
 
 endmacro;
 
-//「折りたたみを解除」は折りたたみ状態を全て解除します。
+//「折りたたみを解除」は折りたたみ状態をすべて解除します。
 fold1:
     //機能確認用 ここから
     message &quot;「OK」ボタンを押すと選択範囲を折りたたみます。&quot;;
@@ -199,7 +207,7 @@ fold4:
     //機能確認用 ここまで
 return;
 
-//「部分編集を解除」は部分編集状態を全て解除します。
+//「部分編集を解除」は部分編集状態をすべて解除します。
 rangeedit1:
     //機能確認用 ここから
     message &quot;「OK」ボタンを押すと選択範囲を部分編集にします。&quot;;
@@ -302,7 +310,7 @@ return;</code></pre></li>
 <p>設定が有効なのは、up、down文でカーソル移動した場合です。検索や置換で折りたたんだ箇所にマッチする場合は、設定を無視し折りたたみが解除されます。</p>
 <p><strong>「動作確認用マクロ1」</strong> を実行してみましょう。</p>
 <ul>
-<li>「折りたたみを解除」は折りたたみ状態を全て解除します。</li>
+<li>「折りたたみを解除」は折りたたみ状態をすべて解除します。</li>
 <li>「折りたたみを無視してなるべく維持」は折りたたみ状態の箇所にカーソルが移動した場合のみ、折りたたみを解除します。</li>
 <li>「折りたたみを維持」は折りたたみ状態の箇所にカーソルが移動した場合でも、折りたたみを維持します。</li>
 <li>「折りたたみを維持」でも、折り畳み個所にマッチする場合は解除されます。</li>
@@ -325,7 +333,7 @@ return;</code></pre></li>
 </ul>
 <p><strong>「動作確認用マクロ1」</strong> を実行してみましょう。</p>
 <ul>
-<li>「部分編集を解除」は部分編集状態を全て解除します。</li>
+<li>「部分編集を解除」は部分編集状態をすべて解除します。</li>
 <li>「部分編集を無視してなるべく維持」は部分編集の外にカーソルが移動した場合のみ、部分編集を解除します。</li>
 <li>「部分編集を無視してなるべく維持」は部分編集の外にマッチする場合、部分編集を解除します。</li>
 <li>「部分編集を維持」は基本的には部分編集の外にカーソルが移動しません。</li>

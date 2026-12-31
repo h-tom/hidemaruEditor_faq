@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -39,7 +47,7 @@
 <section id="REPLACE" class="level2">
 <h2>置換</h2>
 <p>編集中のファイルにいっぱいある、特定の文字(列)を別の文字(列)に置き換えたい時には、秀丸エディタの「<strong>置換</strong>」機能を使えば簡単にできます。<br />
-「<strong>置換</strong>」とは、以下の2つの作業を一度に行う事です。</p>
+「<strong>置換</strong>」とは、以下の2つの作業を一度に行うことです。</p>
 <ol type="1">
 <li>置換したい文字列を<strong>検索</strong>する</li>
 <li>見つかった文字列を指定した文字列に<strong>置き換える</strong></li>
@@ -64,7 +72,7 @@
 <li>「<strong><span class="font_blue">検索</span></strong>」のエディットボックスに「<strong>over</strong>」と入力する</li>
 <li>「<strong><span class="font_blue">置換</span></strong>」のエディットボックスに「<strong>upper</strong>」と入力する</li>
 </ul>
-<p>「<strong><span class="font_blue">検索</span></strong>」も「<strong><span class="font_blue">置換</span></strong>」は、通常は1行のみですが、<strong>複数行を入力可能</strong>にできます。詳細は「<a href="#SUPPLEMENTATION">補足</a>」を参照してください。</p>
+<p>「<strong><span class="font_blue">検索</span></strong>」も「<strong><span class="font_blue">置換</span></strong>」も通常は1行のみですが、<strong>複数行を入力可能</strong>にできます。詳細は「<a href="#SUPPLEMENTATION">補足</a>」を参照してください。</p>
 <p><img src="./2_replace_01.png" width="433" height="272" alt="置換ダイアログ" /><br />
 </p></li>
 <li><p>次に適宜オプションを指定するわけですが、各オプションの意味は以下の通りです。</p>
@@ -74,7 +82,7 @@
 <li><p><strong>「<span class="font_blue">単語の検索</span>」チェックボックス：</strong><br />
 この項目がONになっていると、「<strong>Lovers</strong>」や「<strong>fover</strong>」等の、ある語の一部になっている場合は置換対象になりません。ここで言う「<strong>単語</strong>」とは、<strong>半角英字とアンダースコア("_")のみで構成された文字(列)</strong>を指します。</p></li>
 <li><p><strong>「<span class="font_blue">正規表現</span>」チェックボックス：</strong><br />
-「<strong>正規表現</strong>」は「<a href="./4_regular.html">正規表現について</a>」を参照して下さい。<br />
+「<strong>正規表現</strong>」は「<a href="./4_regular.html">正規表現について</a>」を参照してください。<br />
 複数行にマッチする検索に関しては制限が存在します。以下のリンク先を参照してください。</p>
 <ul>
 <li>秀丸エディタヘルプ<a href="https://help.maruo.co.jp/hidemaru/html/190_CmdSearch_Regular_ReturnCodeLimit.html" class="externallink" target="_blank" rel="noopener">\nを使った複数行検索の際の制限について</a></li>
@@ -82,7 +90,7 @@
 </ul></li>
 <li><p><strong>「<span class="font_blue">あいまい検索</span>」チェックボックス：</strong><br />
 「正規表現」をさらに便利にした「<strong>あいまい</strong>」な検索が可能になります(全半角同一視等)。<br />
-「<strong>あいまい検索</strong>」は「<a href="./2_fuzzy.html">あいまい検索について</a>」を参照して下さい。</p></li>
+「<strong>あいまい検索</strong>」は「<a href="./2_fuzzy.html">あいまい検索について</a>」を参照してください。</p></li>
 <li><p><strong>「<span class="font_blue">選択した範囲</span>」チェックボックス：</strong><br />
 置換範囲が「<strong>範囲選択</strong>」された部分に限定されます。範囲選択されていない場合、この項目を設定できません。</p>
 <p>文書の一部分を選択する「BOX範囲選択」の場合、「<strong>選択した範囲</strong>」は有効になりません。
@@ -101,32 +109,32 @@
 確認ダイアログを表示し、置換する前に本当に置換するかどうかの確認をします。<br />
 置換の確認ダイアログは「その他→<span class="env">動作環境</span>→検索→検索ダイアログ」の「置換の確認の種類」で、種類を変更できます。</p></li>
 </ul></li>
-<li><p>最後に実行方法を選択する事で「<strong>置換</strong>」が行われます。<br />
-以下のいずれかを選んで下さい。</p>
+<li><p>最後に実行方法を選択することで「<strong>置換</strong>」が行われます。<br />
+以下のいずれかを選んでください。</p>
 <ul>
 <li><p>「<strong><span class="font_blue">上検索</span></strong>」(現在のカーソル位置より上にある文字を置換)</p></li>
 <li><p>「<strong><span class="font_blue">下検索</span></strong>」(現在のカーソル位置より下にある文字を置換)</p></li>
-<li><p>「<strong><span class="font_blue">全置換</span></strong>」(編集中のファイルの全ての文字を置換)</p>
+<li><p>「<strong><span class="font_blue">全置換</span></strong>」(編集中のファイルのすべての文字を置換)</p>
 <p>Ver.8.85より、「全置換」ボタンの「▼」マークから、「クイック全置換」が実行できます。</p>
 <p><img src="./2_replace_10.png" width="224" height="132" alt="クイック全置換" /><br />
 </p>
 <p>通常の「全置換」と「クイック全置換」の違いについては、<a href="https://help.maruo.co.jp/hidemaru/html/190_CmdSearch_Replace.html" class="externallink" target="_blank" rel="noopener">秀丸エディタヘルプの「置換」</a>を参照してください。</p>
-<p>簡単に説明しておくと、変換モジュールを使った状態と同じで対象範囲をまるごと入れ替えるような動作になります。その為、置換した箇所の把握はできません。また、カラーマーカーや折りたたみなどは保持されずに破棄されます。</p></li>
+<p>簡単に説明しておくと、変換モジュールを使った状態と同じで対象範囲をまるごと入れ替えるような動作になります。そのため、置換した箇所の把握はできません。また、カラーマーカーや折りたたみなどは保持されずに破棄されます。</p></li>
 </ul></li>
 </ol>
 </section>
 <section id="SUPPLEMENTATION" class="level3">
 <h3>[補足]</h3>
 <ul>
-<li><p>検索部分は、<a href="./2_find.html">検索</a>の「<a href="./2_find.html#SUPPLEMENTATION-2">検索文字列の取り込みについて</a>」と同じ事が可能です。</p></li>
-<li><p>「検索」「置換」部分は、<strong>複数行入力</strong>に対応しています。「検索」「置換」入力部の横にある<span class="rotate90">▲</span>マークのメニューから「<span class="attention_red">複数行</span>」を選択してください。</p>
+<li><p>検索部分は、<a href="./2_find.html">検索</a>の「<a href="./2_find.html#SUPPLEMENTATION-2">検索文字列の取り込みについて</a>」と同じことが可能です。</p></li>
+<li><p>「検索」「置換」部分は、<strong>複数行入力</strong>に対応しています。「検索」「置換」入力部の横にある<strong>&#9205;</strong>マークのメニューから「<span class="attention_red">複数行</span>」を選択してください。</p>
 <p><img src="./2_replace_02.png" width="433" height="412" alt="置換ダイアログ-複数選択" /><br />
 </p>
 <p>「検索」で表示されるメニューは<a href="./2_find.html#SUPPLEMENTATION-4">検索ダイアログ</a> と同じです。<br />
 「置換」で表示されるメニューは以下になります。<br />
 <img src="./2_replace_08.png" width="407" height="288" alt="置換メニュー" /><br />
 </p></li>
-<li><p>「置換」ダイアログのタイトルバー部分にある「▼」マークを押すと、メニューが表示されます。「<strong>検索文字列の追加取得</strong>」「<strong>検索の動作環境</strong>」を開いたり、「<strong>検索ダイアログ</strong>」に切り替える事も可能です。</p>
+<li><p>「置換」ダイアログのタイトルバー部分にある「▼」マークを押すと、メニューが表示されます。「<strong>検索文字列の追加取得</strong>」「<strong>検索の動作環境</strong>」を開いたり、「<strong>検索ダイアログ</strong>」に切り替えることも可能です。</p>
 <p><img src="./2_replace_03.png" width="433" height="412" alt="置換ダイアログのメニューその２" /><br />
 </p></li>
 <li><p>「全置換」ボタンですが、設定により機能を変更できます。</p>
@@ -151,7 +159,7 @@
 <p>新しいダイアログ(タイプ3)<br />
 <img src="./2_replace_06.png" width="348" height="59" alt="確認ダイアログタイプ3" /><br />
 </p>
-<p>以前だと、「<span class="font_blue">一周する</span>」がオフの状態で上検索または下検索して、ファイルの上限か下限に達して検索出来なくなると確認ダイアログが消えましたが、現状では「キャンセル」しないと表示されたままになります。
+<p>以前だと、「<span class="font_blue">一周する</span>」がオフの状態で上検索または下検索して、ファイルの上限か下限に達し検索できなくなると確認ダイアログが消えましたが、現状では「キャンセル」しないと表示されたままになります。
 (移動できない方向の検索ボタンは無効化された状態になる)</p>
 <p>従来のダイアログでの表示例<br />
 <img src="./2_replace_07.png" width="453" height="59" alt="確認ダイアログ従来タイプその2" /><br />
@@ -161,7 +169,7 @@
 </section>
 <section id="SUPPLEMENTATION-2" class="level4">
 <h4>[置換に関する設定]</h4>
-<p>置換に関する設定は2箇所あります。各機能に関しては、各ダイアログの「ヘルプ」を参照の事。どちらでも、「置換確認のダイアログ」を選択可能です。</p>
+<p>置換に関する設定は2箇所あります。各機能に関しては、各ダイアログの「ヘルプ」を参照のこと。どちらでも、「置換確認のダイアログ」を選択可能です。</p>
 <ul>
 <li><p>「検索」の「置換の動作」</p>
 <p><img src="./2_replace_setting01.png" width="619" height="439" alt="動作環境-検索" /><br />
@@ -249,31 +257,29 @@
 </div>
 <p>置換のエディットボックスに以下のフォーマットで記入すること。</p>
 <div class="box_line">
-<div class="macro">
-<pre><code>\(タグ番号, 関数名, 変換モジュール名)</code></pre>
-</div>
+<pre class="macro"><code>\(タグ番号, 関数名, 変換モジュール名)</code></pre>
 <dl>
 <dt>タグ番号</dt>
 <dd>
-0 はマッチした全体。<br />
-1〜15 は、タグ付き正規表現を使用した場合のタグ番号。
+<p>0 はマッチした全体。</p>
+<p>1〜15 は、タグ付き正規表現を使用した場合のタグ番号。</p>
 </dd>
 <dt>関数名</dt>
 <dd>
-使用したい機能を指定。<br />
-「ハンカク」を実行したい場合は "ToHankaku" を指定する。
+<p>使用したい機能を指定。</p>
+<p>「ハンカク」を実行したい場合は "ToHankaku" を指定する。</p>
 </dd>
 <dt>変換モジュール名</dt>
 <dd>
-標準添付の変換モジュールは省略可能。標準添付以外の変換モジュールを使う場合は指定する必要がある。<br />
-<span class="attention_red">秀丸エディタ本体と同じ場所に変換モジュールがある場合以外は、フルパスで指定する事。</span>
+<p>標準添付の変換モジュールは省略可能。標準添付以外の変換モジュールを使う場合は指定する必要がある。</p>
+<p><span class="attention_red">秀丸エディタ本体と同じ場所に変換モジュールがある場合以外は、フルパスで指定すること。</span></p>
 </dd>
 </dl>
 </div>
 <dl>
 <dt>例)hidemaru と editor を大文字に変換したい場合</dt>
 <dd>
-通常の置換では、置換を2回実行する必要があります。
+<p>通常の置換では、置換を2回実行する必要があります。</p>
 <ul>
 <li><p>置換一回目</p>
 <pre><code>検索：hidemaru
@@ -288,13 +294,13 @@
 実行前：HIDEMARU editor
 実行後：HIDEMARU EDITOR</code></pre></li>
 </ul>
-変換モジュールの機能を使えば一回の置換で可能。
+<p>変換モジュールの機能を使えば一回の置換で可能。</p>
 <pre><code>検索：(hidemaru|editor)
 置換：\(0,ToUpper)
 
 実行前：hidemaru editor
 実行後：HIDEMARU EDITOR</code></pre>
-変換モジュールの機能を組み合わせることも可能で、大文字に変換して、さらに全角へ変換という事もできます。
+<p>変換モジュールの機能を組み合わせることも可能で、大文字に変換して、さらに全角へ変換ということもできます。</p>
 <pre><code>検索：(hidemaru|editor)
 置換：\((0,ToUpper),ToZenkakuAlnum)
 

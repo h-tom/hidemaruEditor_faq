@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -77,7 +85,7 @@
 <li><a href="https://help.maruo.co.jp/hidemac/html/010_Intro.html" class="externallink" target="_blank" rel="noopener">秀丸マクロヘルプ(秀丸エディタ本体と同じ場所の"hidemac_html.chm")</a></li>
 <li><a href="https://help.maruo.co.jp/be_hidemac/html/01_Index.html" class="externallink" target="_blank" rel="noopener">秀丸エディタ マクロ言語（入門用）ヘルプ(秀丸エディタ本体と同じ場所の"be_hidemac.chm")</a></li>
 </ul>
-<p>マクロを初めて作成する場合は、秀丸マクロヘルプは分量が多いですが、マクロ言語（入門用）ヘルプは分量も少ないので、一読する事をおすすめします。</p></li>
+<p>マクロを初めて作成する場合は、秀丸マクロヘルプは分量が多いですが、マクロ言語（入門用）ヘルプは分量も少ないので、一読することをおすすめします。</p></li>
 <li><p>マクロの動作は、パラメータだけで無く、秀丸エディタ本体側の設定にも影響されるので、マクロヘルプ-<a href="https://help.maruo.co.jp/hidemac/html/051_Dependence.html" class="externallink" target="_blank" rel="noopener">マクロの設定依存性について</a>を見てください。</p></li>
 </ul>
 </section>

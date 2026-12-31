@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -57,17 +65,17 @@
 <dt><span class="mark_dt3">[手順]</span></dt>
 <dd>
 <ol type="1">
-<li><p>設定を変更したい拡張子のファイルを開いて下さい。<br />
-（grepの結果を変更したい場合は、適当なものをグレップして下さい。）</p></li>
-<li><p>「その他」→「<span class="filetype">ファイルタイプ別の設定</span>」で「設定」ダイアログを開いて下さい。<br />
+<li><p>設定を変更したい拡張子のファイルを開いてください。<br />
+（grepの結果を変更したい場合は、適当なものをグレップしてください。）</p></li>
+<li><p>「その他」→「<span class="filetype">ファイルタイプ別の設定</span>」で「設定」ダイアログを開いてください。<br />
 （拡張子が「TXT」の場合は左上に「.TXTの設定」、grepの場合は「grepの設定」と表示されます。これで拡張子別の設定を行う準備が整いました）</p></li>
-<li><p>「設定のリスト」を押して下さい。 　<br />
-（新たな設定を作ったり、すでにあるものをコピーしたり出来ます）</p></li>
-<li><p>「新規」を押して新規設定をしたい名前を入力後、「OK」を押して下さい。<br />
-（リストの中に該当するものがある場合は必要ありません。既にあるものの設定を一部だけ変更して使用する場合は「コピー」を使うといいでしょう）</p></li>
-<li><p>「閉じる」を押して終了して下さい。</p></li>
-<li><p>「設定のリスト」の左隣にあるコンボボックスから該当する設定（「4」で作成したもの）を選んで下さい。</p></li>
-<li><p>「フォント」「詳細」「その他」タブで必要な項目を設定後、「OK」を押して下さい。（これで完了です）</p></li>
+<li><p>「設定のリスト」を押してください。<br />
+（新たな設定を作ったり、すでにあるものをコピーしたりできます）</p></li>
+<li><p>「新規」を押して新規設定をしたい名前を入力後、「OK」を押してください。<br />
+（リストの中に該当するものがある場合は必要ありません。すでにあるものの設定を一部だけ変更して使用する場合は「コピー」を使うといいでしょう）</p></li>
+<li><p>「閉じる」を押して終了してください。</p></li>
+<li><p>「設定のリスト」の左隣にあるコンボボックスから該当する設定（「4」で作成したもの）を選んでください。</p></li>
+<li><p>「フォント」「詳細」「その他」タブで必要な項目を設定後、「OK」を押してください。（これで完了です）</p></li>
 </ol>
 <p><a href="./2_custom.html#EXT">「第II部〜知っていると便利な秀丸の機能秀丸のカスタマイズ」 の【５】拡張子別の設定</a>も参照のこと。</p>
 </dd>

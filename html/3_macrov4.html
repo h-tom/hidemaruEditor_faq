@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -38,9 +46,10 @@
 <hr />
 <section id="V4" class="level2">
 <h2>秀丸エディタVer.4.00 マクロ関連の変更履歴</h2>
-<p>【１】<a href="#LIST">マクロ関連の変更履歴 - 「秀丸エディタ」Ver. 4.00</a><br />
-【２】<a href="#spec">仕様変更</a><br />
-</p>
+<ul>
+<li>【１】<a href="#LIST">マクロ関連の変更履歴 - 「秀丸エディタ」Ver. 4.00</a></li>
+<li>【２】<a href="#spec">仕様変更</a></li>
+</ul>
 <section id="LIST" class="level3">
 <h3>【１】マクロ関連の変更履歴 - 「秀丸エディタ」Ver. 4.00</h3>
 <ul>
@@ -53,7 +62,7 @@
 <li><p>execmacroでメモリリークのバグ修正</p></li>
 <li><p>currentmacrobasenameが小文字にならないときがある</p></li>
 <li><p>disabledrawしてるときwindowwidthがおかしくなる</p></li>
-<li><p>getcofigとconfig "x.."で指定できるものにCurLineColorとCurLineColorExを追加</p></li>
+<li><p>getconfigとconfig "x.."で指定できるものにCurLineColorとCurLineColorExを追加</p></li>
 <li><p>findwindow失敗の対策</p></li>
 <li><p>run文で文字列が長すぎると落ちる</p></li>
 <li><p>movetilinenoでエラーメッセージが出ることがある場合の対処</p></li>
@@ -70,7 +79,7 @@
 <li><p>searchdialog, replacedialog,追加</p></li>
 <li><p>find2追加</p></li>
 <li><p>searchoptionのビット11</p></li>
-<li><p>マクロgetcofigとconfig "x"で指定できるものに以下のものを追加</p>
+<li><p>マクロgetconfigとconfig "x"で指定できるものに以下のものを追加</p>
 <ul>
 <li>AutoAdjustOrikaeshi</li>
 <li>BquoteItemized</li>

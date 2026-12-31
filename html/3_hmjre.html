@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -71,8 +79,8 @@
 </ul>
 <p>基本的にはShift_JISである前提で動作しています。</p>
 <p>通常、外部DLL内の関数を dllfunc/dllfuncstr を使って呼び出す時は、引数で指定する文字列に「<span class="attention_red">Shift_JISに含まれないUnicode文字</span>」が含まれると、その文字を削除して外部DLLに渡されます。</p>
-<p>これは DLLとのインタフェースが、マルチバイト文字(Shift_JIS)を前提としている事と、「<strong>特殊な文字コード</strong>」を外部DLLが理解できないためです。
-(<strong>dllfuncw/dllfuncstrw</strong> を使えば、Unicode文字列を外部DLLに渡す事は可能ですが、DLL側の対応が必要です)</p>
+<p>これは DLLとのインタフェースが、マルチバイト文字(Shift_JIS)を前提としていることと、「<strong>特殊な文字コード</strong>」を外部DLLが理解できないためです。
+(<strong>dllfuncw/dllfuncstrw</strong> を使えば、Unicode文字列を外部DLLに渡すことは可能ですが、DLL側の対応が必要です)</p>
 <p>HMJRE.DLLは、例外的に「 <strong>特殊な文字コード</strong>」 を理解できる為、
 dllfunc/dllfuncstr 呼び出し時、文字列内に「<span class="attention_red">Shift_JISに含まれないUnicode文字</span>」があっても、秀丸エディタ内部の<span class="attention_red">「特殊な文字コード」がそのままHMJRE.DLLに渡されます。</span></p>
 <p>HMJRE.DLLの関数自体は、マッチ位置やマッチした長さを、バイト数で返します。「<strong>特殊な文字コード</strong>」は「<span class="attention_red">1文字4バイト</span>」なので、「<span class="attention_red">常に漢字は2バイト</span>」で扱うマクロ関数と一致しません。</p>
@@ -149,7 +157,7 @@ endmacro;</code></pre>
 場所(#n2)    ：0
 長さ(#l2)    ：8
 取得文字($b2)：&#131083;123456&lt;--</code></pre>
-<p>"長さ(#l2)"が、"&#131083;" を検索しマッチしたバイト数になり、8である事が確認できます。</p>
+<p>"長さ(#l2)"が、"&#131083;" を検索しマッチしたバイト数になり、8であることが確認できます。</p>
 <p>以上のことから、マクロ1実行時にDLLへ渡される <code>$a</code> の中身は以下の様なデータになっている為、
 "FindRegular"の場合、最後の"a"の位置は 「16」 となります。
 ("&#131083;"は、"XXXX"と"YYYY" の様な、8バイトで表現される)</p>
@@ -157,8 +165,8 @@ endmacro;</code></pre>
 //    012345678901234567890
 $a = &quot;hidemaruXXXXYYYYa&quot;;</code></pre>
 <p>「<span class="attention_red">マクロでは、常に漢字は2バイトとして扱われる</span>」ということになっていますが、
-HMJRE.DLLの関数使用時に「<strong>特殊な文字コード</strong>」が含まれると、<span class="attention_red">漢字1文字でも最大で8バイト</span>になる事もあるためマクロ関数と一致しません。マクロ1 マクロ2で、"取得文字($b2)"がおかしいのはこの不一致が原因です。</p>
-<p>HMJRE.DLL内の関数で戻り値をマクロの関数で使用する場合は、ズレの有無をチェックし補正しないと、正確な位置・長さを取得出来ません。</p>
+HMJRE.DLLの関数使用時に「<strong>特殊な文字コード</strong>」が含まれると、<span class="attention_red">漢字1文字でも最大で8バイト</span>になることもあるためマクロ関数と一致しません。マクロ1 マクロ2で、"取得文字($b2)"がおかしいのはこの不一致が原因です。</p>
+<p>HMJRE.DLL内の関数で戻り値をマクロの関数で使用する場合は、ズレの有無をチェックし補正しないと、正確な位置・長さを取得できません。</p>
 </section>
 <section id="UNICODE-2" class="level4">
 <h4>対処法</h4>
@@ -252,14 +260,14 @@ Shift_JISの下位バイト。
 </dd>
 </dl>
 </div>
-<p>欧文文字コード(CP1252)の場合、Shift_JISの上位バイトの範囲に文字が割り当てられています。
+<p>欧文文字コード(CP1252)の場合、Shift_JIS の上位バイトの範囲に文字が割り当てられています。
 (0xe0〜0xef の 範囲はアクセント記号付きの文字が割り当てられている)<br />
-その為、欧文文字を検索したくても Shift_JIS の上位バイトと認識され正しく検索出来ない場合があります。日本語以外の言語を使用する場合には、あらかじめ言語の情報をDLLに教えておく必要があります。</p>
-<p>HMJRE.DLLのVer.5.01から、"NotifyEncode"関数が追加されています。
-(秀丸エディタのVer.8.74以降から添付)<br />
+そのため、欧文文字を検索したくても Shift_JIS の上位バイトと認識され正しく検索できない場合があります。日本語以外の言語を使用する場合には、あらかじめ言語の情報をDLLに教えておく必要があります。</p>
+<p>HMJRE.DLL Ver.5.01 から、"NotifyEncode"関数が追加されています。
+(秀丸エディタの Ver.8.74 から添付)<br />
 この関数を使用することで、対象のエンコードを指定できます。</p>
-<pre class="macro"><code>//ファイルと同じ文字コードを使う場合には、引数に &quot;encode&quot;キーワードを指定する。
-//ファイルと違う文字コードを使う場合には、&quot;encode&quot;キーワードの値を調べて指定する。
+<pre class="macro"><code>//ファイルと同じ文字コードを使う場合には引数に &quot;encode&quot;キーワードを指定する。
+//ファイルと違う文字コードを使う場合には&quot;encode&quot;キーワードの値を調べて指定する。
 #n = dllfunc(&quot;NotifyEncode&quot;, encode);</code></pre>
 <p>マクロから外国語を対象にして HMJRE.DLL を使う場合には、以下の手順になります。</p>
 <ol type="1">

@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -54,7 +62,7 @@
 <p><img src="./HME0052A_01.png" width="613" height="439" alt="関連づけ" /><br />
 </p>
 <p><span class="btn-push">「関連付け可能な拡張子の登録」</span>ボタンを押すと、「HmSetup.exe」が起動します。
-(秀丸エディタ本体と同じ場所にある「HmSetup.exe」を直接実行しない事)</p>
+(秀丸エディタ本体と同じ場所にある「HmSetup.exe」を直接実行しないこと)</p>
 <p><img src="./HME0052A_02.png" width="510" height="346" alt="HmSetupで関連づけ" /><br />
 </p>
 <p><span class="btn-push">「追加」</span>を選択し、関連付けたい拡張子を入力します。</p>
@@ -67,11 +75,11 @@
 <dl>
 <dt><span class="mark_dt3">[補足]</span></dt>
 <dd>
-<p>Windows10の場合は注意が必要です。基本的にはユーザーが既定のプログラムを設定する必要があります。
+<p>Windows 10の場合は注意が必要です。基本的にはユーザーが既定のプログラムを設定する必要があります。
 (「<span class="env">動作環境</span>」→「関連づけ」等を実行すると、「プログラムの候補一覧」に表示されるだけ)</p>
 <p>「Windowsの設定」→「アプリ」→「既定のアプリ」で設定/変更が可能です。「ファイルの種類ごとに規定のアプリを選ぶ」から、拡張子毎に設定可能です。</p>
-<p>また、対象のファイルを選択し、右クリックメニューの「プログラムから開く」から表示される一覧から選択することも出来ます。「別のプログラムを選択」を選ぶと、「常にこのアプリを使って〜を開く」を指定することも可能です。</p>
-<p><img src="./HME0052A_03.png" width="392" height="522" alt="Windows10の関連づけ" /><br />
+<p>また、対象のファイルを選択し、右クリックメニューの「プログラムから開く」から表示される一覧から選択することもできます。「別のプログラムを選択」を選ぶと、「常にこのアプリを使って〜を開く」を指定することも可能です。</p>
+<p><img src="./HME0052A_03.png" width="392" height="522" alt="Windows 10の関連づけ" /><br />
 </p>
 </dd>
 </dl>

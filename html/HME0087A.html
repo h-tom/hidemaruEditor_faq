@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -50,14 +58,14 @@
 <dl>
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
-<p>秀丸エディタは自分自身と違う秀丸エディタが既に実行されているときに、以下のダイアログが出て後から起動しようとする秀丸エディタが実行されないようになっているのは仕様です。</p>
+<p>秀丸エディタは自分自身と違う秀丸エディタがすでに実行されているときに、以下のダイアログが出て後から起動しようとする秀丸エディタが実行されないようになっているのは仕様です。</p>
 <p><img src="./HME0087A_01.png" width="382" height="232" alt="警告ダイアログ" /><br />
 </p>
 <p>実際には、問題が発生する直接の原因は以下のように複数あります。</p>
 <ul>
 <li><p>使っていない秀丸エディタを削除する<br />
 覚えていないフォルダに古いバージョンの秀丸エディタが残っていないか念のため検索して、見つかれば削除しましょう。
-OSが64bitの場合、32bitと64bit版をインストールする事が可能なので、32bitと64bitの2つのバージョンを入れてしまうと同じ状況になります。</p></li>
+OSが64bitの場合、32bitと64bit版をインストールすることが可能なので、32bitと64bitの2つのバージョンを入れてしまうと同じ状況になります。</p></li>
 <li><p>ショートカットのリンク先を確認する<br />
 特にスタートアップやデスクトップに自分で作成したショートカットが、リンク先が古いフォルダを指している場合があります。その場合は新しいフォルダに作成しなおしてください。</p></li>
 <li><p>自分が手動で関連付けをしていた場合<br />

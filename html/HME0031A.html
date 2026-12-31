@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -56,9 +64,9 @@
 <dl>
 <dt><span class="mark_dt3">[補足]</span></dt>
 <dd>
-<p>秀丸エディタで自動認識を有効にするには。「その他」→「<span class="env">動作環境</span>」→「ファイル」→「エンコード１」にある、<span class="marker1">「ファイルの内容を解析してエンコードの種類を自動認識する」</span>をONにして下さい。<br />
+<p>秀丸エディタで自動認識を有効にするには。「その他」→「<span class="env">動作環境</span>」→「ファイル」→「エンコード１」にある、<span class="marker1">「ファイルの内容を解析してエンコードの種類を自動認識する」</span>をONにしてください。<br />
 (「<strong>エンコード1</strong>」が表示されていない場合は、「動作環境」画面左下にある「<span class="attention_red">上級者向け設定</span>」をONにしてください)</p>
-<p>「上へ」、「下へ」のボタンで、エンコードの優先順を変更可能です。また、新規ファイル作成時のエンコードを指定する事も可能です。</p>
+<p>「上へ」、「下へ」のボタンで、エンコードの優先順を変更可能です。また、新規ファイル作成時のエンコードを指定できます。</p>
 <div style="position:relative;">
 <p><img src="./HME0051A_01.png" width="619" height="439" alt="エンコード1" />
 <img src="./HME0031A_01.png" width="619" height="439" alt="動作環境-エンコード1" style="position: absolute; left: 0px; top: 0px;"/></p>

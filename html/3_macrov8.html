@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -83,7 +91,7 @@
 </ul>
 <section id="V8" class="level2">
 <h2>秀丸エディタVer.8.00 マクロ関連の変更履歴</h2>
-<p>秀丸エディタ本体の更新内容に関しては、<a href="https://hide.maruo.co.jp/software/hidemaru8/index.html" class="externallink" target="_blank" rel="noopener">秀丸エディタの紹介（Ver8.00対応版）</a>を参照してください。</p>
+<p>秀丸エディタ本体の更新内容に関しては、<a href="https://hide.maruo.co.jp/software/hidemaru8/index.html" class="externallink" target="_blank" rel="noopener">秀丸エディタの紹介（Ver.8.00対応版）</a>を参照してください。</p>
 <p>【１】<a href="#LIST_V800">マクロ関連の変更履歴 - 「秀丸エディタ」Ver.8.00</a></p>
 <section id="LIST_V800" class="level3">
 <h3>【１】マクロ関連の変更履歴 - 「秀丸エディタ」Ver.8.00</h3>
@@ -323,14 +331,14 @@ loaddll関数,dllfunc等で複数扱えるように</code></pre></li>
 </ul></li>
 <li>変更、パラメータ追加等
 <ul>
-<li>カーソル移動後タイマーのイベントマクロで、geteventparam(4)にて、どのようなコマンドによってカーソル移動したかが分かるようにした。</li>
+<li>カーソル移動後タイマーのイベントマクロで、geteventparam(4)にて、どのようなコマンドによってカーソル移動したかがわかるようにした。</li>
 <li>「setcompatiblemode 0x20000;」を設定した場合、マクロ内で検索系コマンドを実行しても、マクロが終了したら自動的に検索条件が元へ戻るようにした。</li>
 </ul></li>
 <li>その他
 <ul>
 <li>マクロのfilter文およびfilter関数で、変換モジュールの名前の「.hmf」または「.hmf64」を省略して指定しても大丈夫なようにした。</li>
-<li>正規表現での置換の時に、(0,ToUpper)のような形で変換モジュールの関数呼び出し出来るようにした。</li>
-<li>「動作環境」で、マクロ変数の上限サイズを指定出来るようにした。</li>
+<li>正規表現での置換の時に、(0,ToUpper)のような形で変換モジュールの関数呼び出しできるようにした。</li>
+<li>「動作環境」で、マクロ変数の上限サイズを指定できるようにした。</li>
 </ul></li>
 </ul>
 </section>
@@ -534,7 +542,7 @@ loaddll関数,dllfunc等で複数扱えるように</code></pre></li>
 <li>insert文の第２パラメータに2を指定可能にして、自動アンインデントの対応。</li>
 <li>saveconfig文で「折りたたみ用の余白」の一時的な状態を解除されるように修正。</li>
 <li>insert文のパラメータ2またはoverwrite文の改行コードの処理は、
-insert文のパラメータなしと同様に"0d0a"を１つの改行として解釈するように修正。</li>
+insert文のパラメータなしと同様に"0d0a"を1つの改行として解釈するように修正。</li>
 <li>overwriteとinsert $a,2;のサロゲートペア対応。</li>
 <li>goto文、call文のラベルに文字列変数を指定して、文字列変数をラベル名にジャンプできるように修正。</li>
 </ul></li>
@@ -1039,7 +1047,7 @@ setfiletypeで指定したものとなるように変更。</li>
 <li>マクロの変数格納の速度の改善。</li>
 <li>マクロの config "s数値"でサイズ変更した後に、フォントサイズの記憶状態がおかしい問題修正。</li>
 <li>config文でフォントを変更してsaveconfigするとき、Unicodeのファイルで記憶されない問題修正。</li>
-<li>crateobject後に他の秀丸エディタにアクティブ切り替えしたままマクロを終了するとメモリリークする場合がある問題修正。</li>
+<li>createobject後に他の秀丸エディタにアクティブ切り替えしたままマクロを終了するとメモリリークする場合がある問題修正。</li>
 <li>nextoutlineitem/prevoutlineitemで、resultが得られるように修正。</li>
 <li>deleteregの第３パラメータで64bit/32bitの明示指定が動作していない問題修正。</li>
 </ul></li>
@@ -1235,7 +1243,7 @@ moveto_wcs moveto_ucs4 などの各種UCS-2/UCS-4単位の文、cmulen や movet
 <li>fontmodeで結合文字やカラー絵文字の設定状態の取得の追加。</li>
 <li>title文のUnicode対応。</li>
 <li>message文で位置指定のパラメータ追加。</li>
-<li>multiselectingは、複数選択で全ての幅がゼロのときに2となるように修正。</li>
+<li>multiselectingは、複数選択ですべての幅がゼロのときに2となるように修正。</li>
 </ul></li>
 <li>その他
 <ul>

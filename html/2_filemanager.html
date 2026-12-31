@@ -11,10 +11,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -25,7 +34,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -39,7 +47,7 @@
 <hr />
 <section id="CONVERT" class="level2">
 <h2>ファイルマネージャ枠</h2>
-<p>秀丸エディタ Ver.8.00以降ではファイルマネージャ枠が使用できます。</p>
+<p>秀丸エディタ Ver.8.00からファイルマネージャ枠が使用できます。</p>
 <ul>
 <li><a href="#EXPLANATION">解説</a>
 <ul>
@@ -55,7 +63,7 @@
 <li><a href="#SUPPLEMENTATION-2">プロジェクトについて</a></li>
 </ul></li>
 </ul>
-<p>ファイルマネージャ枠は、名前の通りファイル/フォルダの一覧を表示するための枠です。</p>
+<p>ファイルマネージャ枠は名前の通りファイル/フォルダの一覧を表示するための枠です。</p>
 <p>メニューの「表示」からファイルマネージャ枠の表示の切り替えが可能です。</p>
 <p><img src="./2_filemanager_01.png" width="373" height="310" alt="メニュー-表示" /><br />
 </p>
@@ -65,7 +73,7 @@
 <dl>
 <dt><a href="#EXPLANATION-1">フォルダの一覧</a></dt>
 <dd>
-フォルダーツリーです。フォルダを選択するとファイル一覧に切り替わります。
+フォルダツリーです。フォルダを選択するとファイル一覧に切り替わります。
 </dd>
 <dt><a href="#EXPLANATION-1">ファイルの一覧</a></dt>
 <dd>
@@ -73,7 +81,7 @@
 </dd>
 <dt><a href="#EXPLANATION-1">フォルダ+ファイルの一覧</a></dt>
 <dd>
-上にフォルダーツリー、下にファイル一覧が表示されます。
+上にフォルダツリー、下にファイル一覧が表示されます。
 </dd>
 <dt><a href="#EXPLANATION-2">ヒストリ</a></dt>
 <dd>
@@ -101,14 +109,14 @@ webブラウザにある、よく使うファイルの一覧。
 </p>
 <section id="EXPLANATION-1" class="level4">
 <h4>フォルダ/ファイル/フォルダ+ファイル一覧</h4>
-<p>その名の通り、以下の内容を表示する枠です。</p>
+<p>その名の通り以下の内容を表示する枠です。</p>
 <ul>
 <li>フォルダの一覧</li>
 <li>ファイルの一覧</li>
 <li>フォルダ+ファイルの一覧</li>
 </ul>
-<p><strong>「フォルダの一覧」</strong>は、エクスプローラのフォルダツリー部分のみのと同じです。フォルダを選択する(ダブルクリック or Enterキー押下)と、「ファイル一覧」に切り替わります。</p>
-<p><strong>「ファイルの一覧」</strong>は、選択されたフォルダにあるファイルの一覧を表示します。設定により、「サブフォルダ」を表示する/しない を切り替える事が出来ます。ファイルを選択する(ダブルクリック or Enterキー押下)と、ファイルの種類に関係なく、秀丸エディタで開きます。その為、テキストファイルでないファイルも秀丸エディタで開きます。</p>
+<p><strong>「フォルダの一覧」</strong>はエクスプローラのフォルダツリー部分のみのと同じです。フォルダを選択する(ダブルクリック or Enterキー押下)と、「ファイル一覧」に切り替わります。</p>
+<p><strong>「ファイルの一覧」</strong>は選択されたフォルダにあるファイルの一覧を表示します。設定により、「サブフォルダ」を表示する/しない を切り替えることができます。ファイルを選択する(ダブルクリック or Enterキー押下)と、ファイルの種類に関係なく、秀丸エディタで開きます。そのため、テキストファイルでないファイルも秀丸エディタで開きます。</p>
 <hr />
 <p><span class="attention_red">注意</span></p>
 <ul>
@@ -123,8 +131,8 @@ webブラウザにある、よく使うファイルの一覧。
 <p><img src="./2_filemanager_03.png" width="496" height="453" alt="ファイルマネージャ枠の詳細-一般" /><br />
 </p>
 <ul>
-<li>「表示する」「自動で覚える」は表示状態に関する設定で、表示をする/しない と、表示状態を覚えておき自動で設定するかどうかになります。</li>
-<li>「初期フォルダ」は最初に表示するフォルダの位置を指定します。「デスクトップ」にしておくと、起動が速くなります。</li>
+<li>「表示する」「自動で覚える」は表示状態に関する設定で、表示をする/しない と表示状態を覚えておき自動で設定するかどうかになります。</li>
+<li>「初期フォルダ」は最初に表示するフォルダの位置を指定します。「デスクトップ」にしておくと起動が速くなります。</li>
 <li>表示位置、フォント、色などは好みに応じて設定してください。</li>
 </ul>
 <hr />
@@ -132,10 +140,10 @@ webブラウザにある、よく使うファイルの一覧。
 <p><img src="./2_filemanager_04.png" width="496" height="453" alt="ファイルマネージャ枠の詳細-フォルダ/ファイル一覧" /><br />
 </p>
 <ul>
-<li><p><strong>フォルダモードの「ファイル表示」は</strong>、フォルダーツリーにフォルダだけではなく、<span class="attention_red">ファイルを表示する</span>為の設定になります。</p>
+<li><p><strong>フォルダモードの「ファイル表示」は</strong>、フォルダツリーにフォルダだけではなく、<span class="attention_red">ファイルを表示する</span>為の設定になります。</p>
 <p><img src="./2_filemanager_05.png" width="320" height="270" alt="ファイルマネージャ枠の詳細-フォルダのファイル表示" /><br />
 </p>
-<p>「カスタム」で表示する拡張子を指定できます。「すべて」だと、ファイル数が多いと時間がかかる事もあります。</p>
+<p>「カスタム」で表示する拡張子を指定できます。「すべて」だと、ファイル数が多いと時間がかかることもあります。</p>
 <p>「既定のワイルドカード」の場合は、「その他」→「<span class="env">動作環境</span>」→「ファイル」→「最初のワイルドカード」と同じになります。</p></li>
 <li><p>ファイルモードの「ファイル表示」は、ファイル一覧の表示設定です。</p>
 <p>「既定のワイルドカード」の場合は、「その他」→「<span class="env">動作環境</span>」→「ファイル」→「最初のワイルドカード」と同じになります。</p>
@@ -152,17 +160,19 @@ webブラウザにある、よく使うファイルの一覧。
 <section id="EXPLANATION-3" class="level4">
 <h4>ウィンドウ一覧</h4>
 <p>秀丸エディタ本体にあるウィンドウ一覧と同じです。ウィンドウで表示するか枠内に常時表示するかの違いです。</p>
-<p>右クリックメニューから選択したウィンドウを閉じる事が可能です。</p>
+<p>右クリックメニューから選択したウィンドウを閉じることが可能です。</p>
 </section>
 <section id="EXPLANATION-4" class="level4">
 <h4>ブックマーク</h4>
 <p>秀丸エディタ本体にあるブックマークと同じです。メニューで表示するか枠内に常時表示するかの違いです。</p>
 <p>右クリックメニューからブックマークの操作(追加/削除/上/下)が可能です。</p>
 <p>「追加」を行うと以下の画面が表示されます。</p>
-<p><img src="./2_filemanager_09.png" width="378" height="284" alt="ブックマーク" /><br />
+<p><img src="./2_filemanager_09.png" width="431" height="308" alt="ブックマーク" /><br />
 </p>
 <p>「ファイル」はファイルを、「グループ」は分類用のフォルダを、「セパレータ」は区切り線を追加します。</p>
-<p>「フォルダ内のファイル一覧」は、グループを作成し指定された拡張子のファイルを自動的に追加します。</p>
+<p>「フォルダ内のファイル一覧」はグループを作成し指定された拡張子のファイルを自動的に追加します。</p>
+<p>「ブラウザ枠/個別ブラウザ枠」はURL/ローカルファイルを指定します。</p>
+<p>「ファイル」の場合、ファイル名の先頭に文字を追加するとマクロを実行できます。詳細は<a href="https://help.maruo.co.jp/hidemaru/index.html" class="externallink" target="_blank" rel="noopener">秀丸エディタヘルプ</a>-<a href="https://help.maruo.co.jp/hidemaru/html/070_Env_Bookmark_Dlg.html" class="externallink" target="_blank" rel="noopener">ブックマークの整理</a>を参照。</p>
 </section>
 <section id="EXPLANATION-5" class="level4">
 <h4>プロジェクト</h4>
@@ -171,10 +181,10 @@ webブラウザにある、よく使うファイルの一覧。
 「追加」を行うとブックマークと同じ画面が開きます。</p>
 <p><img src="./2_filemanager_11.png" width="342" height="474" alt="プロジェクト右クリックメニュー" /><br />
 </p>
-<p>ブックマークと違うのは、変更したときは「名前を付けて保存」する必要がある事と、複数のプロジェクトファイルを使い分ける事ができる事です。</p>
+<p>ブックマークと違うのは、変更したときは「名前を付けて保存」する必要があること、複数のプロジェクトファイルを使い分けることができることです。</p>
 <p><img src="./2_filemanager_10.png" width="217" height="112" alt="ファイルマネージャ枠の詳細-プロジェクト" /><br />
 </p>
-<p>設定でプロジェクトを編集した場合に直ぐに保存するようできますが、名前を付けていない場合(デフォルト状態)では無視されます。</p>
+<p>設定により、プロジェクトを編集した際にすぐ保存することもできます。ただし、プロジェクトに名前を付けていない場合（デフォルト状態）は、この設定が無視されます。</p>
 <p><img src="./2_filemanager_07.png" width="496" height="237" alt="ファイルマネージャ枠の詳細-ブックマーク/プロジェクト" /><br />
 </p>
 </section>
@@ -183,7 +193,7 @@ webブラウザにある、よく使うファイルの一覧。
 <h3>[補足]</h3>
 <section id="SUPPLEMENTATION-1" class="level4">
 <h4>フォルダ/ファイル/フォルダ+ファイル一覧 について</h4>
-<p>「フォルダ/ファイル/フォルダ+ファイル一覧」は、現在編集中のファイルの場所とは、リンクしていません。その為、ファイル(タブやウィンドウ)を切り替えても自動的に場所が切り替わる事はありません。</p>
+<p>「フォルダ/ファイル/フォルダ+ファイル一覧」は、現在編集中のファイルの場所とは、リンクしていません。そのため、ファイル(タブやウィンドウ)を切り替えても自動的に場所が切り替わることはありません。</p>
 <p>現在編集のファイルがある場所を開きたい場合は、明示的に「同期」コマンドを実行する必要があります。</p>
 <p>自動起動マクロに「アクティブ切り替え後」があるので、マクロから「同期」コマンドを実行するようにすれば自動的に同期させることが可能です。</p>
 <p>ファイルマネージャ枠の同期を行うマクロの例です。</p>
@@ -212,7 +222,7 @@ endmacro;</code></pre>
 <h4>プロジェクトについて</h4>
 <p>プロジェクトはファイルを一個ずつしか登録できません。「フォルダ内のファイル一覧」を使えば、拡張子を指定してまとめて追加できますが、不要なファイルまで含まれる場合もあります。</p>
 <p>プロジェクトファイルの構造は簡単なので、登録するファイルが多い場合はフルパスのファイルリストを作り、そこから編集した方が早い場合もあります。</p>
-<p>ファイル構造はブックマークと同じです。秀丸エディタヘルプ-<a href="https://help.maruo.co.jp/hidemaru/html/070_Env_Bookmark_Dlg.html" class="externallink" target="_blank" rel="noopener">ブックマークの整理</a>の内容と、実際のプロジェクトファイルを開いてみてください。</p>
+<p>ファイル構造はブックマークと同じです。<a href="https://help.maruo.co.jp/hidemaru/index.html" class="externallink" target="_blank" rel="noopener">秀丸エディタヘルプ</a>-<a href="https://help.maruo.co.jp/hidemaru/html/070_Env_Bookmark_Dlg.html" class="externallink" target="_blank" rel="noopener">ブックマークの整理</a>の内容と、実際のプロジェクトファイルを開いてみてください。</p>
 </section>
 </section>
 </section>

@@ -5,15 +5,24 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>秀丸エディタＱ＆Ａ集(第9.8版)</title>
+  <title>秀丸エディタＱ＆Ａ集(第9.9版)</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -35,7 +43,7 @@
 <p><img src="./hide_by2.png" width="88" height="32" alt="Hidemaru Q and A" /><br />
 </p>
 <section id="top" class="level1">
-<h1>秀丸エディタＱ＆Ａ集(第9.8版)</h1>
+<h1>秀丸エディタＱ＆Ａ集(第9.9版)</h1>
 <hr />
 <section id="INDEX" class="level2">
 <h2>[目次]</h2>
@@ -70,7 +78,7 @@
 <li><a href="./qa_order.html#HME">秀丸エディタの基本機能その他の質問</a></li>
 <li><a href="./qa_order.html#HMM">秀丸マクロについての質問</a></li>
 </ul></li>
-<li><p><a href="./qa_trbl.html">既に対応済みの過去のトラブル</a></p></li>
+<li><p><a href="./qa_trbl.html">すでに対応済みの過去のトラブル</a></p></li>
 </ul>
 <p>●<a href="./hmindex2.html">第II部〜知っていると便利な秀丸の機能</a></p>
 <!-- list out start -->
@@ -78,7 +86,7 @@
 <li><a href="./2_find.html">検索</a></li>
 <li><a href="./2_replace.html">置換</a></li>
 <li><a href="./2_grep.html">grep/タグジャンプ</a></li>
-<li><a href="./2_mark.html">編集位置のマーク及び検索</a></li>
+<li><a href="./2_mark.html">編集位置のマークおよび検索</a></li>
 <li><a href="./2_custom.html">秀丸のカスタマイズ</a></li>
 <li><a href="./2_fuzzy.html">あいまい検索</a></li>
 <li><a href="./2_convert.html">変換モジュール</a></li>

@@ -11,10 +11,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -25,7 +34,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -59,9 +67,9 @@ USBメモリ/USBハードディスク等リムーバブルメディア/ドライ
 <section id="PREPARE" class="level3">
 <h3>【1】使用前の準備</h3>
 <p>「秀丸エディタ持ち出しキット」は、現在パソコンにインストールされている秀丸エディタを、リムーバブルメディア/ドライブ上にコピーし動作するように設定します。</p>
-<p>その為、以下のものが必要です。</p>
+<p>そのため、以下のものが必要です。</p>
 <ul>
-<li>パソコン上に秀丸エディタがインストールされている事。</li>
+<li>パソコン上に秀丸エディタがインストールされていること。</li>
 <li>コピー先の、USBメモリ/USBハードディスク等リムーバブルメディア、またはドライブ</li>
 </ul>
 </section>
@@ -71,7 +79,7 @@ USBメモリ/USBハードディスク等リムーバブルメディア/ドライ
 <ul>
 <li><a href="https://hide.maruo.co.jp/software/hmtakeout.html" class="externallink" target="_blank" rel="noopener">秀丸エディタ持ち出しキット</a></li>
 </ul>
-<p>2026/01/09 現在、Ver.2.20です。</p>
+<p>2026/12/31 現在、Ver.2.20です。</p>
 <p>ダウンロードしたファイルを実行してください。インストーラが起動します。</p>
 <p>最初に説明画面が表示されます。<br />
 <img src="./6_takeout_01.png" width="510" height="361" alt="持ち出しキットの説明" /><br />
@@ -101,21 +109,21 @@ USBメモリ/USBハードディスク等リムーバブルメディア/ドライ
 <dl>
 <dt>動作原理</dt>
 <dd>
-「秀丸エディタ持ち出しキット」は、レジストへのアクセスをINIファイルへ切り替えるDLLがインストールされます。その為、動作せているパソコンの「レジストリ」は書き換えません。
-ただし切り替わるのは秀丸エディタ本体を経由する場合のみで、外部DLL COM等でレジストリを使うような場合には対応していません。
+<p>「秀丸エディタ持ち出しキット」では、レジストリへのアクセスをINIファイルへのアクセスに切り替えるDLLがインストールされます。そのため、秀丸エディタを動作させているパソコンのレジストリは書き換えられません。</p>
+<p>ただし切り替わるのは秀丸エディタ本体を経由する場合のみで、外部DLL COM等でレジストリを使うような場合には対応していません。</p>
 </dd>
 <dt>USBメモリで使う場合の注意</dt>
 <dd>
-USBメモリは書き換え回数が多いと、寿命が短くなります。「持ち出しキット」は、レジストリに読み書きするのをINIファイルへ切り替えますが、アクセスそのものを減らしている訳ではありませんので注意が必要です。
+<p>USBメモリは書き換え回数が多いと、寿命が短くなります。「持ち出しキット」は、レジストリに読み書きするのをINIファイルへ切り替えますが、アクセスそのものを減らしている訳ではありませんので注意が必要です。</p>
 </dd>
 <dt>「秀丸エディタ持ち出しキット」のアップデート</dt>
 <dd>
-よくわからない場合は、念のため「HmRegIni.ini」のバックアップをとっておき、そのまま再度セットアップする事を推奨します。
+<p>よくわからない場合は、念のため「HmRegIni.ini」のバックアップをとっておき、そのまま再度セットアップすることを推奨します。</p>
 </dd>
 <dt>「秀丸エディタ」のアップデート</dt>
 <dd>
-よくわからない場合は、念のため「HmRegIni.ini」のバックアップしてください。パソコン本体側の秀丸エディタをアップデートし、そのまま再度「秀丸エディタ持ち出しキット」をセットアップする事を推奨します。
-秀丸エディタ本体のインストーラーを解凍できる場合には、解凍して出来たファイルを、「持ち出し用の秀丸エディタ」に上書きしてください。
+<p>よくわからない場合は、念のため「HmRegIni.ini」のバックアップをしてください。パソコン本体側の秀丸エディタをアップデートし、そのまま再度「秀丸エディタ持ち出しキット」をセットアップすることを推奨します。</p>
+<p>秀丸エディタ本体のインストーラーを解凍できる場合には、解凍してできたファイルを、「持ち出し用の秀丸エディタ」に上書きしてください。</p>
 </dd>
 </dl>
 </div>

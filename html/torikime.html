@@ -11,8 +11,18 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -23,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -42,11 +51,11 @@
 <h3>(1)ファイルとして転載・収録する場合</h3>
 <section id="torikime_1-1" class="level4">
 <h4>アーカイブファイルの転載・収録についての原則的な取り決め</h4>
-<p>当・秀丸FAQ集(仮称)をアーカイブファイルとして、転載や掲載及びCD-ROMなどへの収録する際には、アーカイブに変更を加えない限り「原則的に自由」です。ただし、著作権を放棄したものではなく、現行のフリーウェアの転載・収録に関する常識的な範囲での良識や一般的な取り決めを守ってくださいますようお願い申し上げます。</p>
+<p>当・秀丸FAQ集(仮称)をアーカイブファイルとして、転載や掲載およびCD-ROMなどへの収録する際には、アーカイブに変更を加えない限り「原則的に自由」です。ただし、著作権を放棄したものではなく、現行のフリーウェアの転載・収録に関する常識的な範囲での良識や一般的な取り決めを守ってくださいますようお願い申し上げます。</p>
 </section>
 <section id="torikime_1-2" class="level4">
 <h4>掲載媒体について</h4>
-<p>掲載や収録にあたっては、事前に最新版を担当する「とりまとめ役」にご連絡下さい。</p>
+<p>掲載や収録にあたっては、事前に最新版を担当する「とりまとめ役」にご連絡ください。</p>
 </section>
 </section>
 <section id="torikime_2" class="level3">
@@ -57,7 +66,7 @@
 </section>
 <section id="torikime_2-2" class="level4">
 <h4>掲載媒体について</h4>
-<p>転載・掲載にあたっては、事前に最新版を担当する「とりまとめ役」にご連絡下さい。</p>
+<p>転載・掲載にあたっては、事前に最新版を担当する「とりまとめ役」にご連絡ください。</p>
 </section>
 </section>
 <section id="torikime_3" class="level3">
@@ -65,7 +74,7 @@
 <p>「秀丸を快適に使うための情報を個人的にも提供したい」そんな観点にたったページである限り、インターネットで当・秀丸FAQ集(仮称)のヘルプ版またはHTML版を基にした記事を転載したり、その内容を掲載したりするのは、『原則的に自由』とします。ただし、著作権を放棄したものではなく、次の諸項目の条件を守るよう、お願いいたします。アーカイブのみの場合は上記(1)に準じ、転載URLを最新版の（インターネット版）担当者にメールしてください。</p>
 <section id="torikime_3-1" class="level4">
 <h4>転載条件１　秀丸FAQ集をベースに作成されるＷｅｂページに関する規定</h4>
-<p>●秀丸FAQ集(仮称)に関するファイルは専用のディレクトリ(たとえばhidemaru_qaなど)を作り、その中で管理するようにしてください。その最初のページ（たとえばindex.html）に下記の内容を含める。</p>
+<p>●秀丸FAQ集(仮称)に関するファイルは専用のディレクトリ(例えばhidemaru_qaなど)を作り、その中で管理するようにしてください。その最初のページ（例えばindex.html）に下記の内容を含める。</p>
 <ol type="1">
 <li>次の所在を明記する。
 <ul>
@@ -100,7 +109,7 @@
 <h4>転載条件４　リンクの規定</h4>
 <p>●リンクについて。</p>
 <ol type="1">
-<li>他の人が追加した原稿の引用や転載は「項目名（小見出し）または質問文」に限り自由です。「回答文」は、該当ページの該当個所へリンク（ジャンプ）する形で掲載しても相手先の了解があれば可能とします。たとえば「回答は◎◎さんです」などの形式として該当ホームページか、もしマーカー名が付けられていればその位置を直接指定するようになります。</li>
+<li>他の人が追加した原稿の引用や転載は「項目名（小見出し）または質問文」に限り自由です。「回答文」は、該当ページの該当個所へリンク（ジャンプ）する形で掲載しても相手先の了解があれば可能とします。例えば「回答は◎◎さんです」などの形式として該当ホームページか、もしマーカー名が付けられていればその位置を直接指定するようになります。</li>
 <li>リンクを張った相手には一応、お知らせを(^^;。</li>
 </ol>
 <hr />

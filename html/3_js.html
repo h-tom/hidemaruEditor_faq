@@ -12,8 +12,18 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +34,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -58,7 +67,7 @@
 </ul>
 <section id="ABOUT" class="level3">
 <h3>はじめに</h3>
-<p>Ver.9.19以降、マクロファイル内にある js{ } 内は JavaScript を記述し動作させることができます。
+<p>Ver.9.19からマクロファイル内にある js{ } 内は JavaScript を記述し動作させることができます。
 execjs文で別ファイルの JavaScript も実行できます。</p>
 <p>JavaScript 実行時には、HidemaruGlobal オブジェクト、Hidemaru オブジェクト が常にグローバルに存在します。秀丸マクロ命令の実行や秀丸エディタの機能を使うには、この2つのオブジェクトを利用します。</p>
 <ul>
@@ -88,11 +97,11 @@ JavaScript と 秀丸マクロ 間で変数をやり取りする場合は、Hide
 <p>対応規格は古い(ECMA-262 3rd edition(December 1999))。</p>
 <p>JScriptの資料は<a href="https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/scripting-articles/d1et7k7c(v=vs.84)" class="externallink" target="_blank" rel="noopener">JScript and VBScript Microsoft Learn</a>を参照。</p></li>
 <li><p>Chakra</p>
-<p>IEベースのエンジン。使用できる環境と出来ない環境がある。</p>
+<p>IEベースのエンジン。使用できる環境とできない環境がある。</p>
 <p>対応規格は古い(ECMA-262 5.1 edition(December 2009))。</p></li>
 <li><p>WebView2</p>
 <p>Chromium版 Microsoft Edge相当のエンジン。</p>
-<p>Windows10、11以外の場合は、MicrosoftのサイトからWebView2ランタイムをインストールする必要があります。
+<p>Windows 10、11以外の場合は、MicrosoftのサイトからWebView2ランタイムをインストールする必要があります。
 (Windows 7 / 8 / 8.1 をサポートしているのは、WebView2ランタイム バージョン 109 が最終になります)</p>
 <p>JavaScriptの資料は<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript" class="externallink" target="_blank" rel="noopener">JavaScript MDN</a>を参照。</p></li>
 </ul>
@@ -104,7 +113,7 @@ JavaScript と 秀丸マクロ 間で変数をやり取りする場合は、Hide
 <ul>
 <li>一部例外はあるが 文/キーワード/関数 をそのままのメソッドとして使用できる。<br />
 詳細は <a href="https://help.maruo.co.jp/hidemac/html/250_JavaScript_HidemaruGlobal_methods.html" class="externallink" target="_blank" rel="noopener">HidemaruGlobalオブジェクトのメソッド</a>を参照。</li>
-<li>メソッドとして呼び出す為、全て関数の書き方（メソッドの書き方）になる。(要は括弧を付けて呼び出す)</li>
+<li>メソッドとして呼び出す為、すべて関数の書き方（メソッドの書き方）になる。(要は括弧を付けて呼び出す)</li>
 </ul>
 <section id="macro_js" class="level5">
 <h5>マクロの例</h5>
@@ -217,7 +226,7 @@ js{
 }
 endmacro;</code></pre></li>
 <li><p>"allreset"</p>
-<p>現在の秀丸エディタ上に残っている他の実行空間・名前空間を全てリセットします。</p></li>
+<p>現在の秀丸エディタ上に残っている他の実行空間・名前空間をすべてリセットします。</p></li>
 </ul></li>
 </ul>
 </dd>
@@ -332,7 +341,7 @@ Distinction        = c:\temp\test.txt</code></pre></li>
 </section>
 <section id="SYNCHRONIZE" class="level4">
 <h4>「同期/非同期」とは</h4>
-<p>現時点(2026/05/06)では秀丸マクロが実行中かどうかという意味合い。</p>
+<p>現時点(2026/12/30)では秀丸マクロが実行中かどうかという意味合い。</p>
 <div class="mark_dt">
 <dl>
 <dt>同期</dt>
@@ -469,7 +478,7 @@ macro:#b=0x0</code></pre>
 <li>秀丸エディタ側の内容と入替</li>
 </ol>
 <p>解析ツール + カラーマーカー の場合は再解析が必要になります。目印としてカラーマーカーを使っていた場合、カラーマーカーがなくなります。</p>
-<p>カラーマーカーの情報も JavaScript 内から取得可能なので、カラーマーカーの情報を保存/入れ替えた内容に対して再適応させる方法もありますが、変更した内容に対し正しく反映させるられる保証はありません。</p>
+<p>カラーマーカーの情報は JavaScript 内からも取得可能なので、カラーマーカーの情報を保存し、内容を入れ替えた後に再適用する方法もあります。ただし、変更した内容に対して正しく反映される保証はありません。</p>
 <p>カラーマーカーを消えないようにするには、秀丸エディタ本体側の機能を使い内容を変更する必要があります。
 (HidemaruGlobalオブジェクトを使用し、秀丸マクロの置換等のコマンドを使う)</p>
 <p>JavaScript での処理内容によりますが、ファイル内容全体を対象とする場合は、カラーマーカーの有無を確認したほうがいいでしょう。</p>

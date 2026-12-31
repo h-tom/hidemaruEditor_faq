@@ -11,10 +11,13 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -25,7 +28,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -73,14 +75,12 @@
 </p>
 <p>各種確認(チェックボックスをON)後、<strong><span class="font_red">「OK」</span></strong>を押すと実際に検索/置換が始まります。</p>
 <p>結果として以下のような内容が表示されます。置換した箇所にタグジャンプも可能です。</p>
-<div class="macro">
-<pre><code>2_grepreplace.md(1):
+<pre class="macro"><code>2_grepreplace.md(1):
 2_grepreplace.md(7):
 ----------------
 2 個のファイルを検索しました。
 1 個のファイルを全て置換して、上書き保存しました。
 2 個の置換を行ないました。</code></pre>
-</div>
 <p>Ver.8.85より、「置換」ボタンの「▼」マークから、「クイック全置換で実行」が選択できます。通常の「全置換」と「クイック全置換」の違いについては、<a href="https://help.maruo.co.jp/hidemaru/html/190_CmdSearch_Replace.html" class="externallink" target="_blank" rel="noopener">秀丸エディタヘルプの「置換」</a>を参照してください。</p>
 <p><img src="./2_grepreplace_04.png" width="239" height="98" alt="クイック全置換" /><br />
 </p></li>

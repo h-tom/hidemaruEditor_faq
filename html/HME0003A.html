@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -57,16 +65,16 @@
 <dt><span class="mark_dt3">[手順]</span></dt>
 <dd>
 <ol type="1">
-<li>「その他→秀丸エディタについて」で「秀丸エディタについて」のダイアログを表示して下さい。</li>
-<li>「送金登録」のボタンを押して下さい。「送金について」のダイアログが表示されます。</li>
-<li>送金方法のラジオボタン「私は秀丸エディタに送金しました。」を選択して、「OK」のボタンを押して下さい。</li>
+<li>「その他→秀丸エディタについて」で「秀丸エディタについて」のダイアログを表示してください。</li>
+<li>「送金登録」のボタンを押してください。「送金について」のダイアログが表示されます。</li>
+<li>送金方法のラジオボタン「私は秀丸エディタに送金しました。」を選択して、「OK」のボタンを押してください。</li>
 <li>「ユーザー名の入力」ダイアログが表示されるので、名前を入力してください。</li>
-<li>「送金の確認」ダイアログが表示されるのでパスワード(ライセンスキー)を入力後、「OK」のボタンを押して下さい。パスワードは大文字/小文字/全角/半角をすべて区別するので注意してください。メールなどでパスワード(ライセンスキー)が届いている場合は、コピー＆ペーストを利用すると良いでしょう。</li>
+<li>「送金の確認」ダイアログが表示されるのでパスワード(ライセンスキー)を入力後、「OK」のボタンを押してください。パスワードは大文字/小文字/全角/半角をすべて区別するので注意してください。メールなどでパスワード(ライセンスキー)が届いている場合は、コピー＆ペーストを利用するとよいでしょう。</li>
 <li>以上で送金登録作業は完了、これであなたも正規秀丸エディタユーザですV(^^)V。</li>
 </ol>
 </dd>
 </dl>
-パスワードを紛失した場合は、 <a href="./HME0004A.html">[HME0004A]●パスワードを忘れた/紛失した</a> を参照して下さい。
+パスワードを紛失した場合は、 <a href="./HME0004A.html">[HME0004A]●パスワードを忘れた/紛失した</a> を参照してください。
 </dd>
 </dl>
 </div>

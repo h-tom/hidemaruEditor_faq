@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -51,15 +59,15 @@
 <dl>
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
-<p>主にディスプレイドライバのバグによることが多いようです。対策としては、「その他→<span class="env">動作環境</span>→スクロール」の設定を色々いじると直る場合がありますので、お試しください。<br />
-まず、「スクロール」にあるすべてのチェックボックスをOFFの状態にしておき、少しづつチェック項目を変えて画面が乱れないかを調べて調整していってください。<br />
-※なお、秀丸エディタ(Ver.2.15)からはスクロール方式を変更したため、この障害は発生しないようです。最新版を入手すると良いでしょう。</p>
+<p>主にディスプレイドライバのバグによることが多いようです。対策としては、「その他→<span class="env">動作環境</span>→スクロール」の設定をいろいろいじると直る場合がありますので、お試しください。<br />
+まず、「スクロール」にあるすべてのチェックボックスをOFFの状態にしておき、少しずつチェック項目を変えて画面が乱れないかを調べて調整していってください。<br />
+※なお、秀丸エディタ(Ver.2.15)からはスクロール方式を変更したため、この障害は発生しないようです。最新版を入手するとよいでしょう。</p>
 <dl>
 <dt><span class="mark_dt3">[補足]</span></dt>
 <dd>
-<p>ver.3.00以降で画面表示に問題が出た場合、「その他」−「<span class="env">動作環境</span>」−「スクロール」の「安全なカーソル行の色付け方式(※)」を
+<p>Ver.3.00以降で画面表示に問題が出た場合、「その他」−「<span class="env">動作環境</span>」−「スクロール」の「安全なカーソル行の色付け方式(※)」を
 ONにすると改善される場合があります。<br />
-(※)ver.3.13以下では「PERMEDIA2でもバグらないカーソル行の色付け方式」という名称です。</p>
+(※)Ver.3.13以下では「PERMEDIA2でもバグらないカーソル行の色付け方式」という名称です。</p>
 </dd>
 </dl>
 </dd>

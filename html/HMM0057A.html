@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -50,7 +58,7 @@
 <dl>
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
-<p>手順としては、元のウィンドウに戻ってからウィンドウを閉じる、となります。下記のサンプルを参考にして下さい。</p>
+<p>手順としては、元のウィンドウに戻ってからウィンドウを閉じる、となります。下記のサンプルを参考にしてください。</p>
 <pre class="macro"><code>//------- サンプルマクロ -------//
 #hwnd = hidemaruhandle( 0 ); //元ウィンドウのハンドルを取得する
 openfile &quot;c:\\hidemaru\\install.txt&quot;; //別ファイルを開く
@@ -62,7 +70,7 @@ setactivehidemaru #hwnd; //元ウィンドウに戻る
 closehidemaru #hwnd_new; //別ウィンドウを閉じる
 endmacro;
 // ---------------------------- //</code></pre>
-<p>※ closehidemaru 文の代わりに closehidemaruforced文を使えば、編集中のウィンドウも(編集内容を破棄して)強制的に閉じる事ができます。</p>
+<p>※ closehidemaru 文の代わりに closehidemaruforced文を使えば、編集中のウィンドウも(編集内容を破棄して)強制的に閉じることができます。</p>
 </dd>
 </dl>
 </div>

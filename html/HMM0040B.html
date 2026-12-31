@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -54,7 +62,7 @@
 <dd>
 <p>「config "w80";」「config "k+";」などで、「折り返し文字数」「禁則処理」のようなワープロ行（見た目での行数）が変わる可能性（実際に変わらなくても）がある設定を変更した場合は、秀丸エディタ内部で情報の再配置が必要なため、「編集→やり直し」「編集→やり直しのやり直し」が効かなくなります。<br />
 「その他→ファイルタイプ別の設定」「その他→動作環境」で設定を変更した場合も同様です。
-<a href="./HME0082A.html">[HME0082A]●設定変更後に「やり直し」が効かない</a>を参照して下さい。</p>
+<a href="./HME0082A.html">[HME0082A]●設定変更後に「やり直し」が効かない</a>を参照してください。</p>
 </dd>
 </dl>
 </div>

@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -50,7 +58,7 @@
 </ul>
 </div>
 <ul>
-<li>以下の内容は、秀丸エディタヘルプの<a href="https://help.maruo.co.jp/hidemaru/html/190_CmdSearch_Regular.html" class="externallink" target="_blank" rel="noopener">「検索系コマンド→検索→正規表現」</a>の内容についての補足です。よってヘルプを参照しながら読まれる事を想定して書かれています。</li>
+<li>以下の内容は、秀丸エディタヘルプの<a href="https://help.maruo.co.jp/hidemaru/html/190_CmdSearch_Regular.html" class="externallink" target="_blank" rel="noopener">「検索系コマンド→検索→正規表現」</a>の内容についての補足です。よってヘルプを参照しながら読まれることを想定して書かれています。</li>
 <li>秀丸エディタはVer.3.19まで正規表現エンジンに「JRE32.DLL」が使用されていましたが、
 Ver.4.00以降は「HMJRE.DLL」に変更されています。<br />
 以下の内容は、正規表現エンジンに「HMJRE.DLL」を使用する前提で書かれています。</li>
@@ -66,11 +74,11 @@ Ver.8.77以降は標準添付されなくなりました。
 <dl>
 <dt>Q</dt>
 <dd>
-文書から「明日は…でした。」という日本語として 変な文を全て抜き出すにはどうしたらよいでしょうか？但し、簡単のために現在のファイルは「１行につき１文」というルールで 作成されているとします。
+文書から「明日は…でした。」という日本語として 変な文をすべて抜き出すにはどうしたらよいでしょうか？但し、簡単のために現在のファイルは「１行につき１文」というルールで 作成されているとします。
 </dd>
 </dl>
 </div>
-<p>文書を検索しヒットしたものを全て抜き出す作業に <a href="./2_grep.html"><strong>grep機能</strong></a> を使うのは前提として、ここで問題なのは<strong>どのような検索をすればいいか</strong> という事です。単に "明日は" や "でした。" を検索すると、正しい文までヒットしてしまうのは言うまでもないでしょう。とりあえずそれらで検索した後、 該当部分だけ抜き出せばいいというのも、</p>
+<p>文書を検索しヒットしたものをすべて抜き出す作業に <a href="./2_grep.html"><strong>grep機能</strong></a> を使うのは前提として、ここで問題なのは<strong>どのような検索をすればいいか</strong> ということです。単に "明日は" や "でした。" を検索すると、正しい文までヒットしてしまうのは言うまでもないでしょう。とりあえずそれらで検索した後、 該当部分だけ抜き出せばいいというのも、</p>
 <div class="attention_p">
 <p>せっかく「こんぴゅーた」を使っているのに</p>
 </div>
@@ -125,15 +133,15 @@ Ver.8.77以降は標準添付されなくなりました。
 <dl>
 <dt><span id="index-1" class="mark_dt3">(*1)</span></dt>
 <dd>
-正規表現で対象の文を探していって、それに一致する文字列を見出したとき、「<strong>(正規表現パターンに)マッチした</strong>」と表現します。
+<p>正規表現で対象の文を探していって、それに一致する文字列を見出したとき、「<strong>(正規表現パターンに)マッチした</strong>」と表現します。</p>
 </dd>
 </dl>
 <p>プラス記号の方はちょっと注意が必要で、これ単独では意味を成しません。<span class="font_red">必ず直前に文字</span> があって、その<span class="font_red">１回以上の繰り返し</span>にマッチします。例えば "<strong><code>痛て+</code></strong>"というパターンは "<strong>痛て</strong>" という軽い痛みから</p>
 <div class="attention_p">
 <p>"痛てててててて"</p>
 </div>
-<p>という<strong>悶絶するような痛み</strong>全てにマッチします。 正規表現を使わないと"<strong>痛て</strong>" と "<strong>痛てて</strong>" と "<strong>痛ててて</strong>"
-と…と全ての可能性をいちいち検索する必要がある所を、 このように</p>
+<p>という<strong>悶絶するような痛み</strong>すべてにマッチします。 正規表現を使わないと"<strong>痛て</strong>" と "<strong>痛てて</strong>" と "<strong>痛ててて</strong>"
+と…とすべての可能性をいちいち検索する必要がある所を、 このように</p>
 <div class="attention_p">
 <p>一発！</p>
 </div>
@@ -294,7 +302,7 @@ Ver.8.77以降は標準添付されなくなりました。
 <section id="BASIC-1-1" class="level5">
 <h5>量指定メタキャラクタと「最長一致」/「最短一致」</h5>
 <p>先程説明した "<strong><code>+</code></strong>" とよく似た使い方をするメタキャラクタはいくつかあります。</p>
-<p>まずアスタリスク "<strong><code>*</code></strong>" は「<strong>０個以上の繰り返し</strong>」となっていますが、これは "<strong>痛て*</strong>"というパターンを例に取ると、 "<strong>痛て+</strong>" と同じ物を全て含む他に、</p>
+<p>まずアスタリスク "<strong><code>*</code></strong>" は「<strong>０個以上の繰り返し</strong>」となっていますが、これは "<strong>痛て*</strong>"というパターンを例に取ると、 "<strong>痛て+</strong>" と同じ物をすべて含む他に、</p>
 <div class="attention_p">
 <p><span class="font_large"><span class="font_red">"痛"</span></span> という余りの痛さにその後の声が続かない究極の痛み</p>
 </div>
@@ -381,7 +389,7 @@ Ver.8.77以降は標準添付されなくなりました。
 </section>
 <section id="BASIC-1-2" class="level5">
 <h5>行の区切りを表わすメタキャラクタ</h5>
-<p>"<strong><code>^</code></strong>" と "<strong><code>$</code></strong>" は 【０】の例にも出てきていますが、それぞれ「<strong>行頭</strong>」及び「<strong>行末</strong>」にマッチする、となっています。では、以下のような場合について、 "<strong><code>^.+$</code></strong>"という(任意の空でない１行にマッチする)パターンで検索してみたら、どのような結果になるでしょうか？</p>
+<p>"<strong><code>^</code></strong>" と "<strong><code>$</code></strong>" は 【０】の例にも出てきていますが、それぞれ「<strong>行頭</strong>」および「<strong>行末</strong>」にマッチする、となっています。では、以下のような場合について、 "<strong><code>^.+$</code></strong>"という(任意の空でない１行にマッチする)パターンで検索してみたら、どのような結果になるでしょうか？</p>
 <div class="box_line">
 <pre><code>↓
 この文はこの行の右端で折り返されています。 ここのことです→
@@ -412,7 +420,7 @@ Ver.8.77以降は標準添付されなくなりました。
 </tr>
 </tbody>
 </table>
-<p>の３行からなるファイル、と言う事が出来ます。「<strong>テキストファイル</strong>」は(文字コード体系の違いを除けば)普通の文字<a href="#index-3">(*3)</a>と改行文字の並びで構成されているので、<strong>どんな環境でも論理行は同じもの</strong>になります。元々正規表現は sed等のテキスト整形ツールで使われていたものですが、それらはエディタの様にテキストファイルを「表示」することなくツール内部だけで処理をするため、<strong>見た目にはよらない形でテキストを扱う</strong>ような形式になっていなければならないわけです。</p>
+<p>の３行からなるファイル、と言うことができます。「<strong>テキストファイル</strong>」は(文字コード体系の違いを除けば)普通の文字<a href="#index-3">(*3)</a>と改行文字の並びで構成されているので、<strong>どんな環境でも論理行は同じもの</strong>になります。元々正規表現は sed等のテキスト整形ツールで使われていたものですが、それらはエディタの様にテキストファイルを「表示」することなくツール内部だけで処理をするため、<strong>見た目にはよらない形でテキストを扱う</strong>ような形式になっていなければならないわけです。</p>
 <dl>
 <dt><span id="index-3" class="mark_dt3">(*3)</span></dt>
 <dd>
@@ -422,15 +430,17 @@ Ver.8.77以降は標準添付されなくなりました。
 <p>なお、"<strong><code>^</code></strong>" ("<strong><code>$</code></strong>") は、上記のように<span class="font_red">パターンの先頭(末尾)にある時だけ</span>上のような特殊な意味を持ちます。つまり "<strong><code>ab^cd$efg</code></strong>"というパターンの中の "<strong><code>^</code></strong>" や "<strong><code>$</code></strong>" は、<strong>単にその文字(ハットやドル)そのもの</strong> を表現しています。</p>
 <p>ここでちょっと脱線ですが、"<strong><code>$</code></strong>" と <strong>似て非なる物</strong> として"<strong><code>\n</code></strong>" (<strong>改行文字</strong>) があります
 (後述の「<span class="font_red">エスケープシーケンス</span>」を参照)。直前の話からすると、正規表現では「<strong>行末 ＝ 改行文字</strong>」なわけで、何でこんな余計なものがあるのか疑問に思う人がいると思いますが、その理由は２つあります。</p>
-<p>１つめの理由は、<strong>"<code>$</code>" は ファイルの末尾 "<code>[EOF]</code>" も含む</strong>ということです ("<code>\n</code>" はあくまでも「改行文字そのもの」を表す)。というわけで、最後の行が("↓" ではなく) "<code>[EOF]</code>" で 終わっている場合も"<code>$</code>" を使えば正しく処理できます。</p>
+<p>1つめの理由は、<strong>"<code>$</code>" は ファイルの末尾 "<code>[EOF]</code>" も含む</strong>ということです ("<code>\n</code>" はあくまでも「改行文字そのもの」を表す)。というわけで、最後の行が("↓" ではなく) "<code>[EOF]</code>" で 終わっている場合も"<code>$</code>" を使えば正しく処理できます。</p>
 <p>２つめの理由は、置換する時に <strong>改行文字も含めて置換したい場合</strong>があるからです。 次の２つのパターン</p>
 <p><span class="box_line"><strong><code>//.*$</code></strong></span>　と　<span class="box_line2"><strong><code>//.*\n</code></strong></span></p>
 <p>はどちらも</p>
 <p><span class="box_line">C++ 言語では // から行末までをコメントとみまします。↓</span></p>
 <p>という行の "<code>//</code>" からそれ以降の文字にマッチしますが、 "<code>$</code>"で行末を指定した場合はマッチの範囲に <strong>改行文字("↓")を含みません</strong>。一方 "<code>\n</code>" の方は<strong>改行文字もマッチの範囲に含まれます</strong>。</p>
-<p>このマッチの仕方の違いをうまく利用した置換の例については、 このQ&amp;A集の以下の例を見てください。
-- 「<a href="./HME0061A.html">●空白行を削除したい</a>」
-- 「<a href="./HME0062A.html">●空白行を改行だけの行にしたい</a>」</p>
+<p>このマッチの仕方の違いをうまく利用した置換の例については、 このQ&amp;A集の以下の例を見てください。</p>
+<ul>
+<li>「<a href="./HME0061A.html">●空白行を削除したい</a>」</li>
+<li>「<a href="./HME0062A.html">●空白行を改行だけの行にしたい</a>」</li>
+</ul>
 <p>逆に、これら２つを組み合わせて使う場合、意図した結果を得られないことがありますが、その例と解説については<a href="#RETURNS">第５章</a>をご覧ください。</p>
 </section>
 <section id="BASIC-1-3" class="level5">
@@ -503,7 +513,7 @@ hidemaru0A5</code></pre>
 </section>
 <section id="BASIC-1-4" class="level5">
 <h5>エスケープキャラクタとエスケープシーケンス</h5>
-<p>メタキャラクタの表の最後にある "<strong>\</strong>" (<span class="font_red">エスケープキャラクタ</span>)は 今までのメタキャラクタよりもっと特殊で、それ自体では意味を持たず、<strong>その直後の文字とペアになって1つの特殊文字</strong> を表現します。例えば前述の "\n"(改行文字) はその1つです。このように "\"で作られる特殊文字の事を <span class="font_red">エスケープシーケンス</span>と呼びますが、それらを下の表にまとめてみました。</p>
+<p>メタキャラクタの表の最後にある "<strong>\</strong>" (<span class="font_red">エスケープキャラクタ</span>)は 今までのメタキャラクタよりもっと特殊で、それ自体では意味を持たず、<strong>その直後の文字とペアになって1つの特殊文字</strong> を表現します。例えば前述の "\n"(改行文字) はその1つです。このように "\"で作られる特殊文字のことを <span class="font_red">エスケープシーケンス</span>と呼びますが、それらを下の表にまとめてみました。</p>
 <table>
 <caption>エスケープシーケンス</caption>
 <thead>
@@ -622,9 +632,9 @@ Ver.3.0 以降の秀丸エディタで改ページコードを指定したい場
 <p>という風に、 含めたい文字を "<strong><code>[</code></strong>" と "<strong><code>]</code></strong>" で囲むだけでよいのです。メタキャラクタ "<code>.</code>" が(改行文字を除く)<strong>任意の</strong>１文字にマッチするのに対し、キャラクタクラス指定はそれより<strong>狭い範囲の文字の集まりの中の</strong>１文字にマッチするわけです。</p>
 <p>では、先のクイズに戻って「任意の半角アルファベット」にマッチするキャラクタクラスを作りましょう。もちろん</p>
 <p><span class="box_line"><strong><code>[ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz]</code></strong></span></p>
-<p>で正解なのですが、これは以下のようにもっと短縮した形で書く事ができます。</p>
+<p>で正解なのですが、これは以下のようにもっと短縮した形で書くことができます。</p>
 <p><span class="box_line"><strong><code>[A-Za-z]</code></strong></span></p>
-<p>ここで、"<code>-</code>" は (<strong>文字コードで見て</strong>)その前後の間にある文字を全て含める、という意味になっています
+<p>ここで、"<code>-</code>" は (<strong>文字コードで見て</strong>)その前後の間にある文字をすべて含める、という意味になっています
 (というわけで "<code>[Z-Az-a]</code>" は <span class="font_blue">間違い</span>)。</p>
 <dl>
 <dt>※</dt>
@@ -632,7 +642,7 @@ Ver.3.0 以降の秀丸エディタで改ページコードを指定したい場
 この "<code>-</code>" を使った表現は、厳密には機種(というか採用している文字コード)に依存しますが、今回はこれ以上深い説明は割愛しますm(_ _)m。
 </dd>
 </dl>
-<p>さて、キャラクタクラス指定によって「<strong>任意のアルファベットを表す</strong>」表現が出来たので、あとはそれを１個以上繰り返す、という指定をすればよいわけです。というわけで結局クイズの答は</p>
+<p>さて、キャラクタクラス指定によって「<strong>任意のアルファベットを表す</strong>」表現ができたので、あとはそれを１個以上繰り返す、という指定をすればよいわけです。というわけで結局クイズの答は</p>
 <p><span class="box_line"><strong><code>[A-Za-z]+</code></strong></span></p>
 <p>ということになります。</p>
 <p>ここで、いくつかの典型的なキャラクタクラス指定を紹介します。</p>
@@ -738,7 +748,7 @@ Ver.3.0 以降の秀丸エディタで改ページコードを指定したい場
 <div class="attention_p">
 <p>意味的にはOK</p>
 </div>
-<p>ですが(笑)。 …まぁ冗談はさて置き、この場合 「<strong>"うひ"が何回か繰り返されるパターン</strong>」 が欲しいわけですが、これを実現するために <strong>グルーピング</strong>を使います。「グルーピング」というと何だか難しそうですが、 単に "<code>*</code>" や "<code>+</code>"のような繰り返し指定の対象を「１文字」から「いくつかの文字の並び」に広げるため、それらの文字を「グループにまとめ」てあたかも１つの文字であるかのように扱う、それだけのことです。</p>
+<p>ですが(笑)。 …まぁ冗談はさて置き、この場合 「<strong>"うひ"が何回か繰り返されるパターン</strong>」 が欲しいわけですが、これを実現するために <strong>グルーピング</strong>を使います。「グルーピング」というと何だか難しそうですが、 単に "<code>*</code>" や "<code>+</code>"のような繰り返し指定の対象を「１文字」から「いくつかの文字の並び」に広げるため、それらの文字を「グループにまとめ」てあたかも1つの文字であるかのように扱う、それだけのことです。</p>
 <p>グルーピングを使うと、今の例は以下のようなパターンを指定すれば望みの検索ができます。</p>
 <p><span class="box_line"><strong><code>(うひ)+</code></strong></span></p>
 <p>つまり、"<strong><code>(</code></strong>" と "<strong><code>)</code></strong>" で括られた物をひとまとめにして(＝グループにまとめて)それを繰り返す、という指定をするわけです。</p>
@@ -798,7 +808,7 @@ Ver.3.0 以降の秀丸エディタで改ページコードを指定したい場
 <li><p>次に、後方一致指定(肯定先読み)の条件である ".*パイナップル" にマッチするかチェックします。</p>
 <ul>
 <li><p>マッチしない場合は、"NG判定"となり、検索は終了します。</p></li>
-<li><p>マッチした場合は、以降の条件がさらにマッチするかチェックが行われます。後方一致指定(肯定先読み)は、マッチ箇所を動かさないので、常に"<code>^</code>" がマッチしている箇所からの検索になります。その為、指定する順番は関係なくマッチさせる事が可能です。</p></li>
+<li><p>マッチした場合は、以降の条件がさらにマッチするかチェックが行われます。後方一致指定(肯定先読み)は、マッチ箇所を動かさないので、常に"<code>^</code>" がマッチしている箇所からの検索になります。そのため、指定する順番は関係なくマッチさせることが可能です。</p></li>
 </ul></li>
 </ol>
 </section>
@@ -885,8 +895,8 @@ Ver.3.0 以降の秀丸エディタで改ページコードを指定したい場
 <dl>
 <dt>※</dt>
 <dd>
-<p>ただし、この正規表現では <span class="font_red">約３行以上に渡るタグを正しく置換できません</span>
-(後述の<a href="#RETURNS">【５】秀丸エディタ上での複数行にまたがる検索について</a> を参照して下さい)。</p>
+ただし、この正規表現では <span class="font_red">約３行以上に渡るタグを正しく置換できません</span>
+(後述の<a href="#RETURNS">【５】秀丸エディタ上での複数行にまたがる検索について</a> を参照してください)。
 </dd>
 </dl>
 </section>
@@ -894,7 +904,7 @@ Ver.3.0 以降の秀丸エディタで改ページコードを指定したい場
 <section id="RULE2" class="level4">
 <h4>[2-2] 「文字列の否定」について…あきらめずに頑張ろう！！</h4>
 <p>今度はＣ言語のコメントを削除する例を考えてみましょう。</p>
-<p>Ｃ言語のコメントは "<code>/*</code>" と "<code>*/</code>" で囲まれた部分です。この場合も前節の HTML タグの削除でやったように "<code>/*</code>" と "<code>*/</code>" の間に"<code>*/</code>" を<strong>「否定」する</strong> 表現を入れてやればよい事は</p>
+<p>Ｃ言語のコメントは "<code>/*</code>" と "<code>*/</code>" で囲まれた部分です。この場合も前節の HTML タグの削除でやったように "<code>/*</code>" と "<code>*/</code>" の間に"<code>*/</code>" を<strong>「否定」する</strong> 表現を入れてやればよいことは</p>
 <div class="attention_p">
 <p>明白です</p>
 </div>
@@ -913,19 +923,19 @@ Ver.3.0 以降の秀丸エディタで改ページコードを指定したい場
 <h5>Ｃ言語のコメントを消す</h5>
 <p>"<code>/*</code>" と "<code>*/</code>" の間にある文字列のパターンは、以下のように表わすことができそうです。</p>
 <div class="line-block"><span class="box_line"><strong>「"/" 以外の文字」と「直前が "*" 以外の "/"」を組み合わせた文字列</strong></span></div>
-<p>ここで、"<code>/</code>" の直前に "<code>*</code>" がないことを指定して実質的に「文字列の否定」をしていることに注意して下さい。</p>
+<p>ここで、"<code>/</code>" の直前に "<code>*</code>" がないことを指定して実質的に「文字列の否定」をしていることに注意してください。</p>
 <p><span class="font_blue">ちなみに、</span>同じような表現と思われる</p>
 <div class="line-block"><span class="box_line"><strong>「"*" 以外の文字」と「直後が "/" 以外の "*"」を組み合わせた文字列</strong></span></div>
 <p>ではうまく行きません。理由は、"<code>**/</code>" の場合に "<code>**</code>" (直後が "<code>/</code>"以外の "<code>*</code>") と "<code>/</code>" ("<code>*</code>" 以外の文字)という風にマッチしてしまうため、例えば</p>
 <div class="line-block"><span class="box_line"><strong>/***/ /***/</strong></span></div>
-<p>の "/***/ /***/" 全てにマッチしてしまうからです。</p>
+<p>の "/***/ /***/" すべてにマッチしてしまうからです。</p>
 <p>以上のことを考慮して、ちゃんとコメントにマッチする(と思われる)パターンを書いたものが以下です。</p>
 <div class="line-block"><span class="box_line"><strong>検索文字列：</strong> <code>/\*([^/]|[^*]/)*\*/</code></span></div>
 <p>("<code>*</code>" は <span class="font_red">メタキャラクタ</span>なので、 キャラクタクラス指定の中にある"<code>*</code>" 以外は "<code>\</code>" でエスケープしてあります)</p>
 <p>これで<span class="font_blue">一見</span>うまくいくように思えます。が、実はこのパターンは以下のようなコメント(？)にマッチしません。</p>
 <div class="line-block"><span class="box_line"><strong><code>/*/ */</code></strong></span></div>
 <p>一般に、"<code>/*</code>" の直後に "<code>/</code>" がある場合はアウトです。なぜかというと、 上のパターン(の "<code>[^*]/</code>" という部分)では "<code>/</code>"の<strong>直前に必ず１文字存在することを要求</strong>しているからです。
-("<code>/*</code>"は既に "<code>/\*</code>" がマッチしているので対象外)</p>
+("<code>/*</code>"はすでに "<code>/\*</code>" がマッチしているので対象外)</p>
 <p>というわけで、この特殊な場合も考慮したパターンを作る必要があります。で、それは以下のようになります。</p>
 <div class="line-block"><span class="box_line"><strong>検索文字列(改良版)：</strong> <strong><code>/\*/?([^/]|[^*]/)*\*/</code></strong></span></div>
 <p>("<code>/?</code>" という指定で、(もしあれば) "<code>/*</code>" の直後の "<code>/</code>"にマッチさせています)</p>
@@ -933,7 +943,7 @@ Ver.3.0 以降の秀丸エディタで改ページコードを指定したい場
 <dt>※</dt>
 <dd>
 <p>ただし、この表現のままでは<span class="font_red">複数行に渡るコメントは正しく置換できません</span>。これはこのパターンが不完全なのではなく、秀丸エディタの正規表現検索の仕様によるものです
-(後述の<a href="#RETURNS">【５】秀丸エディタ上での複数行にまたがる検索について</a>を参照して下さい)。任意の行数にまたがるコメントを削除することはその仕様のためにできないのですが、例えば２行以下のものであれば以下のパターンを使えば可能です。</p>
+(後述の<a href="#RETURNS">【５】秀丸エディタ上での複数行にまたがる検索について</a>を参照してください)。任意の行数にまたがるコメントを削除することはその仕様のためにできないのですが、例えば２行以下のものであれば以下のパターンを使えば可能です。</p>
 <div class="line-block"><span class="box_line"><strong>検索文字列(２行までのコメントにマッチ)：</strong> <strong><code>/\*/?(\n|[^/]|[^*]/)*\*/</code></strong></span></div>
 <p>"<code>[^/]</code>" は「"<code>/</code>"以外の１文字」を表しているので、その中には "<code>\n</code>" も含まれています。したがって、真ん中の括弧の中に入れた"<code>\n</code>"は正規表現としては不必要なものです。しかし、この "<code>\n</code>"を加えることで秀丸エディタの動作が変わり、複数行にまたがるコメントも検索できるようになります。</p>
 </dd>
@@ -960,15 +970,15 @@ Ver.3.0 以降の秀丸エディタで改ページコードを指定したい場
 </tr>
 <tr>
 <td style="text-align: left;"><strong>P0123, :0123, etc.</strong></td>
-<td style="text-align: left;"><strong>(文字が１つだけしかない)</strong></td>
+<td style="text-align: left;"><strong>(文字が1つだけしかない)</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>p:0123, p;0123</strong></td>
-<td style="text-align: left;"><strong>(文字が２つあっても先頭が "P" でない)</strong></td>
+<td style="text-align: left;"><strong>(文字が2つあっても先頭が "P" でない)</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>P;0123</strong></td>
-<td style="text-align: left;"><strong>(２つあって先頭が "P" でも次が ":" でない)</strong></td>
+<td style="text-align: left;"><strong>(2つあって先頭が "P" でも次が ":" でない)</strong></td>
 </tr>
 </tbody>
 </table>
@@ -986,7 +996,7 @@ Ver.3.0 以降の秀丸エディタで改ページコードを指定したい場
 </div>
 <p>とは思いますが(笑)、 筆者の知る限りでは</p>
 <div class="attention_p">
-<p>全ての場合に通用する「一般論」は存在しない</p>
+<p>すべての場合に通用する「一般論」は存在しない</p>
 </div>
 <p>と思います(もしご存知の方がいらっしゃいましたら、筆者までご一報くださいm(__)m)。 が、しかし、上で見たように</p>
 <div class="attention_p">
@@ -1000,7 +1010,7 @@ Ver.3.0 以降の秀丸エディタで改ページコードを指定したい場
 <dl>
 <dt>※</dt>
 <dd>
-この節の最初の例も 第２版 Rev.D までは「答は無い」と考えていましたが、色々試したら結局解答(に近いもの？)が見つかっちゃいました(^^;。
+この節の最初の例も 第２版 Rev.D までは「答は無い」と考えていましたが、いろいろ試したら結局解答(に近いもの？)が見つかっちゃいました(^^;。
 </dd>
 </dl>
 </section>
@@ -1008,8 +1018,8 @@ Ver.3.0 以降の秀丸エディタで改ページコードを指定したい場
 </section>
 <section id="SUMMARY" class="level3">
 <h3>【３】 まとめ</h3>
-<p>というわけで多少駆け足で説明してきましたが、正規表現を使う事に対する大体の感覚は掴めてもらえたと思います。あとは、実際に自分で色々な場合についてパターンを書いてみることをお勧めします。</p>
-<p>その時に以下のことを念頭においてパターンを考えてみて下さい。</p>
+<p>というわけで多少駆け足で説明してきましたが、正規表現を使うことに対する大体の感覚は掴めてもらえたと思います。あとは、実際に自分でいろいろな場合についてパターンを書いてみることをお勧めします。</p>
+<p>その時に以下のことを念頭においてパターンを考えてみてください。</p>
 <ul>
 <li>探したい物を理路整然とした 「<span class="font_red">言葉</span>」で表現できるか？</li>
 <li>その「言葉」の各パートに対応したパターンは何か？</li>
@@ -1024,22 +1034,22 @@ Ver.3.0 以降の秀丸エディタで改ページコードを指定したい場
 <section id="REFERENCE" class="level3">
 <h3>【４】 参考文献</h3>
 <p>正規表現は sed や awk といった UNIX 関連のツールに対する書籍を買えば大抵説明されていますが、今回参考にした本だけを参考文献として紹介します。<br />
-＃他にも「これがいい！」という本がありましたら教えて下さいm(_ _)m。</p>
+＃他にも「これがいい！」という本がありましたら教えてくださいm(_ _)m。</p>
 <dl>
 <dt><strong>AWKを256倍使うための本</strong></dt>
 <dd>
-(アスキー書籍編集部編　志村　拓・鷲北　賢・西村克信 共著)<br />
-正規表現に関してはホンの一部だけ説明されていますが、 例(？)が豊富でしかも笑えます。 今回の執筆＆改訂に多大なる影響を与えてくれました。
+<p>(アスキー書籍編集部編　志村　拓・鷲北　賢・西村克信 共著)<br />
+正規表現に関してはホンの一部だけ説明されていますが、 例(？)が豊富でしかも笑えます。 今回の執筆＆改訂に多大なる影響を与えてくれました。</p>
 </dd>
 <dt><strong>『sed&amp;awkプログラミング』</strong></dt>
 <dd>
-(アスキー出版局編　Dale Dougherty 著　福崎俊博 訳)<br />
-いわゆる「教科書的」な構成で、読むのに結構根気がいるんですが、 一冊ぐらいはこういう本を読まないと…ね(←意味不明)。
+<p>(アスキー出版局編　Dale Dougherty 著　福崎俊博 訳)<br />
+いわゆる「教科書的」な構成で、読むのに結構根気がいるんですが、 一冊ぐらいはこういう本を読まないと…ね(←意味不明)。</p>
 </dd>
 <dt><strong>『諸説 正規表現 第3版』</strong></dt>
 <dd>
-(オライリー・ジャパン　Jeffrey E.F. Friedl　著、株式会社ロングテール／長尾 高弘　訳)<br />
-正規表現への理解を深める解説書。内容は難しいですが、とりあえず読んでおいて損はないです。
+<p>(オライリー・ジャパン　Jeffrey E.F. Friedl　著、株式会社ロングテール／長尾 高弘　訳)<br />
+正規表現への理解を深める解説書。内容は難しいですが、とりあえず読んでおいて損はないです。</p>
 </dd>
 </dl>
 </section>
@@ -1047,7 +1057,7 @@ Ver.3.0 以降の秀丸エディタで改ページコードを指定したい場
 <h3>【５】　(補足) 秀丸エディタ上での複数行にまたがる検索について</h3>
 <p>秀丸エディタの正規表現検索は以下の手順で行われています。</p>
 <ol type="1">
-<li>秀丸エディタの正規表現検索は外部ツールである <code>HMJRE.DLL</code> に、検索用正規表現文字列と、編集中のテキストの一部を渡す事で実行している。</li>
+<li>秀丸エディタの正規表現検索は外部ツールである <code>HMJRE.DLL</code> に、検索用正規表現文字列と、編集中のテキストの一部を渡すことで実行している。</li>
 <li>秀丸エディタは、<code>HMJRE.DLL</code>に渡すテキストの範囲を<strong>現在のカーソル位置の次の文字から検索文字に含まれる "\n" の個数＋１行分</strong>、と決め打ちしている。</li>
 <li><code>HMJRE.DLL</code> は、 渡されたテキストが、正規表現にマッチするかを返します。</li>
 </ol>
@@ -1068,8 +1078,8 @@ d↓</code></pre>
 <pre><code>a↓
 ↓</code></pre>
 </div>
-<p>という2行が検索対象となります。その為、「^a\n+d」という正規表現にはマッチしません。これ以降、検索開始位置をずらしながら、ファイルの最後まで2行づつ検索対象にしていきますが、
-2行づつのため、「^a\n+d」にマッチする事はありません。</p>
+<p>という2行が検索対象となります。そのため、「^a\n+d」という正規表現にはマッチしません。これ以降、検索開始位置をずらしながら、ファイルの最後まで2行ずつ検索対象にしていきますが、
+2行ずつのため、「^a\n+d」にマッチすることはありません。</p>
 <p>これが「\n を使った複数行検索の際の制限」になります。</p>
 <p>この制限を回避するには、</p>
 <div class="attention_p">

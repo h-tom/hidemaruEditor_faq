@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -50,18 +58,18 @@
 <dl>
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
-<p>通常のソフトと同様な方法で、アンインストールすることが出来ます。</p>
+<p>通常のソフトと同様な方法で、アンインストールすることができます。</p>
 <dl>
 <dt><span class="mark_dt3">[手順]</span></dt>
 <dd>
 <ol type="1">
-<li><p>常駐秀丸を含めて全ての秀丸エディタを終了して下さい。常駐秀丸の終了方法は、「<a href="./HME0053A.html">●「常駐秀丸の終了」がわかりません</a> 」を参照して下さい。</p></li>
+<li><p>常駐秀丸を含めてすべての秀丸エディタを終了してください。常駐秀丸の終了方法は、「<a href="./HME0053A.html">●「常駐秀丸の終了」がわかりません</a> 」を参照してください。</p></li>
 <li><p>「コントロール パネル → プログラム → プログラムと機能」のリストボックスの中から「秀丸エディタ」を選択して、「アンインストールと変更」ボタンを押してください。（「秀丸エディタのセットアップ」ダイアログが表示されます）</p>
-<p>Windows10 の場合は、「スタートメニュー」から「設定」を選び、「アプリ」の「アプリと機能」からアンインストール作業を行います。</p></li>
-<li><p>「アンインストールしますか？」と聞いてくるので、「はい」ボタンを押して下さい。</p></li>
-<li><p>「アンインストール再確認」ダイアログが表示されますので、「はい」ボタンを押して下さい。（これで、アンインストールが出来ます）</p></li>
-<li><p>ファイルを完全に削除するために、Windows を再起動して下さい。</p></li>
-<li><p>秀丸エディタをインストールしたフォルダ内に秀丸エディタ以外のファイルがない場合は、フォルダごと削除して下さい。（これで、完全にアンインストール出来ます）</p>
+<p>Windows 10 の場合は、「スタートメニュー」から「設定」を選び、「アプリ」の「アプリと機能」からアンインストール作業を行います。</p></li>
+<li><p>「アンインストールしますか？」と聞いてくるので、「はい」ボタンを押してください。</p></li>
+<li><p>「アンインストール再確認」ダイアログが表示されますので、「はい」ボタンを押してください。（これで、アンインストールができます）</p></li>
+<li><p>ファイルを完全に削除するために、Windows を再起動してください。</p></li>
+<li><p>秀丸エディタをインストールしたフォルダ内に秀丸エディタ以外のファイルがない場合は、フォルダごと削除してください。（これで、完全にアンインストールできます）</p>
 <p>マクロフォルダや、設定用フォルダも不要なら削除してください。</p></li>
 </ol>
 </dd>

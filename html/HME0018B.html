@@ -10,10 +10,19 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -50,7 +58,7 @@
 <dl>
 <dt><img src="./a.png" width="32" height="29" alt="A." /></dt>
 <dd>
-<p>秀丸エディタの瞬間起動機能は、歴史的にはVer.2.00(32bit版)が出来たとき、以前のVer.1.48までの16bit版に比べて秀丸エディタの起動に時間がかかってしまうのを改善するために設けられた設定です。</p>
+<p>秀丸エディタの瞬間起動機能は、歴史的にはVer.2.00(32bit版)ができたとき、以前のVer.1.48までの16bit版に比べて秀丸エディタの起動に時間がかかってしまうのを改善するために設けられた設定です。</p>
 <p>一旦起動した秀丸エディタをリサイクルすることにより、新規にプロセスを起動するよりも速く秀丸エディタのウィンドウを開くことを可能にしています。</p>
 <p>但し、表示されませんが裏で秀丸エディタウィンドウを残したままの状態にしているため、その枚数分のメモリやシステムリソースを消費することになります。</p>
 <p>OSのシステムリソースに関しては、NT系OS(NT4.0 / 2000 / XP / Vista / 7 / 8 / 10 / 11)では、大幅に改善されています。特に理由がなければ常駐機能および瞬間起動機能はONにしておきましょう。</p>

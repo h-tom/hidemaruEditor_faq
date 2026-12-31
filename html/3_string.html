@@ -11,6 +11,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -27,7 +33,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -92,12 +97,12 @@ insertreturn文は、「改行キーを押したのと全く同じ働き」を�
 </section>
 <section id="CODE" class="level3">
 <h3>【２】カーソル位置の文字が何かを知るには（code, unicodeキーワード）</h3>
-<p>現在のカーソル位置にある文字が、1バイト文字か2バイト文字かを調べるにはどうすれば良いでしょうか？</p>
+<p>現在のカーソル位置にある文字が、1バイト文字か2バイト文字かを調べるにはどうすればよいでしょうか？</p>
 <p><strong>code</strong>、<strong>unicode</strong> というキーワードがあります。</p>
 <ul>
 <li><p>codeキーワードは、カーソル位置のShift_JIS 文字コードを表します。</p>
 <p>このキーワードは2バイト文字に対応しており、2バイト文字の上位バイトにある場合は2バイトのコードを返します。例えば全角空白の場合、codeキーワードは、0x8140になります。</p>
-<p>codeキーワードは、編集中のテキストのエンコードに関係なく、Shift_JISの文字コードを返します。その為、<span class="attention_red">Shift_JISに含まれない文字の場合は、「0」を返します。</span></p></li>
+<p>codeキーワードは、編集中のテキストのエンコードに関係なく、Shift_JISの文字コードを返します。そのため、<span class="attention_red">Shift_JISに含まれない文字の場合は、「0」を返します。</span></p></li>
 <li><p>unicodeキーワードは、カーソル位置のunicodeコードポイントを表します。</p>
 <p>コードポイントなので、UTF-16、UTF-8等の文字符号化後のコードとは異なるので注意してください。</p></li>
 </ul>
@@ -109,7 +114,7 @@ insertreturn文は、「改行キーを押したのと全く同じ働き」を�
 } else {
     message &quot;1バイト文字です&quot;;
 }</code></pre>
-秀丸マクロの数値型は４バイトであり、0x8000以降も正の値となるので、上記の書き方でＯＫです。
+<p>秀丸マクロの数値型は４バイトであり、0x8000以降も正の値となるので、上記の書き方でＯＫです。</p>
 </dd>
 <dt>（例） または、以下でもOK。</dt>
 <dd>
@@ -118,33 +123,33 @@ insertreturn文は、「改行キーを押したのと全く同じ働き」を�
 } else {
     message &quot;1バイト文字です&quot;;
 }</code></pre>
-ここで他の特殊文字の例も見ましょう。
+<p>ここで他の特殊文字の例も見ましょう。</p>
 </dd>
 <dt>（例） 改行文字を判定する。</dt>
 <dd>
 <pre class="macro"><code>if (code == 0x0d) {
     message &quot;改行文字です&quot;;
 }</code></pre>
-以下の書き方では改行文字と判定できません。insert文で改行を挿入する場合との違いに注意しましょう。
+<p>以下の書き方では改行文字と判定できません。insert文で改行を挿入する場合との違いに注意しましょう。</p>
 <pre class="macro"><code>if (code == 0x0a) {
 if (code == &#39;\n&#39;) {
 if (code == ascii(&quot;\n&quot;)) {
 if (code == ascii(&quot;\r&quot;)) { // これもなぜか ascii(&quot;\r&quot;) == 10 となり駄目</code></pre>
-※秀丸マクロでは、\rも 0x0a として処理されます。
+<p>※秀丸マクロでは、\rも 0x0a として処理されます。</p>
 </dd>
 <dt>（例） 文末を判定する。<strong>eof</strong>キーワードが文末を示します。</dt>
 <dd>
 <pre class="macro"><code>if (code == eof) {
     message &quot;文末です&quot;;
 }</code></pre>
-　
+<p>　</p>
 </dd>
 <dt>（例） タブ文字の判定。</dt>
 <dd>
 <pre class="macro"><code>if (code == 0x09) {
     message &quot;タブ文字です&quot;;
 }</code></pre>
-以下の書き方でも大丈夫です。
+<p>以下の書き方でも大丈夫です。</p>
 <pre class="macro"><code>if (code == &#39;\t&#39;) {
     message &quot;タブ文字です&quot;;
 }</code></pre>
@@ -153,11 +158,11 @@ if (code == ascii(&quot;\r&quot;)) { // これもなぜか ascii(&quot;\r&quot;)
 </section>
 <section id="MOVETO" class="level3">
 <h3>【３】任意の座標にある文字が何かを判断するには（moveto,カーソル移動系コマンド）</h3>
-<p>任意の座標にある文字が何かを判断するにはどうすれば良いでしょうか。<br />
+<p>任意の座標にある文字が何かを判断するにはどうすればよいでしょうか。<br />
 簡単な方法としては、カーソル移動系コマンドの <strong>moveto</strong>、<strong>movetolineno</strong>、<strong>moveto2</strong>でカーソルを移動してから <strong>code</strong> <strong>unicode</strong> キーワードを使います。</p>
 <p>ここで疑問が出てきます。カーソル移動系コマンドで２バイト文字の真ん中の座標に移動するとどうなるでしょうか？<br />
 答え：２バイト文字の先頭にカーソルが移動します。</p>
-<p>逆に上記の性質を使うと、movetoで指定した座標値と実際に移動した先の座標値（キーワードx と yで取得出来る）を比較することで、その座標にある文字が、１バイト文字か、２バイト文字の１バイト目か２バイト目かを区別できます。</p>
+<p>逆に上記の性質を使うと、movetoで指定した座標値と実際に移動した先の座標値（キーワードx と yで取得できる）を比較することで、その座標にある文字が、１バイト文字か、２バイト文字の１バイト目か２バイト目かを区別できます。</p>
 <p>タブ文字の上に移動する場合も、２バイト文字と同様の動作になります。
 (moveto のみ、movetolineno moveto2 はタブ文字も1文字とカウントするので、そもそもタブ文字の真ん中(?)に移動できない)</p>
 <p>「<span class="env">動作環境</span>」-「編集」-「高度な編集2」-「カーソル移動」-「高度なカーソル」の「タブ文字の上のカーソル移動した時」の設定は、
@@ -177,9 +182,9 @@ moveto,movetolineno 文の動作には影響しません。</p>
 <section id="BEGINSEL-1" class="level4">
 <h4>「検索系文を使って検索する」の補足説明</h4>
 <ul>
-<li><p>現状(Ver.4.10以降)では、「<span class="env">動作環境</span>」-「検索」-「検索の動作」-「検索での表示」が「点滅表示」でも取り込む事は可能です。</p>
-<p>foundtopx foundtopy foundendx foundendy キーワードが追加され、それぞれに検索でマッチした座標がセットされます。検索にマッチした事を確認して、foundtopx foundtopy foundendx foundendy キーワードを使い、gettext文で文字変数に取り込む事が可能です。</p></li>
-<li><p>「setcompatiblemode文」が追加され(Ver.6.00以降)、マクロ内で一時的に「検索での表示」の動作を切り替える事も可能になっています。その為、「<span class="env">動作環境</span>」に関係なく「範囲選択」状態でマクロを実行できます。</p>
+<li><p>現状(Ver.4.10以降)では、「<span class="env">動作環境</span>」-「検索」-「検索の動作」-「検索での表示」が「点滅表示」でも取り込むことは可能です。</p>
+<p>foundtopx foundtopy foundendx foundendy キーワードが追加され、それぞれに検索でマッチした座標がセットされます。検索にマッチしたことを確認して、foundtopx foundtopy foundendx foundendy キーワードを使い、gettext文で文字変数に取り込むことが可能です。</p></li>
+<li><p>「setcompatiblemode文」が追加され(Ver.6.00以降)、マクロ内で一時的に「検索での表示」の動作を切り替えることも可能になっています。そのため、「<span class="env">動作環境</span>」に関係なく「範囲選択」状態でマクロを実行できます。</p>
 <p>「<a href="./3_setcompatiblemode.html">第III部〜秀丸マクロのいろはにほへと　setcompatiblemode文 について</a>」を参照。</p></li>
 <li><p>検索系文を使った場合は、範囲選択しているかどうかは検索に成功したか失敗したかで判断します。</p>
 <p>検索の成否は、「<span class="attention_red">result</span>」キーワードで判定可能です。</p>
@@ -197,7 +202,7 @@ if(result){
 <section id="ESCAPE" class="level3">
 <h3>【５】範囲選択を解除するには</h3>
 <p>範囲選択を解除するには<strong>escape</strong>文を使用します。<br />
-例えばマクロ文で選択する場合、既に範囲選択されていると不都合な場合があります。そのようなときに利用できます。<br />
+例えばマクロ文で選択する場合、すでに範囲選択されていると不都合な場合があります。そのようなときに利用できます。<br />
 ちなみにbeginsel等で範囲選択モードになっているときに範囲選択モードを解除する（選択範囲は残す）場合に使うのは<strong>endsel</strong>文です。</p>
 <section id="endsel" class="level4">
 <h4>endsel使用時の注意点</h4>
@@ -227,7 +232,7 @@ message &quot;カーソル移動&quot;;
 endmacro;</code></pre>
 <p><img src="./3_string_501.png" width="350" height="193" alt="範囲選択終了時" /> <img src="./3_string_502.png" width="350" height="193" alt="カーソル移動終了時" /><br />
 </p>
-<p>動作的にはおかしいが、現状（2026/06/23）においては仕様ということです。範囲選択状態から、検索を使用して見つけた位置まで範囲選択を伸ばす事も可能になっているので、カーソル移動コマンドの使用時は範囲選択を維持しているとの事。<br />
+<p>動作的にはおかしいが、現状（2026/12/31）においては仕様ということです。範囲選択状態から、検索を使用して見つけた位置まで範囲選択を伸ばすことも可能になっているので、カーソル移動コマンドの使用時は範囲選択を維持しているとのこと。<br />
 (カーソル移動コマンドとは、moveto movetolineno mooveto2 goline〜 のコマンド)</p>
 <p>範囲選択した後の操作（コマンド？）で範囲選択が解除されれば問題はないが、解除されない場合はカーソル移動すると思わぬ結果になるので注意すること。</p>
 <p>この動作を回避するには、範囲選択終了後に一度カーソルを動かせばいい。(left right等)</p>
@@ -261,7 +266,7 @@ endmacro;</code></pre>
 </section>
 <section id="GETTEXT" class="level3">
 <h3>【６】文字列型変数に取り込むには：その１</h3>
-<p>ユーザーの操作または上記のマクロ文で範囲選択した後、その選択された文字列を文字列型変数に取り込むにはどうすれば良いでしょうか。典型的には、以下のようなコーディングを見ることが多くなるでしょう。</p>
+<p>ユーザーの操作または上記のマクロ文で範囲選択した後、その選択された文字列を文字列型変数に取り込むにはどうすればよいでしょうか。典型的には、以下のようなコーディングを見ることが多くなるでしょう。</p>
 <p>Ver.9.19 から <strong>getselectedtext</strong> 関数が追加されたので、各種キーワードが不要になります。</p>
 <pre class="macro"><code>$s = getselectedtext();</code></pre>
 <p>上記のコーディングで文字列型変数に取得する場合は、現在本当に範囲選択されているかを確認したほうがいいでしょう。範囲選択されていない場合は空文字が取得できますが、範囲選択が空なのか、範囲選択自体していないかは区別できません。</p>
@@ -270,7 +275,7 @@ endmacro;</code></pre>
 <p>Ver.9.19未満では 従来通り gettext、gettext2 関数を使います。</p>
 <pre class="macro"><code>$s = gettext(seltopx,seltopy,selendx,selendy);</code></pre>
 <p>秀丸マクロでは、範囲選択された文字列を直接文字変数に取り込むマクロ命令は有りません。画面上の任意の範囲の文字列を文字変数に取り込む<strong>gettext</strong>関数と、現在の選択範囲の座標値を示す<strong>seltopx</strong>〜<strong>selendy</strong>キーワード（範囲選択関連キーワード）を併用します。<br />
-(秀丸エディタVer5.00以降は、座標系がカラム位置/エディタ的に計算した行番号になっている<strong>gettext2</strong>関数と、
+(秀丸エディタVer.5.00以降は、座標系がカラム位置/エディタ的に計算した行番号になっている<strong>gettext2</strong>関数と、
 <strong>seltopcolumn</strong> <strong>seltoplineno</strong> <strong>selendcolumn</strong> <strong>selendlineno</strong> キーワードが追加されています)</p>
 <p>注意が必要なのは、各キーワードに値が入っているといって、その値どおり範囲選択されているとは限らないことです。<br />
 マクロヘルプの「<a href="https://help.maruo.co.jp/hidemac/html/060_Keyword_Selection.html" class="externallink" target="_blank" rel="noopener">範囲選択関連キーワード</a>」の説明にもあるように、範囲選択が解除された後も、キーワードは以前の値を保持しているためです。<br />
@@ -278,7 +283,7 @@ endmacro;</code></pre>
 <section id="GETTEXT-1" class="level4">
 <h4>gettext文,gettext2文 の補足</h4>
 <ul>
-<li><p>gettext(getetxt2)文を実行すると範囲選択が解除される仕様でしたが、秀丸エディタVer5.00 より第5引数が追加され、範囲選択を解除するかどうかの設定が可能になってます。</p>
+<li><p>gettext(getetxt2)文を実行すると範囲選択が解除される仕様でしたが、秀丸エディタVer.5.00 より第5引数が追加され、範囲選択を解除するかどうかの設定が可能になってます。</p>
 <ul>
 <li>第5引数に 0 を設定した場合は範囲選択を解除します。</li>
 <li>第5引数に 1 を設定した場合は範囲選択を保持します。</li>
@@ -290,7 +295,7 @@ $s = gettext(seltopx,seltopy,selendx,selendy, 0);
 $s = gettext(seltopx,seltopy,selendx,selendy, 1);</code></pre></li>
 <li><p>gettext(getetxt2)文で取り込んだ内容に改行が含まれる場合、改行コードは必ず「CR(0x0d)+LF(0x0a)」になります。エディタ本体側の改行設定には影響されません。エディタ本体側がCRでも、LFでも「CR(0x0d)+LF(0x0a)」になります。</p>
 <p>「改行は"\n(LF(0x0a))"」と思って処理を行うと、うまくいかない場合もあるので注意してください。</p>
-<p>秀丸エディタ Ver8.94 より第6引数が追加され、改行コードを「LF(0x0a)」として取り込むことが可能です。</p>
+<p>秀丸エディタ Ver.8.94 より第6引数が追加され、改行コードを「LF(0x0a)」として取り込むことが可能です。</p>
 <ul>
 <li>第6引数に 0 を設定した場合、改行コードは必ず「CR(0x0d)+LF(0x0a)」になります。</li>
 <li>第6引数に 1 を設定した場合、改行コードは必ず「LF(0x0a)」になります。</li>
@@ -313,28 +318,28 @@ $s = gettext(seltopx,seltopy,selendx,selendy, 1);</code></pre></li>
 <dl>
 <dt><strong>rectselecting</strong></dt>
 <dd>
-BOX範囲選択中かどうかを表します。範囲選択中の場合は１、そうでない場合は０です。
+<p>BOX範囲選択中かどうかを表します。範囲選択中の場合は１、そうでない場合は０です。</p>
 </dd>
 <dt><strong>lineselecting</strong></dt>
 <dd>
-行選択開始コマンドによる選択中かどうかを表します。(Ver.8.00以降)
+<p>行選択開始コマンドによる選択中かどうかを表します。(Ver.8.00以降)</p>
 </dd>
 <dt><strong>selectionlock</strong></dt>
 <dd>
-選択開始/BOX選択開始/行選択開始コマンドによる選択中かどうかを表します。(Ver.8.00以降)
+<p>選択開始/BOX選択開始/行選択開始コマンドによる選択中かどうかを表します。(Ver.8.00以降)</p>
 </dd>
 <dt><strong>mouseselecting</strong></dt>
 <dd>
-マウスによる選択中かどうかと、その選択方法を表します。(Ver.8.00以降)
-0：マウスによる選択ではない<br />
+<p>マウスによる選択中かどうかと、その選択方法を表します。(Ver.8.00以降)</p>
+<p>0：マウスによる選択ではない<br />
 1：文字単位の選択<br />
 2：単語単位の選択<br />
 3：行単位（折り返しまで）の選択<br />
-4：行単位（改行まで）の選択
+4：行単位（改行まで）の選択</p>
 </dd>
 <dt><strong>multiselecting</strong></dt>
 <dd>
-複数選択中であるかどうかを表します。(Ver.8.40以降)
+<p>複数選択中であるかどうかを表します。(Ver.8.40以降)</p>
 </dd>
 </dl>
 </section>
@@ -361,8 +366,8 @@ gettext文はクリップボードを消費しません。</p></li>
 <p>変数内の文字のコードを調べるために、<strong>ascii</strong>関数 <strong>unicode</strong>関数 が用意されています。これは引数として与えた文字列の最初の文字のコードを返します。
 ascii関数 はShift_JIS範囲内しか対応していないので、unicode関数を使うのがいいでしょう。</p>
 <p>秀丸エディタ Ver.8β6 より ascii関数の仕様が変更され、１バイトだけの場合はマルチバイト文字の上位バイト範囲内でもそのまま文字コードを返します。２バイト以上で、Shift_JIS範囲内の場合は、Shift_JISコードを返します。また、Shift_JISにないUnicode文字の場合は、半角幅相当の場合は「?」と同じ0x3Fを返します。全角幅相当の場合は「？」と同じ0x8148を返します。
-(codeキーワードと同じく、Shift_JIS範囲外の文字は 0 を返すようにする事も可能)</p>
-<p>ascii関数で判定するために、midstr文などで切り出す場合は、２文字以上切り出すのが良いでしょう。</p>
+(codeキーワードと同じく、Shift_JIS範囲外の文字は 0 を返すようにすることも可能)</p>
+<p>ascii関数で判定するために、midstr文などで切り出す場合は、２文字以上切り出すのがよいでしょう。</p>
 <p>実験マクロ。</p>
 <pre class="macro"><code>debuginfo 1;
 $test = &quot;012３４５6７&quot;;
@@ -437,8 +442,8 @@ check = V  hex = 56</code></pre>
 <section id="DOUBLE" class="level3">
 <h3>【１０】文字列中の先頭以外の文字が１バイト文字か２バイト文字かを区別するには（midstr関数等への注意事項）</h3>
 <p>前項で <strong>midstr</strong>関数を使ってなにげなく文字列変数の中から一部を切り出しましたが、実はこれらの文はmoveto文等とは違って切り出す範囲の先頭が２バイト文字の２バイト目かどうかは判断してくれません。<br />
-何も考えずにmidstr等を使うと、切り出した結果の文字列の先頭が２バイト文字の２バイト目だった場合、別の１バイト文字に化けたりゴミになったり（表示させると半角の中点になる）していまいます。</p>
-<p>秀丸エディタ ver.8より、文字列を文字単位で扱う関数群が追加されています。(正確には文字列をUTF-16LEで扱う関数群)
+何も考えずにmidstr等を使うと、切り出した結果の文字列の先頭が２バイト文字の２バイト目だった場合、別の１バイト文字に化けたりゴミになったり（表示させると半角の中点になる）してしまいます。</p>
+<p>秀丸エディタ Ver.8より、文字列を文字単位で扱う関数群が追加されています。(正確には文字列をUTF-16LEで扱う関数群)
 wcsmidstr関数を使用し、文字単位で切り出しコードを確認すれば２バイト文字の判定は可能です。</p>
 <p>また、切り出す範囲の先頭の１バイト分の文字コードだけを見て、そこが２バイト文字の２バイト目かどうかは一意に決められません。<br />
 一般にShift_JISのコード体系では、「２バイト文字の２バイト目」になるコードの範囲に、「２バイト文字の１バイト目」になるものが有るためです。</p>

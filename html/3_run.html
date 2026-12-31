@@ -12,6 +12,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -28,7 +34,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="base.css" />
   <!--[if lt IE 9]>
@@ -49,8 +54,8 @@
 </ul>
 <section id="ABOUT" class="level3">
 <h3>はじめに</h3>
-<p>秀丸エディタのマクロから他のプログラム(実行ファイル)を起動する方法は複数あり、使用する命令文によって、出来ること/出来ないことがあります。</p>
-<p>現状(2026/06/23現在)では単純にプログラムを実行するだけなら run文 でもいいです。複雑な事をする場合は、引数の指定が難しいですが runex文 をお勧めします。</p>
+<p>秀丸エディタのマクロから他のプログラム(実行ファイル)を起動する方法は複数あり、使用する命令文によって、できること/できないことがあります。</p>
+<p>現状(2026/12/31現在)では単純にプログラムを実行するだけなら run文 でもいいです。複雑なことをする場合は、引数の指定が難しいですが runex文 をお勧めします。</p>
 <div class="table_border">
 <table>
 <caption>命令文による違い</caption>
@@ -102,7 +107,7 @@
 <ul>
 <li><p><a href="./2_program.html">第II部〜知っていると便利な秀丸の機能　プログラム実行</a>の<a href="./2_program.html#NOTICE">【１】共通の注意点</a>を参照してください。</p></li>
 <li><p>run系文実行時の result は、プログラムの実行に成功した場合は <code>false</code>以外に 、失敗した場合は <code>false</code> になります。
-<code>true</code> かどうかではなく、<code>false</code>ではない事を確認した方が良いでしょう。</p>
+<code>true</code> かどうかではなく、<code>false</code>ではないことを確認した方がよいでしょう。</p>
 <pre class="macro"><code>run @&quot;wscript.exe &quot;&quot;&quot; + macrodir + @&quot;\argv.js&quot;&quot; %8C %B4 %88 %F6 %8B %86 %96 %BE&quot;;
 if(!result){
     //失敗した場合の処理
@@ -119,7 +124,7 @@ if(!result){
 <section id="run" class="level4">
 <h4>run</h4>
 <p>非同期でプログラムの実行します。(プログラムを実行しても、終了を待たないで次の命令に進みます)
-非同期なので、プログラムの「終了ステータス」を受け取ることは出来ません。</p>
+非同期なので、プログラムの「終了ステータス」を受け取ることはできません。</p>
 <p>引数に "&lt;con" "&gt;con" "&lt;ファイル名" "&gt;ファイル名" などを付けることにより、標準入出力のリダイレクトが可能です。</p>
 <p><a href="./2_program.html">第II部〜知っていると便利な秀丸の機能　プログラム実行</a>の<a href="./2_program.html#PROGRAM1">【２】プログラム実行の方法その1</a>を参照してください。</p>
 </section>
@@ -132,7 +137,7 @@ if(!result){
 </section>
 <section id="runex" class="level4">
 <h4>runex</h4>
-<p>run文/runsync文の拡張版で、引数がとても多い(14個)ですが、細かく実行状態を指定できます。詳細は以下のリンク先を参照の事。</p>
+<p>run文/runsync文の拡張版で、引数がとても多い(14個)ですが、細かく実行状態を指定できます。詳細は以下のリンク先を参照のこと。</p>
 <ul>
 <li>マクロヘルプの<a href="https://help.maruo.co.jp/hidemac/html/100_ProgramStatement_runex.html" class="externallink" target="_blank" rel="noopener">runex文</a></li>
 <li>秀丸エディタヘルプの<a href="https://help.maruo.co.jp/hidemaru/html/210_CmdOther_ExecProgram_Ex.html" class="externallink" target="_blank" rel="noopener">「プログラム実行の詳細（オプション指定時）」</a></li>
@@ -152,7 +157,7 @@ if(!result){
 <li><p>リダイレクトを行う場合は、標準入力 標準出力 標準エラー出力 の各フラグと各ファイル名を設定すること。</p></li>
 <li><p>表示フラグで、3以降の意味は、
 <a href="https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecutea" class="externallink" target="_blank" rel="noopener">ShellExecuteA function (shellapi.h)</a>
-の「nShowCmd」を参照の事。</p></li>
+の「nShowCmd」を参照のこと。</p></li>
 <li><p>エンコードで文字コードを指定できます。現状は、ANSI(Shift_JIS) UTF16-LE UTF-8 を指定できます。</p></li>
 <li><p>拡張フラグで、"%f" 等の変換を抑制できます</p></li>
 <li><p>作業フォルダの使い方</p>
